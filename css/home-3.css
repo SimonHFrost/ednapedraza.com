@@ -1,0 +1,659 @@
+/*
+ * Design 3: the home page from the Figma file "Edna Pedraza" (Home frame,
+ * drawn at 1440px wide). Only index-3.html uses this sheet.
+ *
+ * Desktop sizes follow the Figma frame; --px is one Figma pixel, so a
+ * composition that scales with the window can be written in Figma pixels.
+ * Below 700px the page restacks for phones (Figma has no phone frame).
+ */
+
+@font-face {
+  font-family: "Anton";
+  src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("../assets/fonts/roboto-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../assets/fonts/roboto-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../assets/fonts/roboto-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Luxurious Script";
+  src: url("../assets/fonts/luxurious-script-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --purple: #5d19ec;
+  --lemon: #f9f65c;
+  --sun: #fff352;
+  --pink: #ffc3eb;
+  --blush: #ffd8e4;
+  --magenta: #ff69f3;
+  --green: #009561;
+  --ink: #000;
+  --px: min(1px, 100vw / 1440);
+  --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --condensed: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --ui: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Luxurious Script", "Snell Roundhand", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--pink);
+  color: var(--purple);
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+main:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 100;
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font: 500 14px/1.2 var(--ui);
+  transform: translate(-50%, -200%);
+}
+.skip-link:focus { transform: translate(-50%, 0); }
+
+:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
+
+/* ------------------------------------------------------------ buttons */
+
+.d3-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 500 14px/1.2 var(--ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+a:hover > .d3-button,
+.d3-button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+a:active > .d3-button,
+.d3-button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.d3-button--big { min-height: 40px; padding: 10px 14px; }
+.d3-button--pink { background: var(--magenta); }
+.d3-button--icon { width: 38px; height: 38px; min-height: 0; padding: 4px 8px; }
+
+.d3-arrow { width: 20px; height: 20px; }
+.d3-arrow--up, .d3-arrow--down { transform: rotate(90deg); }
+
+/* ---------------------------------------------- badge and folder menu */
+
+.d3-badge {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 40;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+.d3-badge img { width: 100%; height: 100%; }
+
+.d3-nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 40;
+}
+.d3-nav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.d3-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+.d3-nav__folder { width: 65px; height: 50px; transition: transform .15s ease; }
+.d3-nav__link:hover .d3-nav__folder { transform: translateY(-3px) rotate(-3deg); }
+.d3-nav__list li:first-child .d3-button { width: 100%; }
+
+/* ------------------------------------------------------- ribbon bars */
+
+.d3-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 42px;
+  padding: 10px;
+  overflow: hidden;
+  background: var(--purple);
+  color: var(--sun);
+  font: 600 20px/1.1 var(--condensed);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+.d3-bar > *, .d3-bar li { flex: none; }
+.d3-hero__bar span { white-space: pre; }
+.d3-flower { width: 17.77px; height: 16.8px; flex: none; }
+
+/* --------------------------------------------------------------- hero */
+
+.d3-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  max-height: calc(var(--px) * 1440);
+  overflow: hidden;
+  background: var(--lemon);
+}
+.d3-hero__photo,
+.d3-hero__cutout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* Only the right-hand objects come forward (Figma: from x 732 of 1440). */
+.d3-hero__cutout { clip-path: inset(0 0 0 50.83%); pointer-events: none; }
+.d3-hero__name {
+  position: absolute;
+  top: 20px;
+  left: calc(50% - 1px);
+  width: min(900px, 62.5vw);
+  transform: translateX(-50%);
+}
+.d3-hero__name img { width: 100%; height: auto; }
+.d3-hero__bar { position: absolute; right: 0; bottom: 0; left: 0; }
+
+/* ------------------------------------------------------------ clients */
+
+.d3-clients { padding: 60px 24px; background: var(--pink); }
+.d3-clients__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px 54px;
+  --s: 1;
+}
+.d3-logo { height: auto; }
+.d3-logo--gq { width: calc(77px * var(--s)); }
+.d3-logo--coca { width: calc(125px * var(--s)); }
+.d3-logo--vogue { width: calc(120px * var(--s)); margin: 0 1px; }
+.d3-logo--crocs { width: calc(158px * var(--s)); }
+.d3-logo--benfrank { width: calc(220px * var(--s)); margin: 0 calc(12px * var(--s)); }
+.d3-logo--bazaar { width: calc(155px * var(--s)); }
+
+/* ----------------------------------------------------------- services */
+
+.d3-services { background: var(--lemon); }
+
+/* The 1440 × 900 Figma composition, scaled to the window width. */
+.d3-stage {
+  position: relative;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  background: var(--lemon);
+}
+.d3-stage > * { position: absolute; }
+.d3-stage img { max-width: none; }
+.d3-stage__backdrop { left: 0; width: 100%; }
+.d3-stage__backdrop--top { top: 0; height: 18.23%; }
+.d3-stage__backdrop--bottom { top: 81.08%; height: 18.92%; }
+/* Purple dots on lemon: the Figma shader "Pattern grid" (circle, hex grid,
+   cells 100 apart and dots 64 across, at scale .26), drawn with gradients.
+   --dot is one shader pixel. */
+.d3-dots {
+  --dot: calc(var(--px) * .26);
+  background-color: var(--lemon);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--purple) calc(var(--dot) * 32), transparent calc(var(--dot) * 32 + .6px)),
+    radial-gradient(circle at 50% 50%, var(--purple) calc(var(--dot) * 32), transparent calc(var(--dot) * 32 + .6px));
+  background-size: calc(var(--dot) * 100) calc(var(--dot) * 173.2);
+  background-position: 50% 50%, calc(50% + var(--dot) * 50) calc(50% + var(--dot) * 86.6);
+}
+/* Desktop: dots only on the side walls (phones dot the whole stage). */
+@media (min-width: 700px) { .d3-stage.d3-dots { background-image: none; } }
+/* The side walls of the tunnel: the ceiling and floor cut them diagonally. */
+.d3-stage__wall { top: 0; height: 100%; }
+.d3-stage__wall--left { left: 0; width: 24.31%; clip-path: polygon(0 0, 100% 18.23%, 100% 81.08%, 0 100%); }
+.d3-stage__wall--right { left: 76.11%; width: 23.89%; clip-path: polygon(0 18.23%, 100% 0, 100% 100%, 0 81.08%); }
+.d3-stage__outline { inset: .1% .14%; width: 99.72%; height: 99.8%; }
+.d3-stage__heading img { width: 100%; height: 100%; }
+.d3-stage__heading--top { top: 1.11%; left: 29.58%; width: 41.53%; height: 15.89%; }
+.d3-stage__heading--bottom { top: 81.22%; left: 23.33%; width: 58.34%; height: 18.78%; }
+.d3-stage__media {
+  top: 18.23%;
+  left: 24.31%;
+  width: 51.8%;
+  height: 62.85%;
+  padding: calc(var(--px) * 20);
+}
+.d3-stage__frame {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  z-index: 2;
+  pointer-events: none;
+}
+.d3-stage__slides { position: absolute; inset: 0; overflow: hidden; }
+.d3-stage__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+.d3-stage__slide.is-current { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.d3-stage__slide img { width: 100%; height: 100%; object-fit: cover; }
+.d3-stage__toolbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.d3-stage__arrows { display: flex; flex-direction: column; gap: 8px; }
+.d3-stage__bubbles {
+  top: 34.89%;
+  left: 18.68%;
+  width: 60.37%;
+  height: 92.44%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.d3-services__list { flex-wrap: nowrap; }
+.d3-services__list li { display: flex; align-items: center; gap: 24px; }
+.d3-services__list a { text-decoration: none; }
+.d3-services__list a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ----------------------------------------------------------- projects */
+
+.d3-projects { background: var(--pink); }
+.d3-projects__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "one one years"
+    "count two two";
+  row-gap: 6px;
+  max-width: 1245px;
+  margin: 0 auto;
+  padding: 80px 40px 40px;
+  box-sizing: content-box;
+  color: var(--purple);
+  text-transform: uppercase;
+}
+.d3-projects__word {
+  font: 400 clamp(64px, 10.42vw, 150px)/.9 var(--display);
+  letter-spacing: -.01em;
+}
+.d3-projects__word--one { grid-area: one; }
+.d3-projects__word--two { grid-area: two; text-align: right; }
+.d3-projects__meta { font: 600 20px/1.1 var(--condensed); letter-spacing: .4px; white-space: nowrap; }
+.d3-projects__years { grid-area: years; align-self: start; }
+.d3-projects__count { grid-area: count; align-self: end; }
+
+.d3-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: var(--purple);
+}
+.d3-card__media { position: absolute; inset: 0; }
+.d3-card__media img,
+.d3-card__media video {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.d3-card:hover .d3-card__media img,
+.d3-card:hover .d3-card__media video { transform: scale(1.03); }
+.d3-card__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 32px;
+  text-align: center;
+}
+.d3-card__title { font: 400 50px/1.1 var(--display); }
+.d3-card__role { font: 400 64px/1.1 var(--script); letter-spacing: .01em; }
+@media (prefers-reduced-motion: reduce) {
+  .d3-card__media img, .d3-card__media video { transition: none; }
+  .d3-card:hover .d3-card__media img, .d3-card:hover .d3-card__media video { transform: none; }
+}
+
+/* ------------------------------------------------------------ gallery */
+
+.d3-gallery {
+  position: relative;
+  aspect-ratio: 1440 / 800;
+  /* Figma: the card is inset 117.7px top and bottom, 213px each side. */
+  padding: calc(100% * 117.7 / 1440) calc(100% * 213 / 1440);
+  background: var(--magenta) url("../assets/img/d3/galeria-bg.svg") center / 100% 100% no-repeat;
+}
+.d3-gallery__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  height: 100%;
+  padding: 32px;
+  background: #fff;
+}
+.d3-gallery__title {
+  font: 400 clamp(40px, 5.56vw, 80px)/1.1 var(--display);
+  color: var(--purple);
+  text-align: center;
+  text-transform: uppercase;
+}
+.d3-gallery__body { display: flex; flex-direction: column; gap: 32px; }
+.d3-gallery__button { width: 100%; }
+.d3-gallery__photos { display: flex; align-items: flex-start; gap: 12px; }
+.d3-gallery__photo { flex: 1 1 0; min-width: 0; }
+.d3-gallery__photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Heights from the Figma frame (photos 191px wide there). */
+.d3-gallery__photo--1 { aspect-ratio: 191 / 269; }
+.d3-gallery__photo--2 { aspect-ratio: 191 / 153; }
+.d3-gallery__photo--3 { aspect-ratio: 191 / 269; }
+.d3-gallery__photo--4 { aspect-ratio: 191 / 132; }
+.d3-gallery__photo--5 { aspect-ratio: 1719 / 2560; }
+
+/* ------------------------------------------------------ call to action */
+
+/* Green diamonds on purple: the Figma shader "Pattern grid" (diamond,
+   grid, 60px cells, diamonds 65.5px corner to corner), as an SVG tile. The
+   tile's corner sits on the section's centre, as in the shader. */
+.d3-cta {
+  padding: 140px 40px;
+  background-color: var(--purple);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23009561'%3E%3Cpath d='M30 -2.76 62.76 30 30 62.76 -2.76 30Z'/%3E%3Cpath d='M-30 -2.76 2.76 30 -30 62.76Z'/%3E%3Cpath d='M90 -2.76 57.24 30 90 62.76Z'/%3E%3Cpath d='M-2.76 -30 30 2.76 62.76 -30Z'/%3E%3Cpath d='M-2.76 90 30 57.24 62.76 90Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  background-position: calc(50% + 30px) calc(50% + 30px);
+}
+.d3-cta__inner { width: min(1138px, 100%); margin: 0 auto; }
+
+.d3-idea {
+  position: relative;
+  height: 600px;
+  padding: 32px 48px;
+  background: var(--blush);
+}
+.d3-idea__image {
+  position: absolute;
+  top: 32px;
+  left: 14.94%;
+  width: 70.21%;
+  height: 533px;
+  max-width: none;
+  object-fit: cover;
+}
+/* The photo's edges fade into the card (Figma: radial gradient overlay). */
+.d3-idea::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 14.94%;
+  width: 70.21%;
+  height: 533px;
+  background: radial-gradient(40.24% 54.45% at 50% 50%, rgb(255 216 228 / 0) 64.29%, var(--blush) 100%);
+  pointer-events: none;
+}
+.d3-idea__title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  font: 400 120px/.9 var(--display);
+  letter-spacing: -.01em;
+  color: var(--purple);
+  text-transform: uppercase;
+}
+.d3-idea__end { align-self: flex-end; text-align: right; }
+
+.d3-contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 60px 48px;
+  background: var(--purple);
+}
+.d3-contact__info { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; text-transform: uppercase; }
+.d3-contact__shout { font: 400 80px/.95 var(--display); letter-spacing: -.01em; color: var(--magenta); }
+.d3-contact__links { font: 400 32px/1.2 var(--display); letter-spacing: -.01em; color: var(--blush); }
+.d3-contact__links a { text-decoration: none; overflow-wrap: anywhere; }
+.d3-contact__links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.d3-form { display: flex; flex-direction: column; gap: 12px; width: 418px; flex: none; }
+.d3-form .field { display: flex; flex-direction: column; gap: 4px; }
+.d3-form .field__control {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--blush);
+  color: var(--ink);
+  font: 400 14px/1.2 var(--ui);
+  appearance: none;
+}
+.d3-form textarea.field__control { height: 150px; resize: vertical; }
+.d3-form .field__control::placeholder { color: rgb(0 0 0 / .5); opacity: 1; }
+.d3-form .field__control[aria-invalid="true"] { border-color: var(--magenta); box-shadow: 0 0 0 2px var(--magenta); }
+.d3-form .field__error,
+.d3-form .contact-form__status { color: var(--blush); font: 500 13px/1.3 var(--ui); letter-spacing: .3px; }
+.d3-form .field__error:empty,
+.d3-form .contact-form__status:empty { display: none; }
+.d3-form .contact-form__status--error { color: var(--sun); }
+.d3-form .contact-form__check:empty { display: none; }
+.d3-form .contact-form__submit { width: 100%; }
+.d3-form .contact-form__submit[disabled] { opacity: .7; cursor: progress; }
+
+/* ------------------------------------------------------------- footer */
+
+.d3-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 80px 40px 40px;
+  background: var(--pink);
+}
+.d3-footer__name { width: 100%; max-width: 1359px; height: auto; }
+.d3-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: 100%;
+  color: var(--purple);
+  font: 500 14px/1.2 var(--ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------- narrower desktops */
+
+@media (max-width: 1199.98px) {
+  .d3-idea { height: auto; aspect-ratio: 1138 / 600; padding: 2.8% 4.2%; }
+  .d3-idea__image, .d3-idea::after { top: 5.33%; height: 88.83%; }
+  .d3-idea__title { font-size: 10.5vw; }
+  .d3-contact__shout { font-size: 7vw; }
+  .d3-contact__links { font-size: 2.8vw; }
+}
+
+@media (max-width: 999.98px) {
+  .d3-cta { padding: 80px 24px; }
+  .d3-contact { flex-direction: column; align-items: stretch; gap: 32px; padding: 40px 32px; }
+  .d3-form { width: 100%; }
+  .d3-contact__shout { font-size: 64px; }
+  .d3-contact__links { font-size: 28px; }
+  .d3-gallery { aspect-ratio: auto; padding: 64px 40px; }
+  .d3-card__title { font-size: 40px; }
+  .d3-card__role { font-size: 52px; }
+}
+
+/* -------------------------------------------------------------- phones */
+
+@media (max-width: 699.98px) {
+  .d3-badge { top: 12px; left: 12px; width: 48px; height: 48px; }
+
+  /* The folders line up in a row, top right, beside the badge. */
+  .d3-nav { top: 12px; right: 12px; }
+  .d3-nav__list { flex-direction: row; align-items: flex-start; gap: 10px; }
+  .d3-nav__link { gap: 2px; }
+  .d3-nav__folder { width: 40px; height: 31px; }
+  .d3-nav .d3-button { min-height: 26px; padding: 3px 7px; font-size: 12px; }
+  .d3-nav__list li:first-child .d3-button { width: auto; }
+
+  .d3-bar { gap: 14px; font-size: 16px; min-height: 38px; }
+  /* One "Directora creativa…" between two flowers is all that fits. */
+  .d3-hero__bar { font-size: 14px; gap: 10px; }
+  .d3-hero__bar span[aria-hidden],
+  .d3-hero__bar img:nth-of-type(n+3) { display: none; }
+  .d3-flower { width: 14.2px; height: 13.4px; }
+
+  .d3-hero { min-height: 520px; max-height: none; }
+  .d3-hero__name { top: 84px; width: calc(100% - 32px); left: 50%; }
+
+  .d3-clients { padding: 40px 16px; }
+  .d3-clients__list { --s: .62; gap: 24px 28px; }
+
+  /* The stage restacks: dots behind, names above and below the photo. */
+  .d3-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 8px;
+  }
+  .d3-stage > * { position: relative; }
+  .d3-stage__backdrop, .d3-stage__wall, .d3-stage__outline { display: none; }
+  .d3-stage.d3-dots { --dot: .26px; }
+  .d3-stage__heading { width: 100%; height: auto; padding: 12px 16px; background: var(--lemon); }
+  .d3-stage__heading--top { top: 0; left: 0; order: 1; }
+  .d3-stage__heading--bottom { top: 0; left: 0; order: 3; height: auto; object-fit: contain; }
+  .d3-stage__heading--top img { width: 100%; height: auto; }
+  .d3-stage__media {
+    top: 0;
+    left: 0;
+    order: 2;
+    width: calc(100% - 64px);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    margin: 24px 0;
+    padding: 12px;
+  }
+  .d3-stage__bubbles {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    order: 4;
+    width: 110%;
+    height: auto;
+    aspect-ratio: 1;
+    transform: translate(-50%, 30%);
+  }
+  .d3-stage__heading--bottom { position: relative; z-index: 0; }
+  .d3-services__list { flex-wrap: wrap; gap: 10px 16px; white-space: normal; }
+  .d3-services__list li { gap: 8px; }
+
+  .d3-projects__head { padding: 56px 16px 24px; }
+  .d3-projects__word { font-size: 14.5vw; }
+  .d3-projects__meta { font-size: 15px; }
+  .d3-card { aspect-ratio: 4 / 5; }
+  .d3-card__info { padding: 32px 20px; gap: 8px; }
+  .d3-card__title { font-size: 34px; }
+  .d3-card__role { font-size: 42px; line-height: 1; }
+
+  .d3-gallery { padding: 48px 16px; background-size: 200% 100%; }
+  .d3-gallery__card { padding: 24px 16px; gap: 24px; }
+  .d3-gallery__body { gap: 24px; }
+  .d3-gallery__photos { flex-wrap: wrap; gap: 8px; }
+  .d3-gallery__photo { flex: 1 1 calc(50% - 4px); }
+  .d3-gallery__photo--5 { flex-basis: 100%; aspect-ratio: 4 / 5; }
+  .d3-gallery__photo--2, .d3-gallery__photo--4 { aspect-ratio: 191 / 269; }
+
+  .d3-cta { padding: 48px 16px; }
+  .d3-idea { aspect-ratio: 4 / 5; padding: 20px; }
+  .d3-idea__image, .d3-idea::after { top: 12%; left: 0; width: 100%; height: 76%; }
+  .d3-idea__title { font-size: 19vw; }
+  .d3-contact { padding: 32px 20px; }
+  .d3-contact__shout { font-size: 15vw; }
+  .d3-contact__links { font-size: 7vw; }
+
+  .d3-footer { padding: 48px 16px 72px; }
+  .d3-footer__row { font-size: 12px; }
+}
