@@ -1,22 +1,32 @@
 /*
- * Design 1 / Design 2 switch, floating in the bottom-right corner of every
+ * Design 1 / 2 / 3 switch, floating in the bottom-right corner of every
  * page (on phones, just above the bottom menu bar).
  *
  *   Style 1  the previous design: css/styles-1.css (+ css/store-1.css)
  *   Style 2  the current design:  css/styles.css   (+ css/store.css)
+ *   Style 3  the Figma design, home page only so far: index-3.html with
+ *            css/home-3.css. Other pages show style 2's sheets under it.
  *
  * Loaded as a plain (blocking) script straight after the page's stylesheet
  * links, so the chosen style is in place before the first paint. The choice
  * is kept in localStorage; ?style=1 or ?style=2 in a link sets it too.
  *
- * Both styles share the same markup, except the store pages, which have one
- * file per style: tienda.html / tienda-1.html and proximamente.html /
- * proximamente-1.html. Those pages name their twin in data-style-alt on
- * <html>, and the style-1 files also carry data-style-only="1".
+ * Styles 1 and 2 share the same markup, except the store pages, which have
+ * one file per style: tienda.html / tienda-1.html and proximamente.html /
+ * proximamente-1.html. Style 3's home page is its own file too.
+ *
+ * On <html>, a page names its twins: data-style-alt is its style-1 twin and
+ * data-style-alt-3 its style-3 twin (index.html -> /index-3). A file made
+ * for one style only carries data-style-only="<style>", and its
+ * data-style-alt then names the page for every other style.
  */
 (function () {
   var KEY = 'ep-style';
+  var STYLES = ['1', '2', '3'];
+  var DEFAULT_STYLE = '2';
   var root = document.documentElement;
+
+  function known(value) { return STYLES.indexOf(value) !== -1; }
 
   function stored() {
     try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
@@ -28,8 +38,9 @@
 
   var param = null;
   try { param = new URLSearchParams(window.location.search).get('style'); } catch (e) { /* old browser */ }
-  if (param === '1' || param === '2') store(param);
-  var style = param === '1' || param === '2' ? param : (stored() === '1' ? '1' : '2');
+  if (known(param)) store(param);
+  var saved = stored();
+  var style = known(param) ? param : (known(saved) ? saved : DEFAULT_STYLE);
 
   /** The query without ?style=, so it doesn't override a later click. */
   function plainSearch() {
@@ -44,12 +55,13 @@
     } catch (e) { /* file:// */ }
   }
 
-  /** The same page in the other style, for the store pages; null elsewhere. */
+  /** The page to show instead in that style (see the top), or null. */
   function twinFor(value) {
-    var alt = root.getAttribute('data-style-alt');
-    if (!alt) return null;
-    var onlyOne = root.getAttribute('data-style-only') === '1';
-    return (value === '1') === onlyOne ? null : alt + plainSearch() + window.location.hash;
+    var only = root.getAttribute('data-style-only');
+    var alt = only
+      ? (value === only ? null : root.getAttribute('data-style-alt'))
+      : root.getAttribute(value === '1' ? 'data-style-alt' : 'data-style-alt-' + value);
+    return alt ? alt + plainSearch() + window.location.hash : null;
   }
 
   var twin = twinFor(style);
@@ -146,7 +158,7 @@
     control.setAttribute('aria-label', 'Site design');
     control.setAttribute('lang', 'en');
 
-    var buttons = ['1', '2'].map(function (value) {
+    var buttons = STYLES.map(function (value) {
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'style-switch__button';
@@ -167,7 +179,7 @@
       }
       style = value;
       buttons.forEach(function (button, i) {
-        button.setAttribute('aria-pressed', String(String(i + 1) === value));
+        button.setAttribute('aria-pressed', String(STYLES[i] === value));
       });
       swapSheets(value, function () {
         root.setAttribute('data-style', value);
