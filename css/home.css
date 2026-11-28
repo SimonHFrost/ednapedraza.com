@@ -1,6 +1,7 @@
 /*
- * Design 3: the home page from the Figma file "Edna Pedraza" (Home frame,
- * drawn at 1440px wide). Only index-3.html uses this sheet.
+ * The home page, from the Figma file "Edna Pedraza" (Home frame, drawn at
+ * 1440px wide). Only index.html uses this sheet; the other pages use
+ * styles.css.
  *
  * Desktop sizes follow the Figma frame; --px is one Figma pixel, so a
  * composition that scales with the window can be written in Figma pixels.
@@ -399,7 +400,7 @@ a:active > .d3-button,
   aspect-ratio: 1440 / 800;
   /* Figma: the card is inset 117.7px top and bottom, 213px each side. */
   padding: calc(100% * 117.7 / 1440) calc(100% * 213 / 1440);
-  background: var(--magenta) url("../assets/img/d3/galeria-bg.svg") center / 100% 100% no-repeat;
+  background: var(--magenta) url("../assets/img/home/galeria-bg.svg") center / 100% 100% no-repeat;
 }
 .d3-gallery__card {
   display: flex;

@@ -54,75 +54,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------ home */
-
-  /** Plays or pauses the looping video inside el, if it has one. */
-  function setPlaying(el, play) {
-    var video = el && el.querySelector('video');
-    if (!video) return;
-    if (!play) { video.pause(); return; }
-    var started = video.play();
-    if (started && started.catch) started.catch(function () {});
-  }
-
-  /** Phone grid: a card's video plays only while it is on screen. */
-  function playCardsInView() {
-    var cards = document.querySelectorAll('.work-card__media video');
-    if (!cards.length || !('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var visible = entry.isIntersecting && entry.target.offsetParent !== null;
-        setPlaying(entry.target.parentNode, visible);
-      });
-    }, { threshold: 0.25 });
-    Array.prototype.forEach.call(cards, function (video) { observer.observe(video); });
-  }
-
-  /** Hover / focus on a row cross-fades that project's image into the background. */
-  function bindRowHighlight(list, layers) {
-    var active = null;
-
-    function activate(index) {
-      var layer = layers[index];
-      if (layer === active) return;
-      if (active) active.classList.remove('is-active');
-      setPlaying(active, false);
-      active = layer || null;
-      if (active) active.classList.add('is-active');
-      setPlaying(active, true);
-    }
-
-    function clear() {
-      if (active) active.classList.remove('is-active');
-      setPlaying(active, false);
-      active = null;
-    }
-
-    function rowFrom(target) {
-      return target && target.closest ? target.closest('.work-row') : null;
-    }
-
-    list.addEventListener('mouseover', function (event) {
-      var row = rowFrom(event.target);
-      if (row) activate(Number(row.getAttribute('data-index')));
-    });
-    list.addEventListener('mouseleave', clear);
-    list.addEventListener('focusin', function (event) {
-      var row = rowFrom(event.target);
-      if (row) activate(Number(row.getAttribute('data-index')));
-    });
-    list.addEventListener('focusout', function (event) {
-      if (!list.contains(event.relatedTarget)) clear();
-    });
-  }
-
-  function initHome() {
-    var list = document.querySelector('[data-work-list]');
-    if (!list) return;
-    bindRowHighlight(list, document.querySelectorAll('.home-bg__layer'));
-    playCardsInView();
-  }
-
   /* --------------------------------------------------------------- contact */
 
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -423,17 +354,11 @@
     if (!header) return;
     var lastY = window.scrollY;
     var ticking = false;
-    // Home, desktop and tablet, style 2 (js/style-switch.js): the head has no
-    // ground over the cover, so it stays away while the cover is part-scrolled
-    // (it would print over the contents) and comes back at the very top or on
-    // the contact wall.
-    var wall = document.body.getAttribute('data-page') === 'home' && document.getElementById('contacto');
 
     function update() {
       var y = window.scrollY;
-      var overCover = wall && document.documentElement.getAttribute('data-style') !== '1' && window.innerWidth >= 810 && y > 0 && wall.getBoundingClientRect().top > 1;
       header.style.setProperty('--header-h', header.offsetHeight + 'px');
-      if (overCover || (y > lastY && y > header.offsetHeight)) header.classList.add('is-hidden');
+      if (y > lastY && y > header.offsetHeight) header.classList.add('is-hidden');
       else if (y < lastY) header.classList.remove('is-hidden');
       lastY = y;
       ticking = false;
@@ -451,10 +376,7 @@
   /* ------------------------------------------------------------------ boot */
 
   var PAGE_SETUP = {
-    home: function () {
-      redirectOldServiceLink();
-      initHome();
-    },
+    home: redirectOldServiceLink,
     '404': function () { startRedirectCountdown(document.querySelector('[data-countdown]')); }
   };
 

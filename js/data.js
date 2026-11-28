@@ -14,24 +14,14 @@
  *   bg / pill   Page colour and pill colour of the project page
  *   hero        Hero / background image, or null when the project has none
  *   video       Optional hero video: { src, poster }. Plays muted on a loop in
- *               place of hero on the project page, the home cover (on hover)
- *               and the phone home grid. hero is still used for share images
- *   tone        Type colours over the hero on the home cover (see below)
+ *               place of hero on the project page and the home project card
+ *               (while in view). hero is still used for share images
  *   gallery     Square images, shown in one row under the description
  *   description Array of text runs; runs at odd positions are rendered bold
  *   credits     Credit lines in the right-hand column
  *
  * description and credits may be empty arrays: the project page then omits
  * that block. Photos and copy come from Edna's Framer site.
- *
- * tone: space-separated tokens, measured on the hero where each piece of
- * type falls on the home cover (desktop and tablet). With no token the type
- * is ink with a paper edge and the name is purple.
- *   name-paper  name in paper, ink edge (dark or red ground behind it)
- *   name-ink    name in ink rather than purple, paper edge
- *   role-paper  "Directora creativa…" line in paper, ink edge
- *   menu-paper  menu in paper, ink edge
- *   list-paper  "Índice" and the contents list in paper, ink edge
  */
 (function () {
   'use strict';
@@ -53,7 +43,6 @@
       bg: 'rgb(242, 206, 61)',
       pill: 'rgb(250, 20, 250)',
       hero: IMG + 'frutifantastimeow-hero.jpg',
-      tone: '',
       gallery: gallery('frutifantastimeow', 4),
       description: [
         'Dirección creativa y de arte para una oda a esos deliciosos pretextos que nos llenan de sabor y vitaminas. Esta ',
@@ -78,7 +67,6 @@
       pill: 'rgb(89, 41, 41)',
       hero: null, // video only
       video: { src: '/assets/video/coca-cola-alina-hero.mp4', poster: IMG + 'coca-cola-alina-poster.jpg' },
-      tone: 'name-paper role-paper list-paper',
       gallery: gallery('coca-cola-alina', 3),
       description: [],
       credits: [
@@ -94,7 +82,6 @@
       bg: 'rgb(104, 212, 194)',
       pill: 'rgb(34, 54, 61)',
       hero: IMG + 'fabrica-social-hero.jpg',
-      tone: 'name-ink menu-paper list-paper',
       gallery: gallery('fabrica-social', 4),
       description: [
         'Desde 2024 he estado colaborando con ',
@@ -116,7 +103,6 @@
       bg: 'rgb(201, 222, 240)',
       pill: 'rgb(21, 31, 56)',
       hero: IMG + 'harpers-mx-hero.jpg',
-      tone: '',
       gallery: gallery('harpers-mx', 4),
       description: [
         'Una historia de ',
@@ -136,7 +122,6 @@
       bg: 'rgb(232, 60, 60)',
       pill: 'rgb(37, 38, 38)',
       hero: IMG + 'crocs-meow-hero.jpg',
-      tone: 'name-paper role-paper menu-paper list-paper',
       gallery: gallery('crocs-meow', 4),
       description: [
         'Nos inspiramos en la nueva campaña de ',
@@ -158,7 +143,6 @@
       bg: 'rgb(235, 169, 201)',
       pill: 'rgb(51, 71, 46)',
       hero: IMG + 'tqm-meow-hero.jpg',
-      tone: 'name-paper role-paper menu-paper list-paper',
       gallery: gallery('tqm-meow', 3),
       description: [
         'Dirección creativa y de arte para una noche de celebración con la comunidad de DJs ',
@@ -182,7 +166,6 @@
       bg: 'rgb(141, 186, 224)',
       pill: 'rgb(69, 31, 31)',
       hero: IMG + 'mabel-meow-hero.jpg',
-      tone: 'name-ink list-paper',
       gallery: gallery('mabel-meow', 4),
       description: [
         'Estilismo de Moda para la actriz ',
@@ -204,7 +187,6 @@
       bg: 'rgb(130, 152, 98)',
       pill: 'rgb(28, 63, 196)',
       hero: IMG + 'basicos-de-mexico-2026-hero.jpg',
-      tone: '',
       gallery: gallery('basicos-de-mexico-2026', 11),
       description: [
         '',
@@ -224,7 +206,6 @@
       pill: 'rgb(42, 26, 61)',
       hero: IMG + 'kfc-alina-hero.jpg',
       video: { src: '/assets/video/kfc-alina-hero.mp4', poster: IMG + 'kfc-alina-poster.jpg' },
-      tone: 'list-paper',
       gallery: gallery('kfc-alina', 3),
       description: [],
       credits: [
@@ -240,7 +221,6 @@
       bg: 'rgb(240, 176, 146)',
       pill: 'rgb(35, 64, 58)',
       hero: IMG + 'meowndalista-hero.jpg',
-      tone: 'name-paper',
       gallery: gallery('meowndalista', 4),
       description: [
         'La fiebre del mundial llegó a ',
@@ -262,7 +242,6 @@
       bg: 'rgb(255, 132, 0)',
       pill: 'rgb(17, 194, 35)',
       hero: IMG + 'ben-frank-hero.jpg',
-      tone: '',
       gallery: gallery('ben-frank', 5),
       description: [
         'Desde hace aproximadamente 7 años he estado colaborando con ',
