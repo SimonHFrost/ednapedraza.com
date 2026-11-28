@@ -8,8 +8,7 @@
  *   node scripts/build.mjs
  *
  * In place, between <!-- build:NAME --> and <!-- /build:NAME --> markers:
- *   index.html   <head> SEO block, background photos, project list
- *   index-3.html project cards and photo carousel (Design 3 home, from Figma)
+ *   index.html   <head> SEO block, project cards, Servicios photo carousel
  *   about.html   <head> SEO block
  * Whole files:
  *   direccion-creativa.html, fashion-styling.html, direccion-de-arte.html
@@ -246,45 +245,39 @@ function seoHead({ title, description, path: pagePath, image, schema }) {
 
 /* ------------------------------------------------------------ home lists */
 
-/** A home video shows its poster until main.js plays it (on hover, or in view on phones). */
-function loopVideo(project) {
-  return `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video>`;
-}
-
-/** tone (js/data.js) picks the cover type colours that read on this photo. */
-function backgroundLayer(project, index, baseIndex) {
-  const base = index === baseIndex;
-  const classes = `home-bg__layer${base ? ' is-base' : ''}`;
-  const tone = project.tone ? ` data-tone="${esc(project.tone)}"` : '';
-  if (project.video) return `<div class="${classes}" data-index="${index}"${tone}>${loopVideo(project)}</div>`;
-  if (!project.hero) return `<div class="${classes} home-bg__layer--empty is-empty" data-index="${index}"${tone}></div>`;
-  const loading = base ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-  return `<div class="${classes}" data-index="${index}"${tone}><img src="${esc(project.hero)}" alt="" width="1600" height="1000" decoding="async" ${loading}></div>`;
-}
-
-function row(project, index) {
-  return `<li><a class="work-row" href="${projectPath(project)}" data-index="${index}">` +
-    '<span class="work-row__band" aria-hidden="true"></span>' +
-    `<span class="work-row__title">${esc(project.title)}</span>` +
-    `<span class="visually-hidden"> — ${esc(project.discipline)}</span></a></li>`;
-}
-
-function card(project) {
+/** A full-width photo card: title in Anton, service in script. */
+function figmaCard(project) {
   const media = project.video
-    ? `<span class="work-card__media">${loopVideo(project)}</span>`
+    ? `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video>`
     : project.hero
-    ? `<span class="work-card__media"><img src="${esc(project.hero)}" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>`
-    : '<span class="work-card__media is-empty"></span>';
-  return `<li class="work-card"><a class="work-card__link" href="${projectPath(project)}">` +
-    `<span class="work-card__title">${esc(project.title)}</span>${media}` +
-    `<span class="visually-hidden"> — ${esc(project.discipline)}</span></a></li>`;
+    ? `<img src="${esc(project.hero)}" alt="" width="1600" height="1000" loading="lazy" decoding="async">`
+    : '';
+  return `<li><a class="d3-card" href="${projectPath(project)}">` +
+    `<span class="d3-card__media">${media}</span>` +
+    `<span class="d3-card__info"><span class="d3-card__title">${esc(project.title)}</span>` +
+    `<span class="d3-card__role">${esc(project.discipline)}</span></span></a></li>`;
 }
+
+/** The Servicios carousel: the Figma photo, then the creative-direction projects. */
+function figmaSlides(projects) {
+  const first = '<li class="d3-stage__slide is-current"><img src="/assets/img/home/servicio.jpg" alt="Modelo con un gran sombrero de flor amarilla sentada en el pasto entre hongos de utilería" width="900" height="1349" loading="lazy" decoding="async"></li>';
+  const rest = projects
+    .filter((project) => project.hero && /Dirección Creativa/i.test(project.discipline))
+    .map((project) => `<li class="d3-stage__slide"><img src="${esc(project.hero)}" alt="${esc(project.title)}" width="1600" height="1000" loading="lazy" decoding="async"></li>`);
+  return [first, ...rest];
+}
+
+// As in the Figma file, the list opens with Coca Cola rather than
+// Fruti-Fantasti Meow, whose photo is already the hero just above.
+const HOME_FIRST = 'coca-cola-alina';
 
 function fillHomeLists(html, projects, file) {
-  const baseIndex = projects.indexOf(coverOf(projects));
-  html = fill(html, 'home-bg', projects.map((project, i) => backgroundLayer(project, i, baseIndex)), file);
-  html = fill(html, 'work-list', projects.map(row), file);
-  return fill(html, 'work-grid', projects.map(card), file);
+  const ordered = [...projects].sort((a, b) => (b.slug === HOME_FIRST) - (a.slug === HOME_FIRST));
+  html = fill(html, 'd3-projects', ordered.map(figmaCard), file);
+  html = fill(html, 'd3-slides', figmaSlides(projects), file);
+  const countTag = /(<span class="d3-projects__meta d3-projects__count">)\(\d+\)(<\/span>)/;
+  if (!countTag.test(html)) throw new Error(`${file}: no d3-projects__count`);
+  return html.replace(countTag, (_, open, close) => `${open}(${projects.length})${close}`);
 }
 
 /* -------------------------------------------------------------- project */
@@ -424,42 +417,6 @@ home = fill(home, 'seo', seoHead({
 }), 'index.html');
 home = fillHomeLists(home, PROJECTS, 'index.html');
 write('index.html', home);
-
-/* ------------------------------------------------ home, design 3 (Figma) */
-
-/** A full-width photo card: title in Anton, service in script. */
-function figmaCard(project) {
-  const media = project.video
-    ? `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video>`
-    : project.hero
-    ? `<img src="${esc(project.hero)}" alt="" width="1600" height="1000" loading="lazy" decoding="async">`
-    : '';
-  return `<li><a class="d3-card" href="${projectPath(project)}">` +
-    `<span class="d3-card__media">${media}</span>` +
-    `<span class="d3-card__info"><span class="d3-card__title">${esc(project.title)}</span>` +
-    `<span class="d3-card__role">${esc(project.discipline)}</span></span></a></li>`;
-}
-
-/** The Servicios carousel: the Figma photo, then the creative-direction projects. */
-function figmaSlides(projects) {
-  const first = '<li class="d3-stage__slide is-current"><img src="/assets/img/d3/servicio.jpg" alt="Modelo con un gran sombrero de flor amarilla sentada en el pasto entre hongos de utilería" width="900" height="1349" loading="lazy" decoding="async"></li>';
-  const rest = projects
-    .filter((project) => project.hero && /Dirección Creativa/i.test(project.discipline))
-    .map((project) => `<li class="d3-stage__slide"><img src="${esc(project.hero)}" alt="${esc(project.title)}" width="1600" height="1000" loading="lazy" decoding="async"></li>`);
-  return [first, ...rest];
-}
-
-let home3 = read('index-3.html');
-// As in the Figma file, the list opens with Coca Cola rather than
-// Fruti-Fantasti Meow, whose photo is already the hero just above.
-const D3_FIRST = 'coca-cola-alina';
-const d3Projects = [...PROJECTS].sort((a, b) => (b.slug === D3_FIRST) - (a.slug === D3_FIRST));
-home3 = fill(home3, 'd3-projects', d3Projects.map(figmaCard), 'index-3.html');
-home3 = fill(home3, 'd3-slides', figmaSlides(PROJECTS), 'index-3.html');
-const countTag = /(<span class="d3-projects__meta d3-projects__count">)\(\d+\)(<\/span>)/;
-if (!countTag.test(home3)) throw new Error('index-3.html: no d3-projects__count');
-home3 = home3.replace(countTag, (_, open, close) => `${open}(${PROJECTS.length})${close}`);
-write('index-3.html', home3);
 
 let about = read('about.html');
 about = fill(about, 'seo', seoHead({

@@ -1,5 +1,5 @@
 /*
- * Design 3 home page (index-3.html): the photo carousel in the Servicios
+ * Home page (index.html): the photo carousel in the Servicios
  * stage, and the looping project videos, which play only while in view.
  * The contact form and #contacto scrolling come from main.js.
  */

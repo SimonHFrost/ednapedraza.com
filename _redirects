@@ -4,13 +4,17 @@
 /proyectos/ / 301
 /proyectos/skechers-meow / 301
 /proyectos/skechers-meow.html / 301
+# The Design 1 / 2 / 3 switch is gone (2026-11-28): the Figma home page is
+# the home page, and the style-1 store pages are gone.
+/index-3 / 301
+/index-3.html / 301
+/tienda-1 /tienda 301
+/tienda-1.html /tienda 301
+/proximamente-1 /proximamente 301
+/proximamente-1.html /proximamente 301
 # SHOP HIDDEN for now: the store pages go home. Delete these lines (and the
 # `hidden` on the Shop menu item) to bring the shop back.
 /tienda / 302
 /tienda.html / 302
-/tienda-1 / 302
-/tienda-1.html / 302
 /proximamente / 302
 /proximamente.html / 302
-/proximamente-1 / 302
-/proximamente-1.html / 302
