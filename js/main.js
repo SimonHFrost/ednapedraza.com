@@ -380,7 +380,31 @@
     '404': function () { startRedirectCountdown(document.querySelector('[data-countdown]')); }
   };
 
+  /* Figma "Poups/Basic V4": the cookie notice, bottom left, until it is
+     accepted or closed (remembered in this browser). */
+  function initCookieNotice() {
+    var KEY = 'ep-cookies';
+    try { if (localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show it */ }
+    var box = document.createElement('div');
+    box.className = 'cookie-notice';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookies');
+    box.innerHTML =
+      '<img class="cookie-notice__icon" src="/assets/img/home/cookie.svg" alt="" width="36" height="35">' +
+      '<p class="cookie-notice__text" lang="en">We use third-party cookies to provide you the best user experience and for performance analytics.</p>' +
+      '<button class="cookie-notice__close" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>' +
+      '<button class="cookie-notice__accept" type="button">Aceptar</button>';
+    function close(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) { /* ignore */ }
+      box.remove();
+    }
+    box.querySelector('.cookie-notice__accept').addEventListener('click', function () { close('ok'); });
+    box.querySelector('.cookie-notice__close').addEventListener('click', function () { close('closed'); });
+    document.body.appendChild(box);
+  }
+
   function boot() {
+    initCookieNotice();
     initContactScroll();
     initContactForm();
     initNotifyForm();

@@ -157,7 +157,7 @@ a:active > .d3-button,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 .d3-nav__link {
   display: flex;
@@ -166,8 +166,9 @@ a:active > .d3-button,
   gap: 4px;
   text-decoration: none;
 }
-.d3-nav__folder { width: 65px; height: 50px; transition: transform .15s ease; }
+.d3-nav__folder { width: 47px; height: 36px; transition: transform .15s ease; }
 .d3-nav__link:hover .d3-nav__folder { transform: translateY(-3px) rotate(-3deg); }
+.d3-nav .d3-button { min-height: 26px; padding: 3px 8px; }
 .d3-nav__list li:first-child .d3-button { width: 100%; }
 
 /* ------------------------------------------------------- ribbon bars */
@@ -177,12 +178,12 @@ a:active > .d3-button,
   align-items: center;
   justify-content: center;
   gap: 24px;
-  min-height: 42px;
-  padding: 10px;
+  min-height: 46px;
+  padding: 12px 10px;
   overflow: hidden;
   background: var(--purple);
   color: var(--sun);
-  font: 600 20px/1.1 var(--condensed);
+  font: 600 20px/22px var(--condensed);
   letter-spacing: .4px;
   text-transform: uppercase;
   text-align: center;
@@ -190,6 +191,20 @@ a:active > .d3-button,
 }
 .d3-bar > *, .d3-bar li { flex: none; }
 .d3-hero__bar span { white-space: pre; }
+
+/* Figma "infinite scroll text": the group repeats (js/home.js) and the
+   track slides left by one group, forever. */
+.d3-marquee { justify-content: flex-start; padding-right: 0; padding-left: 0; }
+.d3-marquee__track,
+.d3-marquee__group { display: flex; flex: none; align-items: center; gap: 24px; }
+.d3-marquee__group li { display: flex; align-items: center; gap: 24px; }
+.js .d3-marquee__track { animation: d3-marquee var(--marquee-time, 30s) linear infinite; }
+.d3-marquee:hover .d3-marquee__track { animation-play-state: paused; }
+@keyframes d3-marquee { to { transform: translateX(calc(-1 * var(--marquee-shift, 50%))); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .d3-marquee__track { animation: none; }
+  .d3-marquee { justify-content: center; }
+}
 .d3-flower { width: 17.77px; height: 16.8px; flex: none; }
 
 /* --------------------------------------------------------------- hero */
@@ -211,7 +226,7 @@ a:active > .d3-button,
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 50% 100%;
 }
 /* Only the right-hand objects come forward (Figma: from x 732 of 1440). */
 .d3-hero__cutout { clip-path: inset(0 0 0 50.83%); pointer-events: none; }
@@ -227,13 +242,13 @@ a:active > .d3-button,
 
 /* ------------------------------------------------------------ clients */
 
-.d3-clients { padding: 60px 24px; background: var(--pink); }
+.d3-clients { display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 40px 24px; background: var(--pink); }
 .d3-clients__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 32px 54px;
+  gap: 32px 56px;
   --s: 1;
 }
 .d3-logo { height: auto; }
@@ -325,7 +340,6 @@ a:active > .d3-button,
 }
 
 .d3-services__list { flex-wrap: nowrap; }
-.d3-services__list li { display: flex; align-items: center; gap: 24px; }
 .d3-services__list a { text-decoration: none; }
 .d3-services__list a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
@@ -338,9 +352,8 @@ a:active > .d3-button,
   grid-template-areas:
     "one one years"
     "count two two";
-  row-gap: 6px;
+  row-gap: 8px;
   max-width: 1245px;
-  margin: 0 auto;
   padding: 80px 40px 40px;
   box-sizing: content-box;
   color: var(--purple);
@@ -386,8 +399,9 @@ a:active > .d3-button,
   padding: 48px 32px;
   text-align: center;
 }
-.d3-card__title { font: 400 50px/1.1 var(--display); }
-.d3-card__role { font: 400 64px/1.1 var(--script); letter-spacing: .01em; }
+/* Figma ProjectInfo: title box 43px, role box 36px, 12px apart. */
+.d3-card__title { font: 400 50px/43px var(--display); }
+.d3-card__role { font: 400 64px/36px var(--script); letter-spacing: .01em; }
 @media (prefers-reduced-motion: reduce) {
   .d3-card__media img, .d3-card__media video { transition: none; }
   .d3-card:hover .d3-card__media img, .d3-card:hover .d3-card__media video { transform: none; }
@@ -397,37 +411,41 @@ a:active > .d3-button,
 
 .d3-gallery {
   position: relative;
-  aspect-ratio: 1440 / 800;
-  /* Figma: the card is inset 117.7px top and bottom, 213px each side. */
-  padding: calc(100% * 117.7 / 1440) calc(100% * 213 / 1440);
-  background: var(--magenta) url("../assets/img/home/galeria-bg.svg") center / 100% 100% no-repeat;
+  display: grid;
+  aspect-ratio: 1440 / 700;
+  overflow: hidden;
+  /* Figma: the card fills the tunnel's inner ring, 293.2px in from each
+     side and 142.5px from the top and bottom (of 1440 × 700). */
+  padding: calc(100% * 142.5 / 1440) calc(100% * 293.2 / 1440);
+  background: var(--pink);
 }
+.d3-gallery__tunnel { position: absolute; inset: 0; }
+.d3-gallery__tiles {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.d3-gallery__tiles img { width: 100%; height: 100%; object-fit: cover; }
+.d3-gallery__tiles li:nth-child(n+22) { display: none; }
+.d3-gallery__checks { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .d3-gallery__card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  height: 100%;
-  padding: 32px;
-  background: #fff;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 32px 45px;
+  background: var(--purple);
 }
 .d3-gallery__title {
   font: 400 clamp(40px, 5.56vw, 80px)/1.1 var(--display);
-  color: var(--purple);
+  color: var(--pink);
   text-align: center;
   text-transform: uppercase;
 }
-.d3-gallery__body { display: flex; flex-direction: column; gap: 32px; }
-.d3-gallery__button { width: 100%; }
-.d3-gallery__photos { display: flex; align-items: flex-start; gap: 12px; }
-.d3-gallery__photo { flex: 1 1 0; min-width: 0; }
-.d3-gallery__photo img { width: 100%; height: 100%; object-fit: cover; }
-/* Heights from the Figma frame (photos 191px wide there). */
-.d3-gallery__photo--1 { aspect-ratio: 191 / 269; }
-.d3-gallery__photo--2 { aspect-ratio: 191 / 153; }
-.d3-gallery__photo--3 { aspect-ratio: 191 / 269; }
-.d3-gallery__photo--4 { aspect-ratio: 191 / 132; }
-.d3-gallery__photo--5 { aspect-ratio: 1719 / 2560; }
 
 /* ------------------------------------------------------ call to action */
 
@@ -492,7 +510,7 @@ a:active > .d3-button,
 }
 .d3-contact__info { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; text-transform: uppercase; }
 .d3-contact__shout { font: 400 80px/.95 var(--display); letter-spacing: -.01em; color: var(--magenta); }
-.d3-contact__links { font: 400 32px/1.2 var(--display); letter-spacing: -.01em; color: var(--blush); }
+.d3-contact__links { font: 400 32px/1.2 var(--display); letter-spacing: 0; color: var(--blush); }
 .d3-contact__links a { text-decoration: none; overflow-wrap: anywhere; }
 .d3-contact__links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
@@ -501,12 +519,13 @@ a:active > .d3-button,
 .d3-form .field__control {
   width: 100%;
   margin: 0;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border: 1px solid var(--ink);
   border-radius: 0;
   background: var(--blush);
   color: var(--ink);
   font: 400 14px/1.2 var(--ui);
+  letter-spacing: .5px;
   appearance: none;
 }
 .d3-form textarea.field__control { height: 150px; resize: vertical; }
@@ -518,8 +537,58 @@ a:active > .d3-button,
 .d3-form .contact-form__status:empty { display: none; }
 .d3-form .contact-form__status--error { color: var(--sun); }
 .d3-form .contact-form__check:empty { display: none; }
-.d3-form .contact-form__submit { width: 100%; }
+.d3-form .contact-form__submit { width: 100%; min-height: 44px; }
 .d3-form .contact-form__submit[disabled] { opacity: .7; cursor: progress; }
+
+/* ------------------------------------------------------ cookie notice */
+
+/* Figma "Poups/Basic V4": 446 × 125, 20px from the left, above the hero
+   ribbon. Made by main.js. */
+.cookie-notice {
+  position: fixed;
+  left: 20px;
+  bottom: 66px;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 36px 318px 28px;
+  grid-template-areas: "icon text close" ". accept .";
+  column-gap: 16px;
+  row-gap: 6px;
+  width: 446px;
+  max-width: calc(100vw - 40px);
+  padding: 20px 16px 16px;
+  background: #d1bbf9;
+  color: var(--purple);
+}
+.cookie-notice__icon { grid-area: icon; width: 36px; height: 35px; }
+.cookie-notice__text { grid-area: text; font: 400 14px/16px var(--ui); }
+.cookie-notice__close {
+  grid-area: close;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--purple);
+  cursor: pointer;
+}
+.cookie-notice__accept {
+  grid-area: accept;
+  min-height: 42px;
+  margin: 1px 0 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  background: var(--magenta);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 500 14px/1.2 var(--ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cookie-notice__accept:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 
 /* ------------------------------------------------------------- footer */
 
@@ -527,8 +596,8 @@ a:active > .d3-button,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 80px 40px 40px;
+  gap: 18px;
+  padding: 60px 40px 44px;
   background: var(--pink);
 }
 .d3-footer__name { width: 100%; max-width: 1359px; height: auto; }
@@ -539,7 +608,7 @@ a:active > .d3-button,
   gap: 8px 24px;
   width: 100%;
   color: var(--purple);
-  font: 500 14px/1.2 var(--ui);
+  font: 500 12px/1.2 var(--ui);
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -560,7 +629,6 @@ a:active > .d3-button,
   .d3-form { width: 100%; }
   .d3-contact__shout { font-size: 64px; }
   .d3-contact__links { font-size: 28px; }
-  .d3-gallery { aspect-ratio: auto; padding: 64px 40px; }
   .d3-card__title { font-size: 40px; }
   .d3-card__role { font-size: 52px; }
 }
@@ -569,6 +637,7 @@ a:active > .d3-button,
 
 @media (max-width: 699.98px) {
   .d3-badge { top: 12px; left: 12px; width: 48px; height: 48px; }
+  .cookie-notice { left: 12px; bottom: 12px; grid-template-columns: 36px 1fr 28px; column-gap: 12px; }
 
   /* The folders line up in a row, top right, beside the badge. */
   .d3-nav { top: 12px; right: 12px; }
@@ -581,8 +650,6 @@ a:active > .d3-button,
   .d3-bar { gap: 14px; font-size: 16px; min-height: 38px; }
   /* One "Directora creativa…" between two flowers is all that fits. */
   .d3-hero__bar { font-size: 14px; gap: 10px; }
-  .d3-hero__bar span[aria-hidden],
-  .d3-hero__bar img:nth-of-type(n+3) { display: none; }
   .d3-flower { width: 14.2px; height: 13.4px; }
 
   .d3-hero { min-height: 520px; max-height: none; }
@@ -628,8 +695,7 @@ a:active > .d3-button,
     transform: translate(-50%, 30%);
   }
   .d3-stage__heading--bottom { position: relative; z-index: 0; }
-  .d3-services__list { flex-wrap: wrap; gap: 10px 16px; white-space: normal; }
-  .d3-services__list li { gap: 8px; }
+  .d3-marquee__track, .d3-marquee__group, .d3-marquee__group li { gap: 14px; }
 
   .d3-projects__head { padding: 56px 16px 24px; }
   .d3-projects__word { font-size: 14.5vw; }
@@ -639,14 +705,12 @@ a:active > .d3-button,
   .d3-card__title { font-size: 34px; }
   .d3-card__role { font-size: 42px; line-height: 1; }
 
-  .d3-gallery { padding: 48px 16px; background-size: 200% 100%; }
-  .d3-gallery__card { padding: 24px 16px; gap: 24px; }
-  .d3-gallery__body { gap: 24px; }
-  .d3-gallery__photos { flex-wrap: wrap; gap: 8px; }
-  .d3-gallery__photo { flex: 1 1 calc(50% - 4px); }
-  .d3-gallery__photo--5 { flex-basis: 100%; aspect-ratio: 4 / 5; }
-  .d3-gallery__photo--2, .d3-gallery__photo--4 { aspect-ratio: 191 / 269; }
 
+  .d3-gallery { aspect-ratio: 390 / 500; padding: 25% 12%; }
+  .d3-gallery__card { gap: 20px; padding: 24px 16px; }
+  .d3-gallery__tiles { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); }
+  .d3-gallery__tiles li:nth-child(n+22) { display: list-item; }
+  .d3-gallery__tiles li:nth-child(n+25) { display: none; }
   .d3-cta { padding: 48px 16px; }
   .d3-idea { aspect-ratio: 4 / 5; padding: 20px; }
   .d3-idea__image, .d3-idea::after { top: 12%; left: 0; width: 100%; height: 76%; }
