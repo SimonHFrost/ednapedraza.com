@@ -30,7 +30,7 @@ const MAX_LENGTH = { nombre: 100, correo: 254, mensaje: 5000 };
 const MIN_MESSAGE = 10;
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-const TEXT = {
+const TEXT_ES = {
   sent: 'Tu mensaje se envió. Te respondo pronto.',
   invalid: 'Revisa el formulario: falta tu nombre, un correo válido o un mensaje de al menos 10 caracteres.',
   tooLong: 'El mensaje es demasiado largo. Acórtalo un poco y vuelve a intentarlo.',
@@ -40,6 +40,19 @@ const TEXT = {
   notifySent: '¡Listo! Te aviso por correo en cuanto abra la tienda.',
   notifyInvalid: 'Escribe un correo válido, por ejemplo nombre@ejemplo.com.',
   notifyFailed: 'No se pudo guardar tu correo. Vuelve a intentarlo o sígueme en @ednamiau.'
+};
+
+const TEXT = TEXT_ES;
+
+/** The contact form on the English pages (en/) posts to /api/contacto?lang=en. */
+const TEXT_EN = {
+  ...TEXT_ES,
+  sent: 'Your message was sent. I’ll reply soon.',
+  invalid: 'Please check the form: it needs your name, a valid email and a message of at least 10 characters.',
+  tooLong: 'The message is too long. Please shorten it a little and try again.',
+  tooMany: 'You’ve sent several messages in a row. Please wait a minute and try again.',
+  robot: 'We couldn’t confirm you’re not a robot. Please try again or email me at edna.sapi@gmail.com.',
+  failed: 'Your message couldn’t be sent. Email me directly at edna.sapi@gmail.com.'
 };
 
 export default {
@@ -68,7 +81,7 @@ async function readGuardedForm(request, env, url, reply, text) {
 
   if (env.CONTACT_RATE_LIMIT) {
     const { success } = await env.CONTACT_RATE_LIMIT.limit({ key: clientKey(request) });
-    if (!success) return reply(429, false, TEXT.tooMany);
+    if (!success) return reply(429, false, text.tooMany);
   }
 
   let form;
@@ -77,7 +90,7 @@ async function readGuardedForm(request, env, url, reply, text) {
   } catch {
     return reply(400, false, text.invalid);
   }
-  if (!form) return reply(413, false, TEXT.tooLong);
+  if (!form) return reply(413, false, text.tooLong);
   return form;
 }
 
@@ -86,7 +99,7 @@ async function handleNotify(request, env, url) {
   const reply = request.headers.get('Accept')?.includes('application/json')
     ? replyJson
     : (status, ok, message) => replyPage(status, ok, message, '/proximamente');
-  const text = { failed: TEXT.notifyFailed, invalid: TEXT.notifyInvalid };
+  const text = { ...TEXT, failed: TEXT.notifyFailed, invalid: TEXT.notifyInvalid };
   const form = await readGuardedForm(request, env, url, reply, text);
   if (form instanceof Response) return form;
 
@@ -190,7 +203,11 @@ function sameSecret(given, expected) {
 }
 
 async function handleContact(request, env, url) {
-  const reply = request.headers.get('Accept')?.includes('application/json') ? replyJson : replyPage;
+  const english = url.searchParams.get('lang') === 'en';
+  const TEXT = english ? TEXT_EN : TEXT_ES;
+  const reply = request.headers.get('Accept')?.includes('application/json')
+    ? replyJson
+    : (status, ok, message) => replyPage(status, ok, message, english ? '/en/contacto' : '/contacto', english);
 
   const form = await readGuardedForm(request, env, url, reply, TEXT);
   if (form instanceof Response) return form;
@@ -316,21 +333,21 @@ function replyJson(status, ok, message) {
 }
 
 /** For browsers without JavaScript, where the form posts as a normal page. */
-function replyPage(status, ok, message, backLink = '/contacto') {
+function replyPage(status, ok, message, backLink = '/contacto', english = false) {
   const html = `<!doctype html>
-<html lang="es">
+<html lang="${english ? 'en' : 'es'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>${ok ? 'Mensaje enviado' : 'Mensaje no enviado'} — Edna Pedraza</title>
+  <title>${english ? (ok ? 'Message sent' : 'Message not sent') : (ok ? 'Mensaje enviado' : 'Mensaje no enviado')} — Edna Pedraza</title>
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
   <main style="min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: 80px clamp(16px, 2.78vw, 40px);">
-    <h1 style="font: 400 clamp(50px, 8vw, 80px)/.95 var(--display); text-transform: uppercase; color: var(--purple);">${ok ? '¡Gracias!' : 'Ups'}</h1>
+    <h1 style="font: 400 clamp(50px, 8vw, 80px)/.95 var(--display); text-transform: uppercase; color: var(--purple);">${ok ? (english ? 'Thank you!' : '¡Gracias!') : (english ? 'Oops' : 'Ups')}</h1>
     <p role="status" style="max-width: 560px; font: 500 16px/1.4 var(--ui); color: var(--text);">${message}</p>
-    <a class="btn" href="${backLink}">Volver al sitio</a>
+    <a class="btn" href="${backLink}">${english ? 'Back to the site' : 'Volver al sitio'}</a>
   </main>
 </body>
 </html>`;

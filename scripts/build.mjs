@@ -17,6 +17,9 @@
  *                          only its projects listed and its own <head>
  *   proyectos/<slug>.html  one page per project, from templates/project.html
  *   sitemap.xml
+ *   en/…         the English copy of every page above (and contacto, galeria,
+ *                404), from scripts/en.mjs via scripts/i18n.mjs; all pages
+ *                get the globe link to the other language
  *
  * Share images are assets/img/og/<slug>.jpg (1200×630); a project without one
  * falls back to its hero. To make one:
@@ -27,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { toEnglish, toEnglishPath, withLanguageLinks, untranslated } from './i18n.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://ednapedraza.com';
@@ -193,6 +197,10 @@ function clip(text, max = 158) {
 function read(file) {
   return fs.readFileSync(path.join(ROOT, file), 'utf8');
 }
+
+/** Spanish pages wait here for their language links (end of the build). */
+const pages = new Map();
+const page = (file, content) => pages.set(file, content);
 
 /** Writes only when the content changed, so a re-run without edits is a no-op. */
 function write(file, content) {
@@ -551,7 +559,7 @@ home = fill(home, 'seo', seoHead({
   }
 }), 'index.html');
 home = fillHomeLists(home, PROJECTS, 'index.html');
-write('index.html', home);
+page('index.html', home);
 
 let about = read('about.html');
 about = fill(about, 'seo', seoHead({
@@ -565,7 +573,7 @@ about = fill(about, 'seo', seoHead({
     ]
   }
 }), 'about.html');
-write('about.html', about);
+page('about.html', about);
 
 /* ------------------------------------------- projects list and service pages */
 
@@ -658,7 +666,7 @@ let proyectos = projectsPage({
     }
   })
 });
-write('proyectos.html', proyectos);
+page('proyectos.html', proyectos);
 
 for (const service of SERVICES) {
   const file = `${service.slug}.html`;
@@ -684,7 +692,7 @@ for (const service of SERVICES) {
       }
     })
   });
-  write(file, finishGenerated(html, 'proyectos.html, js/data.js and the SERVICES list in scripts/build.mjs'));
+  page(file, finishGenerated(html, 'proyectos.html, js/data.js and the SERVICES list in scripts/build.mjs'));
 }
 
 const template = read('templates/project.html');
@@ -692,7 +700,7 @@ const projectFiles = new Set();
 PROJECTS.forEach((project) => {
   const [file, html] = projectPage(template, project);
   projectFiles.add(path.basename(file));
-  write(file, html);
+  page(file, html);
 });
 for (const name of fs.readdirSync(path.join(ROOT, 'proyectos'))) {
   if (name.endsWith('.html') && !projectFiles.has(name)) {
@@ -702,10 +710,41 @@ for (const name of fs.readdirSync(path.join(ROOT, 'proyectos'))) {
 }
 
 const urls = ['/', ABOUT.path, PROYECTOS.path, '/contacto', '/galeria', ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
+
+/* ------------------------------------------------------- English pages */
+
+/** Every page above (and contacto, galeria, 404) gets the globe link to
+    its other-language version; en/<file> is the English copy, translated
+    with scripts/en.mjs (scripts/i18n.mjs). */
+const fileOf = (url) => (url === '/' ? 'index.html' : `${url.slice(1)}.html`);
+const englishFiles = new Set();
+for (const [url, file, options] of [...urls.map((url) => [url, fileOf(url), {}]), ['/', '404.html', { alternates: false }]]) {
+  const spanish = withLanguageLinks(pages.get(file) ?? read(file), url, 'es', options);
+  write(file, spanish);
+  const enFile = `en/${file}`;
+  englishFiles.add(enFile);
+  write(enFile, toEnglish(spanish, url, enFile, options));
+}
+for (const dir of ['en', 'en/proyectos']) {
+  if (!fs.existsSync(path.join(ROOT, dir))) continue;
+  for (const name of fs.readdirSync(path.join(ROOT, dir))) {
+    const file = `${dir}/${name}`;
+    if (name.endsWith('.html') && !englishFiles.has(file)) {
+      fs.unlinkSync(path.join(ROOT, file));
+      console.log(`removed ${file}`);
+    }
+  }
+}
+const missing = untranslated();
+if (missing.length) {
+  console.warn(`warning: ${missing.length} Spanish text(s) with no English in scripts/en.mjs (left in Spanish):`);
+  for (const line of missing) console.warn(`  ${line}`);
+}
+
 write('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...urls.map((url) => `  <url><loc>${ORIGIN}${url}</loc></url>`),
+  ...urls.flatMap((url) => [url, toEnglishPath(url)]).map((url) => `  <url><loc>${ORIGIN}${url}</loc></url>`),
   '</urlset>',
   ''
 ].join('\n'));
