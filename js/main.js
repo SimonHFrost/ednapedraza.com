@@ -7,7 +7,6 @@
 (function () {
   'use strict';
 
-  var REDIRECT_SECONDS = 8; // measured on the live 404 page (08 → 01, then home)
 
   /* ------------------------------------------------------------ old links */
 
@@ -301,50 +300,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------- 404 */
-
-  function pad(n) {
-    return n < 10 ? '0' + n : String(n);
-  }
-
-  /** Writes the count one digit per fixed-width cell (see .not-found__digit). */
-  function showCount(node, n) {
-    node.textContent = '';
-    pad(n).split('').forEach(function (digit) {
-      var cell = document.createElement('span');
-      cell.className = 'not-found__digit';
-      cell.textContent = digit;
-      node.appendChild(cell);
-    });
-  }
-
-  /** Counts 08 → 01 and then goes home (pauses while the tab is hidden).
-      Any key, tap, click or focus stops it and takes the count away, so
-      nobody is moved on while reading or using the page. */
-  function startRedirectCountdown(node) {
-    if (!node) return;
-    var remaining = REDIRECT_SECONDS;
-    showCount(node, remaining);
-    function stop() {
-      window.clearInterval(timer);
-      var countdown = node.closest('.not-found__countdown');
-      if (countdown) countdown.hidden = true;
-    }
-    ['keydown', 'pointerdown', 'focusin'].forEach(function (type) {
-      document.addEventListener(type, stop, { once: true });
-    });
-    var timer = window.setInterval(function () {
-      if (document.hidden) return;
-      remaining -= 1;
-      if (remaining <= 0) {
-        window.clearInterval(timer);
-        window.location.href = '/';
-        return;
-      }
-      showCount(node, remaining);
-    }, 1000);
-  }
-
   /* --------------------------------------------------------------- header */
 
   /** Mobile Nav (below 768px): the Menu button opens the blush panel
@@ -447,8 +402,7 @@
   /* ------------------------------------------------------------------ boot */
 
   var PAGE_SETUP = {
-    home: redirectOldServiceLink,
-    '404': function () { startRedirectCountdown(document.querySelector('[data-countdown]')); }
+    home: redirectOldServiceLink
   };
 
   /* Figma "Poups/Basic V4": the cookie notice, bottom left, until it is

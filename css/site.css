@@ -55,6 +55,18 @@
   font-display: swap;
 }
 
+/* Source Serif 4 (variable: weight + optical size), Figma's copy face on
+   About, Proyectos and the project pages. Optical sizing stays automatic,
+   which is what makes the lines break where Figma breaks them. Only pages
+   that set it download it. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* 2. Tokens (Figma section "color", 64:41082) ------------------------------ */
 
 :root {
@@ -71,7 +83,7 @@
   --green: #009561;         /* green 200: CTA diamonds */
   --red: #ff0730;           /* red 500: DividerPattern lines */
   --blue: #2358e8;          /* blue 500: focus ring */
-  --blue-300: #93ccf3;      /* folder icon */
+  --blue-300: #68c1fe;      /* folder icon (Nav component 1:701; the Home instance alone says #93ccf3) */
   --blue-100: #cdeaf9;
   --lilac: #d1bbf9;         /* purple 200: cookie notice */
   --olive: #7c995b;         /* green 300 (lime): Básicos card */
@@ -391,7 +403,10 @@ main:focus { outline: none; }
   .site-foot { gap: 20px; padding: 40px 16px 16px; }
   .site-foot__name { max-width: 358px; }
   .site-foot__row { flex-direction: column; gap: 8px; }
-  .site-foot__copy { font-size: 14px; line-height: 17px; margin: -3.5px 0 !important; }
+  /* Footer Screen=Mobile 77:41134: 'button copt' Roboto 500 12/13.2 in a
+     22px box (two lines, trimmed), so the footer is 183.4 tall. Home and
+     Projects override it to 14/16.8 as their Figma instances do. */
+  .site-foot__copy { font-size: 12px; line-height: 13.2px; margin: -2.2px 0 !important; }
   .site-foot__privacy { font-size: 12px; }
 }
 
@@ -631,6 +646,12 @@ main:focus { outline: none; }
   object-fit: cover;
   transform: translateX(-50%);
 }
+/* The photo is 799 wide in a 1138 box, so it lands on a half pixel and its
+   edge column shows past the radial fade. The fade is fully blush at the
+   sides, so trimming 1px there is invisible and removes the hairline. */
+@media (min-width: 768px) {
+  .cta__media { clip-path: inset(0 1px); }
+}
 .cta__art::after {
   content: "";
   position: absolute;
@@ -695,7 +716,8 @@ main:focus { outline: none; }
   letter-spacing: 0;
   appearance: none;
 }
-.cta-form textarea.field__control { height: 150px; padding: 13px 16px; resize: vertical; }
+/* Figma MessageInput is a plain box: no resize grip. */
+.cta-form textarea.field__control { height: 150px; padding: 13px 16px; resize: none; }
 .cta-form .field__control::placeholder { color: rgb(0 0 0 / .5); opacity: 1; }
 .cta-form .field__control:focus-visible { outline: 2px solid var(--blue); outline-offset: 0; }
 .cta-form .field__control[aria-invalid="true"] { border-color: var(--magenta); box-shadow: 0 0 0 2px var(--magenta); }

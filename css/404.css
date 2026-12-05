@@ -51,6 +51,9 @@ body.page-404 { background: var(--purple); }
   background: var(--blush);
   color: var(--purple);
   text-align: center;
+  /* Figma puts the card at x293 y183 in the 1440 × 900 frame, half a pixel
+     right of and one pixel below true centre. */
+  translate: calc(0.5 * var(--u)) var(--u);
 }
 
 .nf__title {
@@ -88,6 +91,7 @@ body.page-404 { background: var(--purple); }
     width: calc(232 * var(--u));
     min-height: calc(482 * var(--u));
     padding: calc(32 * var(--u)) calc(16 * var(--u));
+    translate: none;
   }
   .nf__code { width: calc(195.4 * var(--u)); }
   .nf__text {

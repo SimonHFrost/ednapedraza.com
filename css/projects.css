@@ -11,16 +11,7 @@
  * the window (--px), the service rows keep their pixel sizes.
  */
 
-/* Source Serif 4 (variable: weight + optical size; Figma's copy face in
-   the open service panels). Optical sizing stays automatic, which is what
-   makes the lines break where Figma breaks them. */
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("../assets/fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Source Serif 4 is declared once in css/site.css §1. */
 
 /* Hero (Figma "Hero" 1:206) ---------------------------------------------- */
 
@@ -248,4 +239,10 @@
   /* Projects: 171 × 205.2 photos, 16 apart, scrolling sideways. */
   .svc__projects { gap: 16px; }
   .svc__projects li { width: 171px; }
+}
+
+/* Footer 77:43128 (Projects-Mobile) keeps the 14/16.8 copy override of the
+   Home instance: a 27px box, so the footer is 188.4 tall. */
+@media (max-width: 767.98px) {
+  .page-projects .site-foot__copy { font-size: 14px; line-height: 16.8px; margin: 0 0 -6.6px !important; }
 }

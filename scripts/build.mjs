@@ -8,7 +8,7 @@
  *   node scripts/build.mjs
  *
  * In place, between <!-- build:NAME --> and <!-- /build:NAME --> markers:
- *   index.html   <head> SEO block, project cards, Servicios photo carousel
+ *   index.html   <head> SEO block, project cards and their count
  *   about.html   <head> SEO block
  *   proyectos.html  <head> SEO block, service rows (SERVICES below), project cards
  * Whole files:
@@ -326,15 +326,6 @@ function projectCard(project) {
     `<span class="project-card__role">${esc(project.cardRole || project.discipline)}</span></span></a></li>`;
 }
 
-/** The Servicios carousel: the Figma photo, then the creative-direction projects. */
-function figmaSlides(projects) {
-  const first = '<li class="d3-stage__slide is-current"><img src="/assets/img/home/servicio.jpg" alt="Modelo con un gran sombrero de flor amarilla sentada en el pasto entre hongos de utilería" width="900" height="1349" loading="lazy" decoding="async"></li>';
-  const rest = projects
-    .filter((project) => project.hero && /Dirección Creativa/i.test(project.discipline))
-    .map((project) => `<li class="d3-stage__slide"><img src="${esc(project.hero)}" alt="${esc(project.title)}" width="1600" height="1000" loading="lazy" decoding="async"></li>`);
-  return [first, ...rest];
-}
-
 // As in the Figma file, the list opens with Coca Cola rather than
 // Fruti-Fantasti Meow, whose photo is already the hero just above.
 const HOME_FIRST = 'coca-cola-alina';
@@ -344,7 +335,6 @@ const listOrder = (projects) => [...projects].sort((a, b) => (b.slug === HOME_FI
 
 function fillHomeLists(html, projects, file) {
   html = fill(html, 'd3-projects', listOrder(projects).map(projectCard), file);
-  html = fill(html, 'd3-slides', figmaSlides(projects), file);
   const countTag = /(<span class="d3-projects__meta d3-projects__count">)\(\d+\)(<\/span>)/;
   if (!countTag.test(html)) throw new Error(`${file}: no d3-projects__count`);
   return html.replace(countTag, (_, open, close) => `${open}(${projects.length})${close}`);
@@ -477,11 +467,16 @@ function projectArticle(project) {
     ...projectGallery(project).map((line) => `  ${line}`),
     '</article>',
     '<nav class="pd-nav" aria-label="Más proyectos">',
-    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--prev" href="${projectPath(prev)}" rel="prev"><span class="visually-hidden">Anterior: </span>${esc(prev.title)}</a>`,
+    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--prev" href="${projectPath(prev)}" rel="prev"><span class="visually-hidden">Anterior: </span>${navLabel(prev)}</a>`,
     '  <p class="pd-nav__title">Siguiente Historias</p>',
-    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--next" href="${projectPath(next)}" rel="next"><span class="visually-hidden">Siguiente: </span>${esc(next.title)}</a>`,
+    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--next" href="${projectPath(next)}" rel="next"><span class="visually-hidden">Siguiente: </span>${navLabel(next)}</a>`,
     '</nav>'
   ];
+}
+
+// Prev/next label: optional navTitle with '\n' forces the Figma line break (e.g. 'Coca Cola x \nAlina Montero').
+function navLabel(project) {
+  return (project.navTitle || project.title).split('\n').map(esc).join(' <br>');
 }
 
 function projectPage(template, project) {
@@ -706,7 +701,7 @@ for (const name of fs.readdirSync(path.join(ROOT, 'proyectos'))) {
   }
 }
 
-const urls = ['/', ABOUT.path, PROYECTOS.path, ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
+const urls = ['/', ABOUT.path, PROYECTOS.path, '/contacto', '/galeria', ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
 write('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

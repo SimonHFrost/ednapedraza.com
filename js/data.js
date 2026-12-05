@@ -70,6 +70,7 @@
     {
       slug: 'coca-cola-alina',
       title: 'Coca Cola x Alina Montero',
+      navTitle: 'Coca Cola x\nAlina Montero',
       discipline: 'Fashion Styling',
       client: 'Coca Cola / Stink',
       color: '#d1bbf9',
@@ -184,6 +185,7 @@
     {
       slug: 'mabel-meow',
       title: 'Mabel Cadena x MEOW',
+      navTitle: 'Mabel Cadena x\nMEOW',
       discipline: 'Fashion Styling',
       client: 'MEOW Magazine',
       color: '#93ccf3',
@@ -231,6 +233,7 @@
     {
       slug: 'kfc-alina',
       title: 'KFC x Alina Montero',
+      navTitle: 'KFC x\nAlina Montero',
       discipline: 'Fashion Styling',
       client: 'KFC',
       color: '#e8f2bc',

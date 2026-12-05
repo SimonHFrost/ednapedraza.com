@@ -316,7 +316,7 @@ function replyJson(status, ok, message) {
 }
 
 /** For browsers without JavaScript, where the form posts as a normal page. */
-function replyPage(status, ok, message, backLink = '/#contacto') {
+function replyPage(status, ok, message, backLink = '/contacto') {
   const html = `<!doctype html>
 <html lang="es">
 <head>
@@ -324,13 +324,13 @@ function replyPage(status, ok, message, backLink = '/#contacto') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>${ok ? 'Mensaje enviado' : 'Mensaje no enviado'} — Edna Pedraza</title>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/site.css">
 </head>
-<body style="padding-bottom: 0; background: var(--c-contact-page);">
-  <main class="contact" style="min-height: 100vh; display: block;">
-    <h1 class="contact__title">${ok ? '¡Gracias!' : 'Ups'}</h1>
-    <p class="contact-form__status">${message}</p>
-    <p class="contact__links"><a href="${backLink}">Volver al sitio</a></p>
+<body>
+  <main style="min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: 80px clamp(16px, 2.78vw, 40px);">
+    <h1 style="font: 400 clamp(50px, 8vw, 80px)/.95 var(--display); text-transform: uppercase; color: var(--purple);">${ok ? '¡Gracias!' : 'Ups'}</h1>
+    <p role="status" style="max-width: 560px; font: 500 16px/1.4 var(--ui); color: var(--text);">${message}</p>
+    <a class="btn" href="${backLink}">Volver al sitio</a>
   </main>
 </body>
 </html>`;

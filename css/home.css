@@ -198,11 +198,9 @@ img.stage__layer { max-width: none; }
 /* Galeria title I43:34229;43:33726: Anton 80/76 (mobile 40/38). The
    negative margins keep the box at Figma's 69px (mobile 2 lines, 74px). */
 [data-page="home"] .galeria__title { margin: -3.5px 0; line-height: 0.95; }
-/* MessageInput: a plain field, no resize grip. */
-[data-page="home"] .cta-form textarea.field__control { resize: none; }
 @media (max-width: 767.98px) {
   [data-page="home"] .galeria__title { margin: -2px 0; line-height: 38px; }
   /* 'button copt' 77:42727: Roboto 500 14/16.8, a 27px box at y 8074.4
      (two lines overflow it), so 'Aviso de Privacidad' stays at 8109.4. */
-  [data-page="home"] .site-foot__copy { line-height: 16.8px; margin: 0 0 -6.6px !important; }
+  [data-page="home"] .site-foot__copy { font-size: 14px; line-height: 16.8px; margin: 0 0 -6.6px !important; }
 }
