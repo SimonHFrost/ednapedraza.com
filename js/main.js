@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  /** English pages (en/, written by scripts/build.mjs) say so on <html>. */
+  var ENGLISH = document.documentElement.lang === 'en';
+  function t(es, en) { return ENGLISH ? en : es; }
+
 
   /* ------------------------------------------------------------ old links */
 
@@ -60,9 +64,9 @@
   function validateField(field) {
     var value = field.value.trim();
     if (!value) return field.getAttribute('data-required-message');
-    if (field.type === 'email' && !EMAIL_PATTERN.test(value)) return 'Escribe un correo válido, por ejemplo nombre@ejemplo.com.';
+    if (field.type === 'email' && !EMAIL_PATTERN.test(value)) return t('Escribe un correo válido, por ejemplo nombre@ejemplo.com.', 'Enter a valid email, for example name@example.com.');
     var min = Number(field.getAttribute('data-minlength') || 0);
-    if (min && value.length < min) return 'Escribe al menos ' + min + ' caracteres.';
+    if (min && value.length < min) return t('Escribe al menos ' + min + ' caracteres.', 'Write at least ' + min + ' characters.');
     return '';
   }
 
@@ -114,7 +118,7 @@
         sitekey: siteKey,
         action: action || 'contacto',
         appearance: 'interaction-only',
-        language: 'es',
+        language: ENGLISH ? 'en' : 'es',
         'response-field': false,
         callback: function (value) {
           failed = false;
@@ -198,7 +202,7 @@
     var submit = form.querySelector('[type="submit"]');
     var sending = false;
     var spamCheck = createSpamCheck(form, form.querySelector('[data-spam-check]'), function () {
-      if (sending) showStatus(status, 'Marca la casilla para confirmar que no eres un robot.');
+      if (sending) showStatus(status, t('Marca la casilla para confirmar que no eres un robot.', 'Tick the box to confirm you’re not a robot.'));
     });
     form.noValidate = true; // show our messages, not the browser's
     form.addEventListener('focusin', spamCheck.start);
@@ -230,7 +234,7 @@
       // aria-disabled rather than disabled, so the button keeps keyboard focus.
       sending = true;
       submit.setAttribute('aria-disabled', 'true');
-      showStatus(status, 'Enviando…');
+      showStatus(status, t('Enviando…', 'Sending…'));
       spamCheck.token().then(function (token) {
         return sendContactForm(form, token);
       }).then(function (result) {
@@ -238,12 +242,12 @@
         submit.removeAttribute('aria-disabled');
         spamCheck.reset();
         if (!result.ok) {
-          showStatus(status, result.message || 'No se pudo enviar el mensaje. Escríbeme directamente a edna.sapi@gmail.com.', true);
+          showStatus(status, result.message || t('No se pudo enviar el mensaje. Escríbeme directamente a edna.sapi@gmail.com.', 'Your message couldn’t be sent. Email me directly at edna.sapi@gmail.com.'), true);
           return;
         }
         form.reset();
         fields.forEach(function (field) { field.removeAttribute('aria-invalid'); });
-        showStatus(status, '¡Gracias, ' + name + '! Tu mensaje se envió. Te respondo pronto.');
+        showStatus(status, t('¡Gracias, ' + name + '! Tu mensaje se envió. Te respondo pronto.', 'Thank you, ' + name + '! Your message was sent. I’ll reply soon.'));
       });
     });
   }
@@ -261,7 +265,7 @@
     var submit = form.querySelector('[type="submit"]');
     var sending = false;
     var spamCheck = createSpamCheck(form, form.querySelector('[data-spam-check]'), function () {
-      if (sending) showStatus(status, 'Marca la casilla para confirmar que no eres un robot.');
+      if (sending) showStatus(status, t('Marca la casilla para confirmar que no eres un robot.', 'Tick the box to confirm you’re not a robot.'));
     }, 'avisame');
     form.noValidate = true;
     form.addEventListener('focusin', spamCheck.start);
@@ -281,7 +285,7 @@
       }
       sending = true;
       submit.setAttribute('aria-disabled', 'true');
-      showStatus(status, 'Enviando…');
+      showStatus(status, t('Enviando…', 'Sending…'));
       spamCheck.token().then(function (token) {
         return sendContactForm(form, token);
       }).then(function (result) {
@@ -417,8 +421,8 @@
     box.innerHTML =
       '<img class="cookie-notice__icon" src="/assets/img/site/cookie.svg" alt="" width="36" height="35">' +
       '<p class="cookie-notice__text" lang="en">We use third-party cookies to provide you the best user experience and for performance analytics.</p>' +
-      '<button class="cookie-notice__close" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path transform="translate(4.167 4.167)" d="M1.167 11.667 0 10.5l4.667-4.667L0 1.167 1.167 0l4.666 4.667L10.5 0l1.167 1.167L7 5.833l4.667 4.667-1.167 1.167L5.833 7Z" fill="currentColor"/></svg></button>' +
-      '<button class="btn btn--big btn--pink cookie-notice__accept" type="button">Aceptar</button>';
+      '<button class="cookie-notice__close" type="button" aria-label="' + t('Cerrar', 'Close') + '"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path transform="translate(4.167 4.167)" d="M1.167 11.667 0 10.5l4.667-4.667L0 1.167 1.167 0l4.666 4.667L10.5 0l1.167 1.167L7 5.833l4.667 4.667-1.167 1.167L5.833 7Z" fill="currentColor"/></svg></button>' +
+      '<button class="btn btn--big btn--pink cookie-notice__accept" type="button">' + t('Aceptar', 'Accept') + '</button>';
     function close(value) {
       try { localStorage.setItem(KEY, value); } catch (e) { /* ignore */ }
       box.remove();

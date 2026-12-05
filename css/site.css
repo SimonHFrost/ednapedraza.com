@@ -241,6 +241,26 @@ main:focus { outline: none; }
 @keyframes badge-spin { to { transform: rotate(72deg); } }
 @media (prefers-reduced-motion: reduce) { .site-badge:hover img { animation: none; } }
 
+/* 5b. Language switch ---------------------------------------------------- */
+
+/* The globe next to the badge (designer's Figma comment on Home, 2026-12-05):
+   a small Button with the globe and the other language's code; it goes to
+   the same page in that language (Spanish at /, English at /en/). Desktop:
+   fixed beside the badge, centred on it. Phones: in the Mobile Nav bar,
+   after the badge. */
+.site-lang {
+  position: fixed;
+  top: 33px;
+  left: 92px;
+  z-index: 40;
+  gap: 6px;
+  padding: 6px 10px 6px 8px;
+  text-decoration: none;
+  font: 500 14px/20px var(--ui);
+  letter-spacing: 1px;
+}
+.site-lang svg { width: 20px; height: 20px; }
+
 /* 6. Desktop nav (Figma "Nav" 1:701) ---------------------------------------- */
 
 /* 106 × 250 at x 1314, y 20 of the 1440 frame: three Button-groups
@@ -308,6 +328,13 @@ main:focus { outline: none; }
     z-index: 2;
     width: 46px;
     height: 46px;
+  }
+  .site-lang {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 2;
+    margin: 0 auto 0 12px;
   }
   .site-head__toggle {
     position: relative;
