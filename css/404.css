@@ -1,0 +1,105 @@
+/*
+ * 404 page: Figma "404" 96:3771 (1440 × 900) / "404-mobile" 96:4023
+ * (390 × 812). The page is one screen: a purple background, the tunnel of
+ * photo tiles (one picture, cropped to fill the window) and the blush card
+ * in the middle.
+ *
+ * The card scales with the tunnel (--s: the picture's cover scale), so it
+ * keeps covering the tunnel's opening, but never so big that it runs under
+ * the menu or past the window (--u: one Figma px of the card).
+ */
+
+body.page-404 { background: var(--purple); }
+
+.nf {
+  --vh: 1vh;
+  --s: max(100vw / 1440, var(--vh) * 100 / 900);
+  --u: min(var(--s), (100vw - 280px) / 855, (var(--vh) * 100 - 80px) / 536);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--vh) * 100);
+  padding: 20px 0;
+  overflow: hidden;
+  background: var(--purple);
+}
+@supports (height: 100svh) {
+  .nf { --vh: 1svh; }
+}
+
+.nf__tunnel { position: absolute; inset: 0; }
+.nf__tunnel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Figma "Galeria" card: blush, 32px padding, content centred 24px apart. */
+.nf__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+  width: calc(855 * var(--u));
+  min-height: calc(536 * var(--u));
+  padding: calc(32 * var(--u));
+  background: var(--blush);
+  color: var(--purple);
+  text-align: center;
+}
+
+.nf__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  margin: 0;
+  font-weight: 400;
+}
+
+/* The drawn "404" (Figma group "heading", three vectors, 482.5 × 288.7). */
+.nf__code { width: calc(482.53 * var(--u)); height: auto; aspect-ratio: 482.53 / 288.66; }
+
+/* Anton 50/55, centred; the Figma box is trimmed to the caps (43 tall). */
+.nf__text {
+  display: block;
+  margin: calc(-6 * var(--u)) 0;
+  font: 400 calc(50 * var(--u)) / calc(55 * var(--u)) var(--display);
+}
+
+/* Portrait windows (phones, and tablets held upright): the 404-mobile
+   composition (portrait tunnel, tall card). Phones turned sideways keep
+   the wide one, which fits a short window better. The picture's <source>
+   uses the same query. */
+@media (max-aspect-ratio: 4/5) {
+  .nf {
+    --s: max(100vw / 390, var(--vh) * 100 / 812);
+    --u: min(var(--s), (100vw - 32px) / 232, (var(--vh) * 100 - 160px) / 482);
+    padding: 80px 0;
+  }
+  /* 404-mobile card: 232 × 482, padding 32 / 16, the "404" 195.4 wide,
+     Anton 30/33 in a 200px column (three lines, 92 tall trimmed). */
+  .nf__card {
+    width: calc(232 * var(--u));
+    min-height: calc(482 * var(--u));
+    padding: calc(32 * var(--u)) calc(16 * var(--u));
+  }
+  .nf__code { width: calc(195.4 * var(--u)); }
+  .nf__text {
+    width: calc(200 * var(--u));
+    margin: calc(-3.5 * var(--u)) 0;
+    font-size: calc(30 * var(--u));
+    line-height: calc(33 * var(--u));
+  }
+}
+
+/* Portrait tablets keep the desktop folder menu at the top right: keep the
+   card clear of it. */
+@media (min-width: 768px) and (max-aspect-ratio: 4/5) {
+  .nf { --u: min(var(--s), (100vw - 280px) / 232, (var(--vh) * 100 - 160px) / 482); }
+}

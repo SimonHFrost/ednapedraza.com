@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- The contact page (/contacto), from the Figma frames "Contact" (77:43594)
+     and "Contact-Mobile" (77:43684): the shared CTA block, Order=Magic
+     bottom (contact panel first, artwork below), and the footer. The form
+     posts to the Worker (worker/index.js); js/main.js drives it. -->
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX</title>
+  <meta name="description" content="Escríbele a Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX, para campañas, editoriales y producciones: edna.sapi@gmail.com o @ednamiau en Instagram.">
+  <link rel="canonical" href="https://ednapedraza.com/contacto">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Edna Pedraza">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Contacto — Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX">
+  <meta property="og:description" content="Escríbele a Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX, para campañas, editoriales y producciones: edna.sapi@gmail.com o @ednamiau en Instagram.">
+  <meta property="og:url" content="https://ednapedraza.com/contacto">
+  <meta property="og:image" content="https://ednapedraza.com/assets/img/og/about.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fotografía de una producción de Edna Pedraza.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://ednapedraza.com/contacto",
+    "name": "Contacto — Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX",
+    "description": "Escríbele a Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX, para campañas, editoriales y producciones: edna.sapi@gmail.com o @ednamiau en Instagram.",
+    "inLanguage": "es",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://ednapedraza.com/#edna",
+      "name": "Edna Pedraza",
+      "url": "https://ednapedraza.com/",
+      "email": "edna.sapi@gmail.com",
+      "sameAs": [
+        "https://www.instagram.com/ednamiau/"
+      ]
+    }
+  }
+  </script>
+  <meta name="theme-color" content="#ffc3eb">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/contact.css">
+  <script src="/js/shop-link.js" defer></script>
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body class="page-contact" data-page="contact">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-head">
+    <a class="site-badge" href="/" aria-label="Edna Pedraza, inicio">
+      <img src="/assets/img/site/badge.svg" alt="" width="60" height="60">
+    </a>
+    <button class="btn btn--big site-head__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="site-head__toggle-open">Menu</span>
+      <span class="site-head__toggle-close">Cerrar <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about" lang="en"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">About</span></a></li>
+        <li><a class="site-nav__link" href="/proyectos"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Proyectos</span></a></li>
+        <li><a class="site-nav__link" href="/contacto" aria-current="page"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Contacto</span></a></li>
+        <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (on every page
+             and in templates/project.html), drop the shop lines in _redirects,
+             then run node scripts/build.mjs. -->
+        <li hidden><a class="site-nav__link" href="/proximamente" lang="en" data-shop-link data-hold-href="/tienda"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Shop</span></a></li>
+      </ul>
+      <img class="site-nav__logo" src="/assets/img/site/edna-pedraza-pink.svg" alt="" width="357" height="57">
+    </nav>
+  </header>
+
+  <main id="main" class="contact" tabindex="-1">
+    <section class="cta cta--magic-bottom" id="contacto" aria-labelledby="contacto-heading">
+      <div class="cta__inner">
+        <div class="cta__art">
+          <video class="cta__media" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+          <h2 class="cta__title" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
+        </div>
+
+        <div class="cta__contact">
+          <div class="cta__info">
+            <h1 class="cta__shout" id="contacto-heading">¡Escríbeme <br>y armamos algo!</h1>
+            <ul class="cta__links">
+              <li><a class="btn-link btn-link--big" href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a></li>
+              <li><a class="btn-link btn-link--big" href="https://www.instagram.com/ednamiau/" rel="noopener">@ednamiau</a></li>
+            </ul>
+          </div>
+
+          <!-- Posts to the site's Worker (worker/index.js), which emails Edna.
+               main.js validates it and sends it with fetch; without
+               JavaScript it posts as a normal page. -->
+          <form class="contact-form cta-form" data-contact-form action="/api/contacto" method="post" aria-label="Formulario de contacto">
+            <div class="field">
+              <label class="visually-hidden" for="f-nombre">Nombre</label>
+              <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name"
+                     placeholder="Nombre Apellido" required maxlength="100" aria-describedby="f-nombre-error"
+                     data-required-message="Escribe tu nombre.">
+              <p class="field__error" id="f-nombre-error"></p>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="f-correo">Correo</label>
+              <input class="field__control" id="f-correo" name="correo" type="email" autocomplete="email"
+                     placeholder="nombre@ejemplo.com" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                     aria-describedby="f-correo-error"
+                     data-required-message="Escribe tu correo.">
+              <p class="field__error" id="f-correo-error"></p>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="f-mensaje">Mensaje</label>
+              <textarea class="field__control" id="f-mensaje" name="mensaje" placeholder="Cuéntame tu idea..."
+                        required minlength="10" maxlength="5000" aria-describedby="f-mensaje-error" data-minlength="10"
+                        data-required-message="Escribe un mensaje."></textarea>
+              <p class="field__error" id="f-mensaje-error"></p>
+            </div>
+            <!-- Spam trap: hidden from people, but bots fill it in and the
+                 Worker then drops the message. -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="f-sitio-web">Deja este campo vacío</label>
+              <input id="f-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <!-- Spam check (Cloudflare Turnstile, set up by main.js). -->
+            <div class="contact-form__check" data-spam-check></div>
+            <button class="btn btn--big btn--pink contact-form__submit" type="submit">Enviar</button>
+            <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <img class="site-foot__name" src="/assets/img/site/edna-pedraza.svg" alt="Edna Pedraza" width="1360" height="218" loading="lazy" decoding="async">
+    <div class="site-foot__row">
+      <p class="site-foot__copy">© 2026 Edna Pedraza. Todos los derechos reservados.</p>
+      <p class="site-foot__privacy">Aviso de Privacidad</p>
+    </div>
+  </footer>
+</body>
+</html>

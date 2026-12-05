@@ -1,232 +1,208 @@
 /*
- * The home page (index.html), from the Figma file "Edna Pedraza" (Home
- * frame 1:8, 1440 wide; Home-Mobile 77:42070, 390 wide). Shared parts
- * (fonts, tokens, buttons, nav, badge, bars, project cards, Galeria, CTA,
- * footer, cookie notice) are in css/site.css, loaded first.
+ * The home page (index.html), from the Figma file "Edna Pedraza": Home 1:8
+ * (1440 wide) and Home-Mobile 77:42070 (390 wide, below 768px). Shared
+ * parts (tokens, buttons, header, bars and marquees, project cards,
+ * Galeria, CTA, footer, cookie notice) are in css/site.css, loaded first.
  *
- * --px (site.css) is one Figma pixel, so the compositions that scale with
- * the window are written in Figma pixels. Phones: below 768px.
+ * The full-bleed blocks (hero, Servicios stage) are Figma frames scaled to
+ * the window: they are size containers and --u is one Figma pixel of them
+ * (1440 wide on desktop, 390 on phones).
  */
 
-.d3-arrow { width: 20px; height: 20px; }
-.d3-arrow--up, .d3-arrow--down { transform: rotate(90deg); }
-
-/* The cookie notice sits 20px above the hero ribbon (Figma: y 709 of 900). */
-.cookie-notice { bottom: 66px; }
+/* The cookie notice sits 20px above the hero ribbon (Figma Poups at y 709
+   of the 900 hero: bottom 66). Phones keep the shared 16px. */
+@media (min-width: 768px) { .cookie-notice { bottom: 66px; } }
 
 /* --------------------------------------------------------------- hero */
 
-.d3-hero {
+/* Figma "Hero": 1440 × 900. The photo fills it (FILL, centred); the name
+   (vector 99:4227) is 804 × 129 at 318, 20; the cut-out copy of the photo
+   (heroImage 1:16) covers x 732 to the right edge and comes in front of
+   the name; the ribbon is the bottom 46px. */
+.home-hero {
+  container-type: inline-size;
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
-  max-height: calc(var(--px) * 1440);
+  aspect-ratio: 1440 / 900;
   overflow: hidden;
-  background: var(--lemon);
+  background: var(--white);
 }
-.d3-hero__photo,
-.d3-hero__cutout {
+.home-hero__photo img,
+.home-hero__cutout img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 100%;
 }
-/* Only the right-hand objects come forward (Figma: from x 732 of 1440). */
-.d3-hero__cutout { clip-path: inset(0 0 0 50.83%); pointer-events: none; }
-.d3-hero__name {
+.home-hero__cutout img { clip-path: inset(0 0 0 calc(100cqw * 732 / 1440)); pointer-events: none; }
+.home-hero__name {
   position: absolute;
-  top: 20px;
-  left: calc(50% - 1px);
-  width: min(900px, 62.5vw);
-  transform: translateX(-50%);
+  top: calc(100cqw * 20 / 1440);
+  left: calc(100cqw * 318 / 1440);
+  width: calc(100cqw * 804.08 / 1440);
+  line-height: 0;
 }
-.d3-hero__name img { width: 100%; height: auto; }
-.d3-hero__bar { position: absolute; right: 0; bottom: 0; left: 0; }
+.home-hero__name img { width: 100%; height: auto; }
+.home-hero__bar { position: absolute; right: 0; bottom: 0; left: 0; }
 
 /* ------------------------------------------------------------ clients */
 
-.d3-clients { display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 40px 24px; background: var(--pink); }
-.d3-clients__list {
+/* Figma "ClientLogos-infinite scroll": 170 tall (60 above and below the
+   50px Ben & Frank logo), logos 56px apart, sliding forever. */
+.home-clients { background: var(--pink); }
+.home-clients__strip {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 32px 56px;
-  --s: 1;
+  overflow: hidden;
+  padding: 60px 0;
 }
-.d3-logo { height: auto; }
-.d3-logo--gq { width: calc(77px * var(--s)); }
-.d3-logo--coca { width: calc(125px * var(--s)); }
-.d3-logo--vogue { width: calc(120px * var(--s)); margin: 0 1px; }
-.d3-logo--crocs { width: calc(158px * var(--s)); }
-.d3-logo--benfrank { width: calc(220px * var(--s)); margin: 0 calc(12px * var(--s)); }
-.d3-logo--bazaar { width: calc(155px * var(--s)); }
+.home-clients .marquee__track,
+.home-clients .marquee__group { gap: 56px; }
+.home-clients li { display: flex; flex: none; align-items: center; }
+.home-clients img { display: block; max-width: none; height: auto; }
+/* Without the moving copies (no JavaScript, or reduced motion) the logos
+   sit centred, as in the desktop frame. */
+.no-js .home-clients__strip { justify-content: center; }
+@media (prefers-reduced-motion: reduce) {
+  .home-clients__strip { justify-content: center; }
+  .home-clients [data-marquee-copy] { display: none; }
+  .home-clients .marquee__track { transform: none !important; }
+}
 
 /* ----------------------------------------------------------- services */
 
-.d3-services { background: var(--lemon); }
+.home-services { container-type: inline-size; background: var(--sun); }
 
-/* The 1440 × 900 Figma composition, scaled to the window width. */
-.d3-stage {
+/* One stage per service, all in the same 1440 × 900 box; the current one
+   fades in. Layers are placed from their Figma boxes (--x --y --w --h). */
+.stage {
+  --u: calc(100cqw / 1440);
   position: relative;
-  aspect-ratio: 1440 / 900;
+  height: calc(900 * var(--u));
   overflow: hidden;
-  background: var(--lemon);
 }
-.d3-stage > * { position: absolute; }
-.d3-stage img { max-width: none; }
-.d3-stage__backdrop { left: 0; width: 100%; }
-.d3-stage__backdrop--top { top: 0; height: 18.23%; }
-.d3-stage__backdrop--bottom { top: 81.08%; height: 18.92%; }
-/* Purple dots on lemon: the Figma shader "Pattern grid" (circle, hex grid,
-   cells 100 apart and dots 64 across, at scale .26), drawn with gradients.
-   --dot is one shader pixel. */
-.d3-dots {
-  --dot: calc(var(--px) * .26);
-  background-color: var(--lemon);
-  background-image:
-    radial-gradient(circle at 50% 50%, var(--purple) calc(var(--dot) * 32), transparent calc(var(--dot) * 32 + .6px)),
-    radial-gradient(circle at 50% 50%, var(--purple) calc(var(--dot) * 32), transparent calc(var(--dot) * 32 + .6px));
-  background-size: calc(var(--dot) * 100) calc(var(--dot) * 173.2);
-  background-position: 50% 50%, calc(50% + var(--dot) * 50) calc(50% + var(--dot) * 86.6);
-}
-/* Desktop: dots only on the side walls (phones dot the whole stage). */
-@media (min-width: 768px) { .d3-stage.d3-dots { background-image: none; } }
-/* The side walls of the tunnel: the ceiling and floor cut them diagonally. */
-.d3-stage__wall { top: 0; height: 100%; }
-.d3-stage__wall--left { left: 0; width: 24.31%; clip-path: polygon(0 0, 100% 18.23%, 100% 81.08%, 0 100%); }
-.d3-stage__wall--right { left: 76.11%; width: 23.89%; clip-path: polygon(0 18.23%, 100% 0, 100% 100%, 0 81.08%); }
-.d3-stage__outline { inset: .1% .14%; width: 99.72%; height: 99.8%; }
-.d3-stage__heading img { width: 100%; height: 100%; }
-.d3-stage__heading--top { top: 1.11%; left: 29.58%; width: 41.53%; height: 15.89%; }
-.d3-stage__heading--bottom { top: 81.22%; left: 23.33%; width: 58.34%; height: 18.78%; }
-.d3-stage__media {
-  top: 18.23%;
-  left: 24.31%;
-  width: 51.8%;
-  height: 62.85%;
-  padding: calc(var(--px) * 20);
-}
-.d3-stage__frame {
-  position: absolute;
-  inset: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
-  z-index: 2;
-  pointer-events: none;
-}
-.d3-stage__slides { position: absolute; inset: 0; overflow: hidden; }
-.d3-stage__slide {
-  position: absolute;
-  inset: 0;
+.stage__states,
+.stage__state { position: absolute; inset: 0; }
+.stage__state {
   opacity: 0;
   visibility: hidden;
   transition: opacity .45s ease, visibility 0s linear .45s;
 }
-.d3-stage__slide.is-current { opacity: 1; visibility: visible; transition: opacity .45s ease; }
-.d3-stage__slide img { width: 100%; height: 100%; object-fit: cover; }
-.d3-stage__toolbar {
-  position: relative;
+.stage__state.is-current { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .stage__state, .stage__state.is-current { transition: none; }
+}
+.stage__back img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.stage__layer {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin: 0;
+  line-height: 0;
+}
+.stage__layer > img { width: 100%; height: 100%; max-width: none; }
+img.stage__layer { max-width: none; }
+.stage__decor { object-fit: cover; pointer-events: none; }
+
+/* Figma ServiceMedia: 746 × 565.7 at 350, 164, the photo filling it. */
+.stage__media { --x: 350; --y: 164; --w: 746; --h: 565.71; --mx: 94.79; --my: 127.59; --mw: 202.04; --mh: 440; overflow: hidden; }
+.stage__media img { object-fit: cover; }
+
+/* Figma MediaToolbar: "Ver proyectos" and the two arrows, 20px inside the
+   photo (phones: 12px in, the arrows out on the right-hand wall). */
+.stage__link {
+  position: absolute;
+  top: calc(184 * var(--u));
+  left: calc(370 * var(--u));
+  z-index: 2;
+}
+.stage__controls {
+  position: absolute;
+  top: calc(184 * var(--u));
+  left: calc(1038 * var(--u));
   z-index: 3;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 8px;
 }
-.d3-stage__arrows { display: flex; flex-direction: column; gap: 8px; }
-.d3-stage__bubbles {
-  top: 34.89%;
-  left: 18.68%;
-  width: 60.37%;
-  height: 92.44%;
-  object-fit: cover;
-  pointer-events: none;
-}
+.stage__controls .btn--icon { width: 38px; height: 38px; padding: 0; }
+.stage__arrow { transform: rotate(90deg); }
 
-.d3-services__list { flex-wrap: nowrap; }
-.d3-services__list a { text-decoration: none; }
-.d3-services__list a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* The services ribbon under the stage (Figma 1:114; not on phones). */
+.home-services__list { flex-wrap: nowrap; }
 
 /* ----------------------------------------------------------- projects */
 
-.d3-projects { background: var(--pink); }
-.d3-projects__head {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "one one years"
-    "count two two";
-  row-gap: 8px;
-  max-width: 1245px;
-  padding: 80px 40px 40px;
-  box-sizing: content-box;
+/* Figma "ProjectsHeader": 80 / 40 / 40 padding; two rows of Anton 150/135
+   (letter-spacing -1.5) in a 1245 box, 8px apart: PROYECTOS then the
+   years (top), the count (bottom) then SELECCIONADOS set right. */
+.home-projects { background: var(--pink); }
+.home-projects__head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--px));
+  width: calc(1325 * var(--px));
+  max-width: 100%;
+  padding: calc(80 * var(--px)) calc(40 * var(--px)) calc(40 * var(--px));
   color: var(--purple);
   text-transform: uppercase;
 }
-.d3-projects__word {
-  font: 400 clamp(64px, 10.42vw, 150px)/.9 var(--display);
-  letter-spacing: -.01em;
+.home-projects__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0;
 }
-.d3-projects__word--one { grid-area: one; }
-.d3-projects__word--two { grid-area: two; text-align: right; }
-.d3-projects__meta { font: 600 20px/1.1 var(--condensed); letter-spacing: .4px; white-space: nowrap; }
-.d3-projects__years { grid-area: years; align-self: start; }
-.d3-projects__count { grid-area: count; align-self: end; }
+.home-projects__row--two { align-items: flex-end; }
+.home-projects__word {
+  font: 400 calc(150 * var(--px))/calc(135 * var(--px)) var(--display);
+  letter-spacing: calc(-1.5 * var(--px));
+  white-space: nowrap;
+}
+.d3-projects__meta { font: 600 20px/22px var(--condensed); letter-spacing: .4px; white-space: nowrap; }
 
 /* -------------------------------------------------------------- phones */
 
+/* Home-Mobile 77:42070: hero 390 × 812 (photo 800 tall, name 357 × 58 at
+   16.5, 82, ribbon 42 at the bottom), logos 130 tall, stage 390 × 700,
+   no services ribbon, projects header 154 tall. */
 @media (max-width: 767.98px) {
+  .home-hero { aspect-ratio: auto; height: 812px; }
+  .home-hero__photo img { height: 800px; }
+  .home-hero__cutout { display: none; }
+  .home-hero__name { top: 82px; left: 16.5px; width: calc(100% - 33px); }
 
-  .d3-hero { min-height: 520px; max-height: none; }
-  .d3-hero__name { top: 84px; width: calc(100% - 32px); left: 50%; }
+  .home-clients__strip { padding: 40px 0; }
 
-  .d3-clients { padding: 40px 16px; }
-  .d3-clients__list { --s: .62; gap: 24px 28px; }
-
-  /* The stage restacks: dots behind, names above and below the photo. */
-  .d3-stage {
-    aspect-ratio: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 0 8px;
+  .stage { --u: calc(100cqw / 390); height: calc(700 * var(--u)); }
+  .stage__layer {
+    left: calc(var(--mx) * var(--u));
+    top: calc(var(--my) * var(--u));
+    width: calc(var(--mw) * var(--u));
+    height: calc(var(--mh) * var(--u));
   }
-  .d3-stage > * { position: relative; }
-  .d3-stage__backdrop, .d3-stage__wall, .d3-stage__outline { display: none; }
-  .d3-stage.d3-dots { --dot: .26px; }
-  .d3-stage__heading { width: 100%; height: auto; padding: 12px 16px; background: var(--lemon); }
-  .d3-stage__heading--top { top: 0; left: 0; order: 1; }
-  .d3-stage__heading--bottom { top: 0; left: 0; order: 3; height: auto; object-fit: contain; }
-  .d3-stage__heading--top img { width: 100%; height: auto; }
-  .d3-stage__media {
-    top: 0;
-    left: 0;
-    order: 2;
-    width: calc(100% - 64px);
-    height: auto;
-    aspect-ratio: 3 / 4;
-    margin: 24px 0;
-    padding: 12px;
-  }
-  .d3-stage__bubbles {
-    position: absolute;
-    top: auto;
-    bottom: 0;
-    left: 50%;
-    order: 4;
-    width: 110%;
-    height: auto;
-    aspect-ratio: 1;
-    transform: translate(-50%, 30%);
-  }
-  .d3-stage__heading--bottom { position: relative; z-index: 0; }
+  .stage__link { top: calc(139.59 * var(--u)); left: calc(106.79 * var(--u)); }
+  .stage__controls { top: calc(139.59 * var(--u)); left: auto; right: calc(16 * var(--u)); }
+  .home-services__list { display: none; }
 
-  .d3-projects__head { padding: 56px 16px 24px; }
-  .d3-projects__word { font-size: 14.5vw; }
-  .d3-projects__meta { font-size: 15px; }
-
+  .home-projects__head { width: auto; gap: 8px; padding: 40px 16px 16px; }
+  .home-projects__word { font-size: 50px; line-height: 45px; letter-spacing: -1.5px; }
+  .d3-projects__meta { font-size: 16px; line-height: 17.6px; }
 }
 
+/* Shared-component corrections measured against Home 1:8 / 77:42070
+   (page-scoped until the Foundation's css/site.css carries them). */
+/* Galeria title I43:34229;43:33726: Anton 80/76 (mobile 40/38). The
+   negative margins keep the box at Figma's 69px (mobile 2 lines, 74px). */
+[data-page="home"] .galeria__title { margin: -3.5px 0; line-height: 0.95; }
+/* MessageInput: a plain field, no resize grip. */
+[data-page="home"] .cta-form textarea.field__control { resize: none; }
+@media (max-width: 767.98px) {
+  [data-page="home"] .galeria__title { margin: -2px 0; line-height: 38px; }
+  /* 'button copt' 77:42727: Roboto 500 14/16.8, a 27px box at y 8074.4
+     (two lines overflow it), so 'Aviso de Privacidad' stays at 8109.4. */
+  [data-page="home"] .site-foot__copy { line-height: 16.8px; margin: 0 0 -6.6px !important; }
+}

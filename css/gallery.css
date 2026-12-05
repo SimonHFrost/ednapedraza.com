@@ -1,0 +1,152 @@
+/*
+ * Gallery page (/galeria): Figma "Gallery" 84:45421 / "Gallery-Mobile"
+ * 84:45548. Shared parts (bar, header, footer) come from css/site.css.
+ *
+ * Desktop (1440 frame, scaled by --u = one Figma px): the purple
+ * ServicesHeading bar at the top, then the pink "Gallery" frame (40px
+ * padding, no bottom padding: the photos run to the footer) with the big
+ * photo (668 × 860) and the "scrollable part" (676 wide: images-table 666,
+ * 4px gap, the 6 × 24 hot-pink "scroll" bar). js/gallery.js shows the
+ * chosen thumbnail in the big photo and moves the scrollbar.
+ *
+ * Phones (390 frame): 80px under the Mobile Nav, the bar, then two
+ * images-columns 16px apart with 16px padding; no big photo, no scrollbar.
+ */
+
+.gallery-page { --u: var(--px); background: var(--pink); }
+
+/* ServicesHeading: text, flower, text 24px apart (20 on phones); the
+   shared .bar does the rest. */
+
+.gallery {
+  display: grid;
+  grid-template-columns: calc(668 * var(--u)) calc(676 * var(--u));
+  justify-content: center;
+  gap: calc(16 * var(--u));
+  height: calc(900 * var(--u));
+  padding: calc(40 * var(--u)) calc(40 * var(--u)) 0;
+  background: var(--pink);
+}
+
+/* The big photo: Figma "Photo19_19-scaled 1", image FILL. Landscape
+   photos are shown whole (contain) instead of cropped to a sliver. */
+.gallery__view { position: relative; min-width: 0; height: calc(860 * var(--u)); margin: 0; }
+.gallery__view picture { display: contents; }
+.gallery__view-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .2s ease;
+}
+.gallery__view-img[data-fit="contain"] { object-fit: contain; }
+.gallery__view-img.is-loading { opacity: .4; }
+
+/* "scrollable part": the images-table scrolls on its own; the native
+   scrollbar is replaced by the hot-pink "scroll" thumb (js/gallery.js).
+   Without JavaScript the native scrollbar stays. */
+.gallery__scroll { display: flex; gap: calc(4 * var(--u)); min-width: 0; height: calc(860 * var(--u)); }
+.gallery__table {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: calc(16 * var(--u));
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.js .gallery__table { scrollbar-width: none; }
+.js .gallery__table::-webkit-scrollbar { display: none; }
+
+.gallery__bar { position: relative; flex: none; width: calc(6 * var(--u)); min-width: 4px; }
+.no-js .gallery__bar,
+.gallery__bar[hidden] { display: none; }
+.gallery__bar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(24 * var(--u));
+  min-height: 16px;
+  border-radius: 1000px;
+  background: var(--hot-pink);
+  cursor: grab;
+  touch-action: none;
+  transform: translateY(var(--thumb-y, 0px));
+}
+.gallery__bar-thumb:active { cursor: grabbing; }
+/* A wider invisible hit area for the 6px thumb. */
+.gallery__bar-thumb::before { content: ""; position: absolute; inset: -4px -6px; }
+
+/* images-column: 154.5 wide, photos 16px apart, each with its Figma
+   box ratio (--ar; --ar-m on phones). */
+.gallery__col { display: flex; flex: 1 1 0; flex-direction: column; gap: calc(16 * var(--u)); min-width: 0; }
+.gallery__col li { display: flex; }
+
+.gallery__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--blush);
+  cursor: pointer;
+}
+.gallery__thumb:disabled { cursor: default; }
+.gallery__thumb img { width: 100%; height: 100%; object-fit: cover; transition: filter .2s ease; }
+.gallery__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: calc(5 * var(--u)) solid transparent;
+  pointer-events: none;
+}
+/* The photo on show: greyscale with a 5px purple inside stroke (Figma
+   121:8323). Hover: the same stroke in magenta. */
+.gallery__thumb[aria-pressed="true"] img { filter: grayscale(1); }
+.gallery__thumb[aria-pressed="true"]::after { border-color: var(--purple); }
+.gallery__thumb:not(:disabled):not([aria-pressed="true"]):hover::after { border-color: var(--magenta); }
+.gallery__thumb:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__view-img, .gallery__thumb img { transition: none; }
+}
+
+/* The fixed desktop Nav (106 x 250) sits over the scroll bar and the
+   4th images-column: only its links take clicks (Figma: only its Buttons
+   are hit targets), so the thumb can be dragged and every photo clicked. */
+@media (min-width: 768px) {
+  .page-gallery .site-nav,
+  .page-gallery .site-nav__list { pointer-events: none; }
+  .page-gallery .site-nav__link { pointer-events: auto; }
+}
+
+/* Figma has only 1440 and 390 frames. Below 1024 the scaled 4-column
+   desktop layout gets too small, so tablets use the phone layout (two
+   images-columns, no big photo, no scroll bar). */
+@media (max-width: 1023.98px) {
+  /* Figma's frame is 1459 tall: column 1 ends 11.7px above its edge. */
+  .gallery { display: block; height: auto; padding: 16px 16px 12px; }
+  .gallery__view,
+  .gallery__bar,
+  .gallery__col--desktop { display: none; }
+  .gallery__scroll { display: block; height: auto; }
+  .gallery__table { gap: 16px; overflow: visible; }
+  .gallery__col { gap: 16px; }
+  .gallery__thumb { aspect-ratio: var(--ar-m, var(--ar)); }
+  .gallery__thumb[aria-pressed="true"] img { filter: none; }
+  .gallery__thumb[aria-pressed="true"]::after { border-color: transparent; }
+}
+
+/* Tablets (768-1023): the desktop Nav is still fixed at the right
+   (20px inset + 106 wide), so the columns keep 16px clear of it. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .gallery { padding: 40px 142px 40px 40px; }
+}
+
+@media (max-width: 767.98px) {
+  .gallery-page { padding-top: 80px; }
+  .gallery-page__bar { gap: 20px; }
+}

@@ -323,7 +323,7 @@ function projectCard(project) {
   return `<li><a class="${classes}" href="${projectPath(project)}">` +
     `<span class="project-card__media" aria-hidden="true">${media}</span>` +
     `<span class="project-card__info"><span class="project-card__title">${esc(project.title)}</span>` +
-    `<span class="project-card__role">${esc(project.discipline)}</span></span></a></li>`;
+    `<span class="project-card__role">${esc(project.cardRole || project.discipline)}</span></span></a></li>`;
 }
 
 /** The Servicios carousel: the Figma photo, then the creative-direction projects. */
@@ -352,69 +352,139 @@ function fillHomeLists(html, projects, file) {
 
 /* -------------------------------------------------------------- project */
 
-function projectArticle(project, index) {
-  const tags = '<div class="project__tags ui-label">' +
-    `<span class="tag tag--pill"><span class="visually-hidden">Cliente: </span>${esc(project.client)}</span>` +
-    `<span class="tag tag--pill"><span class="visually-hidden">Servicio: </span>${esc(project.discipline)}</span></div>`;
+/** Figma ProjectGallery sections (desktop, in Figma px of the 1440 frame):
+    the section height and each photo's box [x, y, w, h]. css/project.css
+    places them; on phones every photo stacks at full width.
+    move  "move on scroll" (Property 1=move on scroll_step1 / Default): a big
+          photo left, a small one bottom right; while the section scrolls
+          by they trade sizes (step2: small top left, big right; js/project.js).
+          The second box is its step2 box: CSS draws it at step1 from there.
+    row   ImageRow: small photo top left, big photo right.
+    full  ImageContainer: one 1360-wide photo. wide: the 16:9 "Video section".
+    trio  Ben & Frank: three small photos in a row.
+    row-tall / pair / drop-tall / finale: Básicos de México (cut-outs on tints;
+          finale stands on the red DividerPattern lines). */
+const GALLERY_LAYOUTS = {
+  move: { height: 1124, boxes: [[40, 40, 783, 1044], [617, 40, 783, 1044]] },
+  row: { height: 1124, boxes: [[40, 40, 322, 429], [617, 40, 783, 1044]] },
+  full: { height: 987.4, boxes: [[40, 40, 1360, 907.4]] },
+  wide: { height: 845, boxes: [[40, 40, 1360, 765]] },
+  trio: { height: 589, boxes: [[40, 80, 322, 429], [559, 80, 322, 429], [1078, 80, 322, 429]] },
+  'row-tall': { height: 1255, boxes: [[40, 40, 437, 656], [617, 40, 783, 1175]] },
+  pair: { height: 1100, boxes: [[40, 40, 680, 1020], [720, 40, 680, 1020]] },
+  'drop-tall': { height: 1255, boxes: [[40, 40, 783, 1175], [963, 559, 437, 656]] },
+  finale: { height: 700, boxes: [[486.5, 0, 467, 700]] }
+};
 
-  // A hero video plays silently on a loop, like a moving photo. Where
-  // autoplay is blocked (e.g. low-power mode) the poster frame shows.
-  const hero = project.video
-    ? `<figure class="project__hero project__hero--video"><video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" autoplay muted loop playsinline preload="metadata" aria-label="${esc(project.title)}: video principal."></video></figure>`
-    : project.hero
-    ? `<figure class="project__hero"><img src="${esc(project.hero)}" alt="${esc(project.title)}: imagen principal." width="1600" height="1000" decoding="async" fetchpriority="high"></figure>`
-    : '<figure class="project__hero is-empty"><figcaption class="visually-hidden">Este proyecto no tiene imagen principal.</figcaption></figure>';
+/** Previous / next project for ProjectNavigation, in the order the lists
+    show them, wrapping round at the ends. */
+function neighbours(project) {
+  const order = listOrder(PROJECTS);
+  const at = order.indexOf(project);
+  return {
+    prev: order[(at - 1 + order.length) % order.length],
+    next: order[(at + 1) % order.length]
+  };
+}
 
-  // description: runs at odd positions are bold. Body is left out when empty.
-  const body = [];
-  if (project.description.length) {
-    const lede = project.description.map((run, i) => (i % 2 ? `<strong>${esc(run)}</strong>` : esc(run))).join('');
-    body.push(`  <p class="project__lede">${lede}</p>`);
+/** heroImage / HeroMedia (video) / the Básicos ProjectCard loop. */
+function projectHero(project) {
+  const loop = CARD_LOOPS[project.slug];
+  if (loop) {
+    const imgs = [];
+    for (let run = 0; run < 2; run++) {
+      for (let i = 1; i <= loop.count; i++) {
+        imgs.push(`<img src="/assets/img/site/${loop.folder}/${String(i).padStart(2, '0')}.webp" alt="" width="600" height="900" decoding="async">`);
+      }
+    }
+    return [
+      `<div class="pd-hero pd-hero--loop" role="img" aria-label="${esc(project.title)}: fotos del desfile.">`,
+      `  <span class="project-card__lines"></span><span class="image-loop" style="--loop-count: ${loop.count}"><span class="image-loop__track">${imgs.join('')}</span></span>`,
+      '</div>'
+    ];
   }
-  if (project.credits.length) {
-    body.push('  <h2 class="project__credits-title" id="project-credits">Créditos</h2>',
-      '  <ul class="project__credits" aria-labelledby="project-credits">',
-      ...project.credits.map((line) => `    <li>${esc(line)}</li>`),
-      '  </ul>');
+  // A hero video plays silently on a loop while in view (js/main.js), like
+  // a moving photo; with reduced motion the poster frame stays.
+  if (project.video) {
+    return [`<figure class="pd-hero pd-hero--video"><video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1360" height="850" muted loop playsinline preload="metadata" data-autoplay aria-label="${esc(project.title)}: video principal."></video></figure>`];
   }
+  if (project.hero) {
+    return [`<figure class="pd-hero"><img src="${esc(project.hero)}" alt="${esc(project.title)}: imagen principal." width="1360" height="907" decoding="async" fetchpriority="high"></figure>`];
+  }
+  return [];
+}
 
+function projectGallery(project) {
   const total = project.gallery.length;
-  const gallery = [
-    `<ul class="project__gallery" style="--cols: ${total}" aria-label="Galería">`,
-    ...project.gallery.map((src, i) => `  <li><img src="${esc(src)}" alt="${esc(project.title)}: foto ${i + 1} de ${total}." width="800" height="800" loading="lazy" decoding="async"></li>`),
-    '</ul>'
-  ];
+  let n = 0;
+  const lines = ['<div class="pd-gallery">'];
+  for (const part of project.sections) {
+    const layout = GALLERY_LAYOUTS[part.layout];
+    if (!layout) throw new Error(`js/data.js: ${project.slug}: unknown gallery layout "${part.layout}"`);
+    if (part.images.length !== layout.boxes.length) {
+      throw new Error(`js/data.js: ${project.slug}: layout "${part.layout}" takes ${layout.boxes.length} photo(s)`);
+    }
+    const attrs = part.layout === 'move' ? ' data-move' : '';
+    lines.push(`  <div class="pd-shot pd-shot--${part.layout}" style="--sh: ${layout.height}"${attrs}>`);
+    if (part.layout === 'finale') lines.push('    <span class="project-card__lines" aria-hidden="true"></span>');
+    part.images.forEach((src, i) => {
+      const [x, y, w, h] = layout.boxes[i];
+      const tint = part.tints && part.tints[i] ? `; --tint: ${part.tints[i]}` : '';
+      n += 1;
+      lines.push(`    <img class="pd-shot__img" style="--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}${tint}" src="${esc(src)}" alt="${esc(project.title)}: foto ${n} de ${total}." width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async">`);
+    });
+    lines.push('  </div>');
+  }
+  lines.push('</div>');
+  return lines;
+}
 
-  const pager = [];
-  if (index > 0) pager.push(pagerItem(PROJECTS[index - 1], 'prev'));
-  if (index < PROJECTS.length - 1) pager.push(pagerItem(PROJECTS[index + 1], 'next'));
+/** Credit "Label: name" → label (half-tone) and name. */
+function creditItem(line) {
+  const at = line.indexOf(':');
+  if (at < 0) return `<li>${esc(line)}</li>`;
+  return `<li><span class="pd-credits__label">${esc(line.slice(0, at + 1))}</span> ${esc(line.slice(at + 1).trim())}</li>`;
+}
 
+const BACK_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(6.667 5)" d="M5 10 0 5l5-5 1.167 1.167L2.333 5l3.834 3.833Z" fill="currentColor"/></svg>';
+
+/** Figma ProjectDetails-* (desktop) / ProjectDetails-Mobile 77:43439:
+    ProjectContent (header, hero, overview, gallery), then ProjectNavigation.
+    css/project.css, js/project.js. */
+function projectArticle(project) {
+  const client = project.client.split('\n').map(esc).join('<br>');
+  const overview = [];
+  if (project.credits.length || project.description.length) {
+    overview.push('<div class="pd-overview">');
+    overview.push(project.credits.length
+      ? `  <ul class="pd-credits" aria-label="Créditos">${project.credits.map(creditItem).join('')}</ul>`
+      : '  <span class="pd-credits" aria-hidden="true"></span>');
+    if (project.description.length) overview.push(`  <p class="pd-desc">${esc(plainText(project.description))}</p>`);
+    overview.push('</div>');
+  }
+  const { prev, next } = neighbours(project);
+  const flush = project.sections.some((part) => part.layout === 'finale');
   return [
-    '<article class="project" aria-labelledby="project-title">',
-    `  ${tags}`,
-    `  <h1 class="project__title" id="project-title">${esc(project.title)}</h1>`,
-    '  <hr class="project__rule">',
-    `  ${hero}`,
-    ...(body.length ? ['  <div class="project__body">', ...body.map((line) => `  ${line}`), '  </div>'] : []),
-    ...gallery.map((line) => `  ${line}`),
+    `<article class="pd${flush ? ' pd--flush' : ''}" aria-labelledby="pd-title">`,
+    '  <header class="pd-head">',
+    `    <a class="btn-link pd-back" href="/proyectos">${BACK_ICON}Regresar</a>`,
+    `    <p class="pd-head__client"><span class="visually-hidden">Cliente: </span>${client}</p>`,
+    `    <h1 class="pd-head__title" id="pd-title">${esc(project.title)}</h1>`,
+    `    <p class="pd-head__service">${esc(project.discipline)}</p>`,
+    '  </header>',
+    ...projectHero(project).map((line) => `  ${line}`),
+    ...overview.map((line) => `  ${line}`),
+    ...projectGallery(project).map((line) => `  ${line}`),
     '</article>',
-    '<footer class="project-footer">',
-    '  <nav class="pager" aria-label="Proyecto anterior y siguiente">',
-    '    <ul class="pager__list">',
-    ...pager.map((line) => `      ${line}`),
-    '    </ul>',
-    '  </nav>',
-    '</footer>'
+    '<nav class="pd-nav" aria-label="Más proyectos">',
+    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--prev" href="${projectPath(prev)}" rel="prev"><span class="visually-hidden">Anterior: </span>${esc(prev.title)}</a>`,
+    '  <p class="pd-nav__title">Siguiente Historias</p>',
+    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--next" href="${projectPath(next)}" rel="next"><span class="visually-hidden">Siguiente: </span>${esc(next.title)}</a>`,
+    '</nav>'
   ];
 }
 
-function pagerItem(project, direction) {
-  return `<li class="pager__item pager__item--${direction}"><a class="pager__link" href="${projectPath(project)}" rel="${direction}">` +
-    `<span class="pager__label ui-label"><span class="pager__dot" aria-hidden="true"></span>${direction === 'prev' ? 'Historia anterior' : 'Siguiente historia'}</span>` +
-    `<span class="pager__title">${esc(project.title)}</span></a></li>`;
-}
-
-function projectPage(template, project, index) {
+function projectPage(template, project) {
   const description = plainText(project.description);
   const file = `proyectos/${project.slug}.html`;
   const head = seoHead({
@@ -433,8 +503,8 @@ function projectPage(template, project, index) {
       inLanguage: 'es'
     }
   });
-  const blocks = { seo: head, project: projectArticle(project, index) };
-  const inline = { bg: project.bg, pill: project.pill };
+  const blocks = { seo: head, project: projectArticle(project) };
+  const inline = { color: project.color, ink: project.ink === 'light' ? ' pd-ink-light' : '' };
   const html = template
     .replace(/^([ \t]*)\{\{(\w+)\}\}$/gm, (_, pad, key) => {
       if (!blocks[key]) throw new Error(`templates/project.html: unknown block {{${key}}}`);
@@ -442,7 +512,7 @@ function projectPage(template, project, index) {
     })
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!(key in inline)) throw new Error(`templates/project.html: unknown value {{${key}}}`);
-      return esc(inline[key]);
+      return inline[key] && esc(inline[key]);
     });
   return [file, finishGenerated(html, 'templates/project.html and js/data.js')];
 }
@@ -624,8 +694,8 @@ for (const service of SERVICES) {
 
 const template = read('templates/project.html');
 const projectFiles = new Set();
-PROJECTS.forEach((project, index) => {
-  const [file, html] = projectPage(template, project, index);
+PROJECTS.forEach((project) => {
+  const [file, html] = projectPage(template, project);
   projectFiles.add(path.basename(file));
   write(file, html);
 });

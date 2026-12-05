@@ -10,28 +10,35 @@
  *   slug        URL key: /proyectos/<slug>
  *   title       Title as written in the home list and on the project page
  *   discipline  Service line: decides which service pages list it; also the project-page kicker
- *   client      Client label shown in the first pill on the project page
- *   bg / pill   Page colour and pill colour of the project page
+ *   client      Client label above the title on the project page ("\n" = line break)
+ *   color       Page colour of the project page (Figma ProjectContent fill;
+ *               also its ProjectNavigation and Footer)
+ *   ink         Optional: 'light' for white text on a dark colour (Dark Romance)
  *   hero        Hero / background image, or null when the project has none
  *   video       Optional hero video: { src, poster }. Plays muted on a loop in
  *               place of hero on the project page and the home project card
  *               (while in view). hero is still used for share images
- *   gallery     Square images, shown in one row under the description
- *   description Array of text runs; runs at odd positions are rendered bold
- *   credits     Credit lines in the right-hand column
+ *   sections    The project page's ProjectGallery, top to bottom: each is
+ *               { layout, images, tints? }. layout names a Figma section
+ *               (GALLERY_LAYOUTS in scripts/build.mjs: 'move' = "move on
+ *               scroll", 'row', 'full', 'wide', 'trio', and the Básicos ones);
+ *               images are file names after "<slug>-" ('g1' = <slug>-g1.jpg);
+ *               tints are colours shown behind cut-out photos
+ *   gallery     All photos of sections, in order (filled in below)
+ *   description Array of text runs (joined into one paragraph)
+ *   credits     Credit lines: "Label: name"
  *
  * description and credits may be empty arrays: the project page then omits
- * that block. Photos and copy come from Edna's Framer site.
+ * that block. Photos and copy come from Edna's Framer site and the Figma file.
  */
 (function () {
   'use strict';
 
   var IMG = '/assets/img/';
 
-  function gallery(slug, count) {
-    var list = [];
-    for (var i = 1; i <= count; i += 1) list.push(IMG + slug + '-g' + i + '.jpg');
-    return list;
+  /** A ProjectGallery section: section('move', 'g1', 'g3'). */
+  function section(layout) {
+    return { layout: layout, images: Array.prototype.slice.call(arguments, 1) };
   }
 
   window.PROJECTS = [
@@ -39,11 +46,13 @@
       slug: 'frutifantastimeow',
       title: 'Fruti-Fantasti Meow',
       discipline: 'Dirección Creativa y Arte',
-      client: 'MEOW Magazine para Steve Madden',
-      bg: 'rgb(242, 206, 61)',
-      pill: 'rgb(250, 20, 250)',
+      client: 'MEOW Magazine\npara Steve Madden',
+      color: '#ffdc3e',
       hero: IMG + 'frutifantastimeow-hero.jpg',
-      gallery: gallery('frutifantastimeow', 4),
+      sections: [
+        section('move', 'g1', 'g3'),
+        section('move', 'g2', 'g4')
+      ],
       description: [
         'Dirección creativa y de arte para una oda a esos deliciosos pretextos que nos llenan de sabor y vitaminas. Esta ',
         'STORY',
@@ -63,11 +72,12 @@
       title: 'Coca Cola x Alina Montero',
       discipline: 'Fashion Styling',
       client: 'Coca Cola / Stink',
-      bg: 'rgb(189, 169, 235)',
-      pill: 'rgb(89, 41, 41)',
+      color: '#d1bbf9',
       hero: null, // video only
       video: { src: '/assets/video/coca-cola-alina-hero.mp4', poster: IMG + 'coca-cola-alina-poster.jpg' },
-      gallery: gallery('coca-cola-alina', 3),
+      sections: [
+        section('wide', 'g1')
+      ],
       description: [],
       credits: [
         'Fotografía: Kon Kau Chuey',
@@ -79,10 +89,13 @@
       title: 'Fábrica Social',
       discipline: 'Dirección Creativa y Moda',
       client: 'Fábrica Social',
-      bg: 'rgb(104, 212, 194)',
-      pill: 'rgb(34, 54, 61)',
+      color: '#5cddcd',
       hero: IMG + 'fabrica-social-hero.jpg',
-      gallery: gallery('fabrica-social', 4),
+      sections: [
+        section('row', 'g1', 'g3'),
+        section('full', 'g5'),
+        section('move', 'g2', 'g4')
+      ],
       description: [
         'Desde 2024 he estado colaborando con ',
         'Fábrica Social',
@@ -100,10 +113,12 @@
       title: 'Harper’s Bazaar MX',
       discipline: 'Fashion Styling',
       client: 'Harper’s Bazaar MX',
-      bg: 'rgb(201, 222, 240)',
-      pill: 'rgb(21, 31, 56)',
+      color: '#cdeaf9',
       hero: IMG + 'harpers-mx-hero.jpg',
-      gallery: gallery('harpers-mx', 4),
+      sections: [
+        section('row', 'g1', 'g5'),
+        section('move', 'g4', 'g3')
+      ],
       description: [
         'Una historia de ',
         'Harper’s Bazaar México',
@@ -119,10 +134,14 @@
       title: 'Dark Romance',
       discipline: 'Dirección Creativa y Fashion Styling',
       client: 'MEOW Magazine para Crocs',
-      bg: 'rgb(232, 60, 60)',
-      pill: 'rgb(37, 38, 38)',
+      color: '#e82e3e',
+      ink: 'light',
       hero: IMG + 'crocs-meow-hero.jpg',
-      gallery: gallery('crocs-meow', 4),
+      sections: [
+        section('move', 'g1', 'g5'),
+        section('full', 'g6'),
+        section('move', 'g4', 'g3')
+      ],
       description: [
         'Nos inspiramos en la nueva campaña de ',
         'Crocs México',
@@ -139,11 +158,15 @@
       slug: 'tqm-meow',
       title: 'TQM x MEOW',
       discipline: 'Dirección Creativa y Arte',
+      cardRole: 'Fashion Styling', // Figma project-card label (1:163, 77:42247); detail page keeps discipline
       client: 'MEOW Magazine para Steve Madden',
-      bg: 'rgb(235, 169, 201)',
-      pill: 'rgb(51, 71, 46)',
+      color: '#ffa8e2',
       hero: IMG + 'tqm-meow-hero.jpg',
-      gallery: gallery('tqm-meow', 3),
+      sections: [
+        section('move', 'g4', 'g2'),
+        section('full', 'g5'),
+        section('move', 'g6', 'g1')
+      ],
       description: [
         'Dirección creativa y de arte para una noche de celebración con la comunidad de DJs ',
         'TQM',
@@ -163,10 +186,12 @@
       title: 'Mabel Cadena x MEOW',
       discipline: 'Fashion Styling',
       client: 'MEOW Magazine',
-      bg: 'rgb(141, 186, 224)',
-      pill: 'rgb(69, 31, 31)',
+      color: '#93ccf3',
       hero: IMG + 'mabel-meow-hero.jpg',
-      gallery: gallery('mabel-meow', 4),
+      sections: [
+        section('move', 'g5', 'g3'),
+        section('move', 'g1', 'g2')
+      ],
       description: [
         'Estilismo de Moda para la actriz ',
         'Mabel Cadena',
@@ -184,10 +209,16 @@
       title: 'Básicos de México 2026',
       discipline: 'Fashion Styling',
       client: 'Básicos de México',
-      bg: 'rgb(130, 152, 98)',
-      pill: 'rgb(28, 63, 196)',
+      color: '#c1d0af',
       hero: IMG + 'basicos-de-mexico-2026-hero.jpg',
-      gallery: gallery('basicos-de-mexico-2026', 11),
+      sections: [
+        { layout: 'row-tall', images: ['c02.webp', 'c01.webp'], tints: ['#8e535d', null] },
+        { layout: 'pair', images: ['c03.webp', 'c04.webp'], tints: ['#7c995b', '#4a5a37'] },
+        { layout: 'drop-tall', images: ['c06.webp', 'c07.webp'], tints: [null, '#8e535d'] },
+        { layout: 'row-tall', images: ['c13.webp', 'c14.webp'], tints: ['#7c995b', null] },
+        { layout: 'pair', images: ['c16.webp', 'c17.webp'], tints: ['#7c995b', '#8e535d'] },
+        { layout: 'finale', images: ['c19.webp'] }
+      ],
       description: [
         '',
         'Básicos de México',
@@ -202,11 +233,12 @@
       title: 'KFC x Alina Montero',
       discipline: 'Fashion Styling',
       client: 'KFC',
-      bg: 'rgb(172, 145, 227)',
-      pill: 'rgb(42, 26, 61)',
+      color: '#e8f2bc',
       hero: IMG + 'kfc-alina-hero.jpg',
       video: { src: '/assets/video/kfc-alina-hero.mp4', poster: IMG + 'kfc-alina-poster.jpg' },
-      gallery: gallery('kfc-alina', 3),
+      sections: [
+        section('wide', 'g1')
+      ],
       description: [],
       credits: [
         'Fotografía: Kon Kau Chuey',
@@ -218,10 +250,12 @@
       title: 'Meowndalista',
       discipline: 'Dirección Creativa y Moda',
       client: 'MEOW Magazine para Steve Madden',
-      bg: 'rgb(240, 176, 146)',
-      pill: 'rgb(35, 64, 58)',
+      color: '#fcad8d',
       hero: IMG + 'meowndalista-hero.jpg',
-      gallery: gallery('meowndalista', 4),
+      sections: [
+        section('move', 'g1', 'g2'),
+        section('move', 'g3', 'g4')
+      ],
       description: [
         'La fiebre del mundial llegó a ',
         'MEOW Magazine',
@@ -239,10 +273,13 @@
       title: 'Ben & Frank',
       discipline: 'Dirección de Arte',
       client: 'Ben & Frank',
-      bg: 'rgb(255, 132, 0)',
-      pill: 'rgb(17, 194, 35)',
+      color: '#ff8c1f',
       hero: IMG + 'ben-frank-hero.jpg',
-      gallery: gallery('ben-frank', 5),
+      sections: [
+        section('move', 'g3', 'g6'),
+        section('trio', 'g4', 'g7', 'g2'),
+        section('move', 'g5', 'g1')
+      ],
       description: [
         'Desde hace aproximadamente 7 años he estado colaborando con ',
         'Ben & Frank',
@@ -256,4 +293,16 @@
       ]
     }
   ];
+
+  // Every project's section photos as full paths, plus the flat gallery list.
+  window.PROJECTS.forEach(function (project) {
+    project.gallery = [];
+    project.sections.forEach(function (part) {
+      part.images = part.images.map(function (name) {
+        var src = IMG + project.slug + '-' + name + (/\.\w+$/.test(name) ? '' : '.jpg');
+        project.gallery.push(src);
+        return src;
+      });
+    });
+  });
 })();

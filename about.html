@@ -81,17 +81,18 @@
   }
   </script>
   <!-- /build:seo -->
-  <meta name="theme-color" content="#f0c3cc">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffc3eb">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/luxurious-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/about.css">
   <script src="/js/shop-link.js" defer></script>
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-  <script src="js/main.js" defer></script>
+  <script src="/js/main.js" defer></script>
 </head>
 <body class="page-about" data-page="about">
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -121,54 +122,102 @@
   </header>
 
   <main id="main" class="about" tabindex="-1">
-    <section class="about__bio" aria-label="Biografía">
-      <img class="about__portrait" src="assets/img/edna-portrait-600.jpg"
-           srcset="assets/img/edna-portrait-600.jpg 600w, assets/img/edna-portrait-672.jpg 672w"
-           sizes="(max-width: 809.98px) 60vw, 360px" width="600" height="800" decoding="async"
-           alt="Retrato de Edna Pedraza con blusa blanca bordada en rojo y azul, frente a un fondo rosa">
-      <p>Los colores, los textiles y el arte hecho en México son el mayor referente para <strong>Edna Pedraza</strong>, cuyo trabajo en producciones visuales abarca desde la conceptualización como <strong>Directora Creativa</strong> hasta la ejecución como <strong>Estilista de Moda</strong> y <strong>Directora de Arte</strong>, procurando siempre resaltar la magnificencia mexicana dentro de un contexto global de moda, como forma de descolonizar la estética.</p>
-      <p>Originaria de Zamora, Michoacán, el interés de Edna en la moda surge a temprana edad como una herramienta tanto de exploración personal como de la identidad colectiva, reflexionando a través de la indumentaria en la tensión entre tradición y contemporaneidad, para contar una historia propia.</p>
-      <p>Es <strong>Editora Creativa</strong> en <strong>MEOW Magazine</strong>, fundadora del estudio de producción visual <strong>Estrella Cascabel</strong> y lleva más de una década desarrollando campañas, editoriales, videos musicales y comerciales de manera independiente.</p>
-      <p>Su trabajo es especialmente afín a proyectos que celebran la identidad mexicana y a marcas que entienden la moda como un vehículo cultural.</p>
+    <!-- Figma "Hero" (99:4373): HeroContent (pink) and HeroMedia (purple
+         with the DecorativePattern tiles and the portrait). -->
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero__content">
+        <div class="about-hero__titles">
+          <h1 class="about-hero__title" id="about-title">Los colores, textiles y arte de México son la mayor inspiración</h1>
+          <p class="about-hero__by">de Edna Pedraza</p>
+        </div>
+        <div class="about-hero__intro">
+          <img class="about-hero__thumb" src="/assets/img/about/portfolio-1.jpg" alt="Modelo con pañoleta y suéter verde, sentada frente a un fondo rosa" width="414" height="552" decoding="async">
+          <img class="about-hero__thumb" src="/assets/img/about/portfolio-2.jpg" alt="Manos sosteniendo mazorcas de maíz sobre un vestido de flores" width="414" height="552" decoding="async">
+          <p class="about-hero__role">trabaja en producciones visuales como Directora Creativa, Estilista de Moda y Directora de Arte</p>
+        </div>
+      </div>
+      <div class="about-hero__media">
+        <img class="about-hero__portrait" src="/assets/img/about/edna-hero-1004.jpg"
+             srcset="/assets/img/about/edna-hero-560.jpg 560w, /assets/img/about/edna-hero-1004.jpg 1004w"
+             sizes="(max-width: 767.98px) 71vw, 35vw" width="1004" height="1338" decoding="async" fetchpriority="high"
+             alt="Retrato de Edna Pedraza con rebozo morado y rosa y bufanda tejida, frente a un fondo rosa">
+      </div>
     </section>
 
-    <!-- The same form as on home: posts to the Worker (worker/index.js),
-         which emails Edna. Service pages swap this section for their
-         photos (scripts/build.mjs). -->
-    <section class="about-contact" aria-labelledby="about-contact-title">
-      <h2 class="about-contact__title" id="about-contact-title" lang="en">Contact me</h2>
-      <form class="contact-form" data-contact-form action="/api/contacto" method="post" aria-label="Formulario de contacto">
-        <div class="field">
-          <label class="field__label ui-label" for="f-nombre">Nombre</label>
-          <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name"
-                 placeholder="Nombre Apellido" required maxlength="100" aria-describedby="f-nombre-error"
-                 data-required-message="Escribe tu nombre.">
-          <p class="field__error ui-label" id="f-nombre-error"></p>
+    <!-- Figma "Biography" (45:37874). -->
+    <section class="about-bio" aria-labelledby="about-bio-title">
+      <h2 class="about-bio__title" id="about-bio-title">Resaltando la riqueza mexicana en el ámbito global de la moda para descolonizar la estética.</h2>
+      <div class="about-bio__row">
+        <img class="about-bio__portrait" src="/assets/img/edna-portrait-672.jpg"
+             srcset="/assets/img/edna-portrait-600.jpg 600w, /assets/img/edna-portrait-672.jpg 672w"
+             sizes="(max-width: 767.98px) 92vw, 552px" width="672" height="896" loading="lazy" decoding="async"
+             alt="Retrato de Edna Pedraza con blusa blanca bordada en rojo y azul, frente a un fondo rosa">
+        <p class="about-bio__origin">Originaria de Zamora, Michoacán</p>
+        <div class="about-bio__text">
+          <p>El interés de Edna en la moda surge a temprana edad como una herramienta tanto de exploración personal como de la identidad colectiva, reflexionando a través de la indumentaria en la tensión entre tradición y contemporaneidad, para contar una historia propia.</p>
+          <p>Es <strong>Editora Creativa en MEOW Magazine</strong>, fundadora del estudio de producción visual <strong>Estrella Cascabel</strong> y lleva más de una década desarrollando campañas, editoriales, videos musicales y comerciales de manera independiente.</p>
+          <p>Su trabajo es especialmente afín a proyectos que celebran la identidad mexicana y a marcas que entienden la moda como un vehículo cultural.</p>
         </div>
-        <div class="field">
-          <label class="field__label ui-label" for="f-correo">Correo</label>
-          <input class="field__control" id="f-correo" name="correo" type="email" autocomplete="email"
-                 placeholder="nombre@ejemplo.com" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
-                 aria-describedby="f-correo-error"
-                 data-required-message="Escribe tu correo.">
-          <p class="field__error ui-label" id="f-correo-error"></p>
+      </div>
+    </section>
+
+    <!-- Figma "CTA block" (Order=Magig Top). For Order=Magic bottom add
+         class "cta--magic-bottom" to the section. -->
+    <section class="cta" id="contacto" aria-labelledby="contacto-title">
+      <div class="cta__inner">
+        <div class="cta__art">
+          <video class="cta__media" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+          <h2 class="cta__title" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
         </div>
-        <div class="field">
-          <label class="field__label ui-label" for="f-mensaje">Mensaje</label>
-          <textarea class="field__control" id="f-mensaje" name="mensaje" placeholder="Cuéntame tu idea…"
-                    required minlength="10" maxlength="5000" aria-describedby="f-mensaje-error" data-minlength="10"
-                    data-required-message="Escribe un mensaje."></textarea>
-          <p class="field__error ui-label" id="f-mensaje-error"></p>
+
+        <div class="cta__contact">
+          <div class="cta__info">
+            <p class="cta__shout">¡Escríbeme <br>y armamos algo!</p>
+            <ul class="cta__links">
+              <li><a class="btn-link btn-link--big" href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a></li>
+              <li><a class="btn-link btn-link--big" href="https://www.instagram.com/ednamiau/" rel="noopener">@ednamiau</a></li>
+            </ul>
+          </div>
+
+          <!-- Posts to the site's Worker (worker/index.js), which emails Edna.
+               main.js validates it and sends it with fetch; without
+               JavaScript it posts as a normal page. -->
+          <form class="contact-form cta-form" data-contact-form action="/api/contacto" method="post" aria-label="Formulario de contacto">
+            <div class="field">
+              <label class="visually-hidden" for="f-nombre">Nombre</label>
+              <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name"
+                     placeholder="Nombre Apellido" required maxlength="100" aria-describedby="f-nombre-error"
+                     data-required-message="Escribe tu nombre.">
+              <p class="field__error" id="f-nombre-error"></p>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="f-correo">Correo</label>
+              <input class="field__control" id="f-correo" name="correo" type="email" autocomplete="email"
+                     placeholder="nombre@ejemplo.com" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                     aria-describedby="f-correo-error"
+                     data-required-message="Escribe tu correo.">
+              <p class="field__error" id="f-correo-error"></p>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="f-mensaje">Mensaje</label>
+              <textarea class="field__control" id="f-mensaje" name="mensaje" placeholder="Cuéntame tu idea..."
+                        required minlength="10" maxlength="5000" aria-describedby="f-mensaje-error" data-minlength="10"
+                        data-required-message="Escribe un mensaje."></textarea>
+              <p class="field__error" id="f-mensaje-error"></p>
+            </div>
+            <!-- Spam trap: hidden from people, but bots fill it in and the
+                 Worker then drops the message. -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="f-sitio-web">Deja este campo vacío</label>
+              <input id="f-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <!-- Spam check (Cloudflare Turnstile, set up by main.js). -->
+            <div class="contact-form__check" data-spam-check></div>
+            <button class="btn btn--big btn--pink contact-form__submit" type="submit">Enviar</button>
+            <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <!-- Spam trap: hidden from people, but bots fill it in and the
-             Worker then drops the message. -->
-        <div class="visually-hidden" aria-hidden="true">
-          <label for="f-sitio-web">Deja este campo vacío</label>
-          <input id="f-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <button class="contact-form__submit" type="submit">Enviar</button>
-        <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
   </main>
 

@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- The image gallery (/galeria), from the Figma frames "Gallery" (84:45421)
+     and "Gallery-Mobile" (84:45548): the ServicesHeading bar, the big photo
+     and the "scrollable part" (four images-columns with a hot-pink "scroll"
+     bar; two columns and no big photo on phones). js/gallery.js shows the
+     chosen thumbnail in the big photo and draws the scrollbar. Photos are
+     in assets/img/galeria/ (<name>-480 thumbnail, -668 / -1336 big). -->
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galería de imágenes — Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX</title>
+  <meta name="description" content="Galería de imágenes de Edna Pedraza: editoriales, campañas y bodegones de varios proyectos de dirección creativa, estilismo de moda y dirección de arte para MEOW Magazine, Vogue, GQ y más.">
+  <link rel="canonical" href="https://ednapedraza.com/galeria">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Edna Pedraza">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Galería de imágenes — Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX">
+  <meta property="og:description" content="Galería de imágenes de Edna Pedraza: editoriales, campañas y bodegones de varios proyectos de dirección creativa, estilismo de moda y dirección de arte para MEOW Magazine, Vogue, GQ y más.">
+  <meta property="og:url" content="https://ednapedraza.com/galeria">
+  <meta property="og:image" content="https://ednapedraza.com/assets/img/og/frutifantastimeow.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fruti-Fantasti Meow: Dirección Creativa y Arte, por Edna Pedraza.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "url": "https://ednapedraza.com/galeria",
+    "name": "Galería de imágenes — Edna Pedraza, Directora Creativa y Estilista de Moda en CDMX",
+    "description": "Galería de imágenes de Edna Pedraza: editoriales, campañas y bodegones de varios proyectos de dirección creativa, estilismo de moda y dirección de arte para MEOW Magazine, Vogue, GQ y más.",
+    "inLanguage": "es",
+    "author": {
+      "@type": "Person",
+      "@id": "https://ednapedraza.com/#edna",
+      "name": "Edna Pedraza",
+      "url": "https://ednapedraza.com/"
+    }
+  }
+  </script>
+  <meta name="theme-color" content="#ffc3eb">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/gallery.css">
+  <script src="/js/shop-link.js" defer></script>
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/gallery.js" defer></script>
+</head>
+<body class="page-gallery" data-page="gallery">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-head">
+    <a class="site-badge" href="/" aria-label="Edna Pedraza, inicio">
+      <img src="/assets/img/site/badge.svg" alt="" width="60" height="60">
+    </a>
+    <button class="btn btn--big site-head__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="site-head__toggle-open">Menu</span>
+      <span class="site-head__toggle-close">Cerrar <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about" lang="en"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">About</span></a></li>
+        <li><a class="site-nav__link" href="/proyectos"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Proyectos</span></a></li>
+        <li><a class="site-nav__link" href="/contacto"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Contacto</span></a></li>
+        <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (on every page
+             and in templates/project.html), drop the shop lines in _redirects,
+             then run node scripts/build.mjs. -->
+        <li hidden><a class="site-nav__link" href="/proximamente" lang="en" data-shop-link data-hold-href="/tienda"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Shop</span></a></li>
+      </ul>
+      <img class="site-nav__logo" src="/assets/img/site/edna-pedraza-pink.svg" alt="" width="357" height="57">
+    </nav>
+  </header>
+
+  <main id="main" class="gallery-page" tabindex="-1">
+    <!-- Figma ServicesHeading: "Galería de Imágenes ✿ Varios Proyectos". -->
+    <h1 class="bar gallery-page__bar">
+      <span>Galería de Imágenes</span>
+      <img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17">
+      <span>Varios Proyectos</span>
+    </h1>
+
+    <!-- Figma "Gallery": the big photo (668 × 860) and the "scrollable
+         part" (images-table 666 wide, 4px gap, 6px "scroll" bar). -->
+    <section class="gallery" aria-label="Fotografías" data-gallery>
+      <figure class="gallery__view">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+          <img class="gallery__view-img" src="/assets/img/galeria/durazno-668.webp" srcset="/assets/img/galeria/durazno-668.webp 668w, /assets/img/galeria/durazno-1336.webp 1336w" sizes="min(668px, 46.39vw)" alt="Modelo con una flor en el pelo muerde un durazno" width="1336" height="1990" fetchpriority="high" decoding="async" data-gallery-view>
+        </picture>
+      </figure>
+
+      <div class="gallery__scroll">
+        <div class="gallery__table" data-gallery-scroller>
+        <ul class="gallery__col">
+          <li><button class="gallery__thumb" type="button" aria-pressed="true" disabled data-view="/assets/img/galeria/durazno-668.webp 668w, /assets/img/galeria/durazno-1336.webp 1336w" style="--ar: 154.5 / 198.9; --ar-m: 171 / 220.1"><img src="/assets/img/galeria/durazno-480.webp" alt="Modelo con una flor en el pelo muerde un durazno" width="480" height="715" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/vestidor-668.webp 668w, /assets/img/galeria/vestidor-1336.webp 1336w" style="--ar: 154.5 / 262.4; --ar-m: 171 / 290.4"><img src="/assets/img/galeria/vestidor-480.webp" alt="Modelo con una pierna en alto, recostada en la banca de un vestidor" width="480" height="720" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/nopalera-668.webp 668w, /assets/img/galeria/nopalera-1336.webp 1336w" style="--ar: 154.5 / 222; --ar-m: 171 / 222"><img src="/assets/img/galeria/nopalera-480.webp" alt="Modelo de espaldas caminando entre nopales" width="480" height="715" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/trenzas-668.webp 668w, /assets/img/galeria/trenzas-1336.webp 1336w" style="--ar: 171 / 248"><img src="/assets/img/galeria/trenzas-480.webp" alt="Modelo de espaldas, con trenzas y chamarra de mezclilla, frente a una pared naranja" width="480" height="720" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/cocina-668.webp 668w, /assets/img/galeria/cocina-1336.webp 1336w" data-fit="contain" style="--ar: 154.5 / 103.1; --ar-m: 171 / 114.1"><img src="/assets/img/galeria/cocina-480.webp" alt="Modelo envuelta en una manta en una cocina de azulejos verdes" width="480" height="320" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/superstar-668.webp 668w, /assets/img/galeria/superstar-1336.webp 1336w" style="--ar: 154.5 / 231.8; --ar-m: 171 / 256.6"><img src="/assets/img/galeria/superstar-480.webp" alt="Modelo con tenis Adidas Superstar y pants rojos, vista desde arriba sobre un fondo de grafiti" width="480" height="720" loading="lazy" decoding="async"></button></li>
+        </ul>
+        <ul class="gallery__col">
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/gq-mesa-668.webp 668w, /assets/img/galeria/gq-mesa-1336.webp 1336w" data-fit="contain" style="--ar: 154.5 / 116.4; --ar-m: 171 / 128.8"><img src="/assets/img/galeria/gq-mesa-480.webp" alt="Mesa roja con un teclado, bebidas y botanas, para GQ" width="480" height="319" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/camioneta-668.webp 668w, /assets/img/galeria/camioneta-1336.webp 1336w" style="--ar: 154.5 / 203; --ar-m: 171 / 203"><img src="/assets/img/galeria/camioneta-480.webp" alt="Dos modelos recargadas en una camioneta antigua" width="480" height="655" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/vogue-sandalias-668.webp 668w, /assets/img/galeria/vogue-sandalias-1336.webp 1336w" style="--ar: 154.5 / 206; --ar-m: 171 / 228"><img src="/assets/img/galeria/vogue-sandalias-480.webp" alt="Sandalias junto a una mesa redonda con whisky y velas, para Vogue" width="480" height="640" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/gorra-rosa-668.webp 668w, /assets/img/galeria/gorra-rosa-1336.webp 1336w" style="--ar: 154.5 / 231.8; --ar-m: 171 / 256.5"><img src="/assets/img/galeria/gorra-rosa-480.webp" alt="Retrato de una modelo con gorra rosa y aretes de colores" width="480" height="720" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/invernadero-668.webp 668w, /assets/img/galeria/invernadero-1336.webp 1336w" data-fit="contain" style="--ar: 154.5 / 103; --ar-m: 171 / 114"><img src="/assets/img/galeria/invernadero-480.webp" alt="Modelo con vestido azul en la puerta de un invernadero" width="480" height="320" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/sandalias-mesa-668.webp 668w, /assets/img/galeria/sandalias-mesa-1336.webp 1336w" style="--ar: 154.5 / 230.2; --ar-m: 171 / 254.8"><img src="/assets/img/galeria/sandalias-mesa-480.webp" alt="Sandalias sobre una pila de libros, con dados y un resorte de colores" width="480" height="715" loading="lazy" decoding="async"></button></li>
+        </ul>
+        <ul class="gallery__col gallery__col--desktop">
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/corona-668.webp 668w, /assets/img/galeria/corona-1336.webp 1336w" style="--ar: 154.5 / 222"><img src="/assets/img/galeria/corona-480.webp" alt="Modelo con corona dorada y camiseta estampada" width="480" height="715" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/vogue-whisky-668.webp 668w, /assets/img/galeria/vogue-whisky-1336.webp 1336w" style="--ar: 154.5 / 199"><img src="/assets/img/galeria/vogue-whisky-480.webp" alt="Bodegón con una botella de whisky, flores y bebidas, para Vogue" width="480" height="640" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/sombrilla-668.webp 668w, /assets/img/galeria/sombrilla-1336.webp 1336w" data-fit="contain" style="--ar: 154.5 / 103"><img src="/assets/img/galeria/sombrilla-480.webp" alt="Modelo con sombrilla y su perro a la orilla de un lago" width="480" height="320" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/sueter-azul-668.webp 668w, /assets/img/galeria/sueter-azul-1336.webp 1336w" style="--ar: 154.5 / 224"><img src="/assets/img/galeria/sueter-azul-480.webp" alt="Modelo con suéter azul y bolsa de piel frente a una pared azul y naranja" width="480" height="720" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/graffiti-668.webp 668w, /assets/img/galeria/graffiti-1336.webp 1336w" data-fit="contain" style="--ar: 154.5 / 97.6"><img src="/assets/img/galeria/graffiti-480.webp" alt="Tres modelos con tenis Adidas frente a un muro de grafiti" width="480" height="303" loading="lazy" decoding="async"></button></li>
+        </ul>
+        <ul class="gallery__col gallery__col--desktop">
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/corazon-668.webp 668w, /assets/img/galeria/corazon-1336.webp 1336w" style="--ar: 154.5 / 191.8"><img src="/assets/img/galeria/corazon-480.webp" alt="Dos amigas con su perro, dentro de un marco en forma de corazón" width="480" height="596" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/vestidor-668.webp 668w, /assets/img/galeria/vestidor-1336.webp 1336w" style="--ar: 154.5 / 262.4"><img src="/assets/img/galeria/vestidor-480.webp" alt="Modelo con una pierna en alto, recostada en la banca de un vestidor" width="480" height="720" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/rinonera-668.webp 668w, /assets/img/galeria/rinonera-1336.webp 1336w" style="--ar: 154.5 / 193.1"><img src="/assets/img/galeria/rinonera-480.webp" alt="Modelo con trenzas y lentes abre una riñonera" width="480" height="600" loading="lazy" decoding="async"></button></li>
+          <li><button class="gallery__thumb" type="button" aria-pressed="false" disabled data-view="/assets/img/galeria/flores-668.webp 668w, /assets/img/galeria/flores-1336.webp 1336w" style="--ar: 154.5 / 232"><img src="/assets/img/galeria/flores-480.webp" alt="Sandalia rosa sobre frutas y flores, en un fondo morado y verde" width="480" height="721" loading="lazy" decoding="async"></button></li>
+        </ul>
+        </div>
+        <div class="gallery__bar" aria-hidden="true" data-gallery-bar><span class="gallery__bar-thumb" data-gallery-thumb></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <img class="site-foot__name" src="/assets/img/site/edna-pedraza.svg" alt="Edna Pedraza" width="1360" height="218" loading="lazy" decoding="async">
+    <div class="site-foot__row">
+      <p class="site-foot__copy">© 2026 Edna Pedraza. Todos los derechos reservados.</p>
+      <p class="site-foot__privacy">Aviso de Privacidad</p>
+    </div>
+  </footer>
+</body>
+</html>

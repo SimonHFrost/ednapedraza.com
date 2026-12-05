@@ -123,6 +123,7 @@
   color: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition: color .15s ease;
 }
 /* Luxurious Script 80, +0.8 tracking, cap-height box 45 tall. */
 .svc__close-label {
@@ -132,10 +133,9 @@
   letter-spacing: .8px;
   white-space: nowrap;
   transform: translateY(3px);
-  transition: opacity .15s ease;
 }
 .svc__close svg { width: 32px; height: 32px; flex: none; }
-.svc__close:hover .svc__close-label { opacity: .75; }
+.svc__close:hover { color: var(--pink-300); }
 .svc__close:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; }
 
 /* Frame 117: copy (two 438px columns, 24 apart, paragraphs 12 apart) and

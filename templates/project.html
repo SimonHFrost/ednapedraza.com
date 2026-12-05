@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="es" class="no-js" style="--project-bg: {{bg}}; --project-pill: {{pill}};">
+<html lang="es" class="no-js" style="--pd-bg: {{color}};">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{seo}}
-  <meta name="theme-color" content="{{bg}}">
+  <meta name="theme-color" content="{{color}}">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/project.css">
   <script src="/js/shop-link.js" defer></script>
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
   <script src="/js/main.js" defer></script>
+  <script src="/js/project.js" defer></script>
 </head>
-<body class="page-project" data-page="project">
+<body class="page-project{{ink}}" data-page="project">
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- Shared header (css/site.css §5–7, js/main.js): the badge ("Logo on
