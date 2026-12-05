@@ -26,30 +26,34 @@
 
 /* 120/40/48 padding; TitleGroup 1245 wide: "Proyectos" with the years on
    its right, then "Seleccionados" (right-aligned) with the count at the
-   bottom left. Anton 150/135, -1.5 tracking; meta Roboto Condensed 20/22. */
+   bottom left. Anton 150/135, -1.5 tracking; meta Roboto Condensed 20/22.
+   Below 1440 the group scales so its right edge keeps clear of the fixed
+   folder menu (155px from the window edge, as in the frame): --hu is one
+   Figma pixel of the group. */
 .pl-hero {
+  --hu: min(1px, (100vw - 195px) / 1245);
   position: relative;
-  padding: calc(var(--px) * 120) calc(var(--px) * 40) calc(var(--px) * 48);
+  padding: 120px 40px 48px;
   background: var(--pink);
   color: var(--purple);
 }
 .pl-hero__title {
-  width: calc(var(--px) * 1245);
-  font: 400 calc(var(--px) * 150) / calc(var(--px) * 135) var(--display);
-  letter-spacing: calc(var(--px) * -1.5);
+  width: calc(var(--hu) * 1245);
+  font: 400 calc(var(--hu) * 150) / calc(var(--hu) * 135) var(--display);
+  letter-spacing: calc(var(--hu) * -1.5);
   text-transform: uppercase;
 }
 .pl-hero__word { display: block; white-space: nowrap; }
-.pl-hero__word--two { margin-top: calc(var(--px) * 8); text-align: right; }
+.pl-hero__word--two { margin-top: calc(var(--hu) * 8); text-align: right; }
 .pl-hero__meta {
   position: absolute;
-  font: 600 calc(var(--px) * 20) / calc(var(--px) * 22) var(--condensed);
+  font: 600 max(14px, var(--hu) * 20) / max(15.4px, var(--hu) * 22) var(--condensed);
   letter-spacing: .4px;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.pl-hero__years { top: calc(var(--px) * 120); left: calc(var(--px) * 1190); }
-.pl-hero__count { bottom: calc(var(--px) * 48); left: calc(var(--px) * 40); }
+.pl-hero__years { top: 120px; right: 155px; }
+.pl-hero__count { bottom: 48px; left: 40px; }
 
 /* Service accordion ------------------------------------------------------ */
 
@@ -225,7 +229,7 @@
   }
   .pl-hero__word--two { margin-top: calc(var(--m) * 8); }
   .pl-hero__meta { font-size: calc(var(--m) * 16); line-height: calc(var(--m) * 17.6); }
-  .pl-hero__years { top: calc(var(--m) * 80); right: calc(var(--m) * 16); left: auto; }
+  .pl-hero__years { top: calc(var(--m) * 80); right: calc(var(--m) * 16); }
   .pl-hero__count { bottom: calc(var(--m) * 16); left: calc(var(--m) * 16); }
 
   .svc__toggle { padding: 12px 16px; }
