@@ -1,7 +1,5 @@
-/contact.html /#contacto 301
-/contact /#contacto 301
-/proyectos / 301
-/proyectos/ / 301
+/contact /contacto 301
+/contact.html /contacto 301
 /proyectos/skechers-meow / 301
 /proyectos/skechers-meow.html / 301
 # The Design 1 / 2 / 3 switch is gone (2026-11-28): the Figma home page is

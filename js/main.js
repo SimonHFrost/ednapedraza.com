@@ -347,30 +347,101 @@
 
   /* --------------------------------------------------------------- header */
 
-  /** Hides the header bar while scrolling down and shows it again on any
-      scroll up (CSS slides it by --header-h). */
-  function initHeaderScroll() {
-    var header = document.querySelector('.site-header');
-    if (!header) return;
-    var lastY = window.scrollY;
-    var ticking = false;
+  /** Mobile Nav (below 768px): the Menu button opens the blush panel
+      (State=Open) and turns into "Cerrar". Escape, a click outside, a
+      link, or focus leaving the header closes it; focus goes to the first
+      link on opening and back to the button on Escape. */
+  function initMobileNav() {
+    var head = document.querySelector('.site-head');
+    var toggle = head && head.querySelector('.site-head__toggle');
+    var nav = head && head.querySelector('.site-nav');
+    if (!toggle || !nav) return;
+    var mobile = window.matchMedia('(max-width: 767.98px)');
 
-    function update() {
-      var y = window.scrollY;
-      header.style.setProperty('--header-h', header.offsetHeight + 'px');
-      if (y > lastY && y > header.offsetHeight) header.classList.add('is-hidden');
-      else if (y < lastY) header.classList.remove('is-hidden');
-      lastY = y;
-      ticking = false;
+    function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+    function setOpen(open, returnFocus) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      head.classList.toggle('is-open', open);
+      if (open) {
+        var first = nav.querySelector('li:not([hidden]) a');
+        if (first) window.setTimeout(function () { first.focus({ preventScroll: true }); }, 50);
+      } else if (returnFocus) {
+        toggle.focus();
+      }
     }
 
-    update(); // a reload can land mid-page
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
+    toggle.addEventListener('click', function () { setOpen(!isOpen(), false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) setOpen(false, true);
+    });
+    document.addEventListener('click', function (event) {
+      if (isOpen() && !head.contains(event.target)) setOpen(false, false);
+    });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setOpen(false, false);
+    });
+    head.addEventListener('focusout', function (event) {
+      if (isOpen() && event.relatedTarget && !head.contains(event.relatedTarget)) setOpen(false, false);
+    });
+    var onChange = function () { if (!mobile.matches && isOpen()) setOpen(false, false); };
+    if (mobile.addEventListener) mobile.addEventListener('change', onChange);
+    else if (mobile.addListener) mobile.addListener(onChange);
+  }
+
+  /* ------------------------------------------------------------- motion */
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Figma "infinite scroll text": repeat the group until two copies of the
+      track overfill the bar, then slide by one group's width (CSS). */
+  function initMarquee(bar) {
+    var track = bar.querySelector('.marquee__track');
+    var group = track && track.querySelector('.marquee__group');
+    if (!group) return;
+    function fill() {
+      Array.prototype.forEach.call(track.querySelectorAll('[data-marquee-copy]'), function (copy) { copy.remove(); });
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var step = group.getBoundingClientRect().width + gap;
+      if (!step) return;
+      var copies = Math.ceil((bar.clientWidth * 2) / step);
+      for (var i = 0; i < copies; i++) {
+        var copy = group.cloneNode(true);
+        copy.setAttribute('data-marquee-copy', '');
+        copy.setAttribute('aria-hidden', 'true');
+        Array.prototype.forEach.call(copy.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
+        track.appendChild(copy);
       }
-    }, { passive: true });
+      track.style.setProperty('--marquee-shift', step + 'px');
+      track.style.setProperty('--marquee-time', (step / 40) + 's');
+    }
+    fill();
+    var width = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      fill();
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);
+  }
+
+  /** Looping videos (project cards, the CTA picture) play only while in
+      view, and not at all with reduced motion (the poster stays). */
+  function playVideosInView() {
+    var videos = document.querySelectorAll('.project-card__media video, video[data-autoplay]');
+    if (!videos.length) return;
+    function set(video, play) {
+      if (!play || reduceMotion.matches) { video.pause(); return; }
+      var started = video.play();
+      if (started && started.catch) started.catch(function () {});
+    }
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(videos, function (video) { set(video, true); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { set(entry.target, entry.isIntersecting); });
+    }, { threshold: 0.25 });
+    Array.prototype.forEach.call(videos, function (video) { observer.observe(video); });
   }
 
   /* ------------------------------------------------------------------ boot */
@@ -390,10 +461,10 @@
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookies');
     box.innerHTML =
-      '<img class="cookie-notice__icon" src="/assets/img/home/cookie.svg" alt="" width="36" height="35">' +
+      '<img class="cookie-notice__icon" src="/assets/img/site/cookie.svg" alt="" width="36" height="35">' +
       '<p class="cookie-notice__text" lang="en">We use third-party cookies to provide you the best user experience and for performance analytics.</p>' +
-      '<button class="cookie-notice__close" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>' +
-      '<button class="cookie-notice__accept" type="button">Aceptar</button>';
+      '<button class="cookie-notice__close" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path transform="translate(4.167 4.167)" d="M1.167 11.667 0 10.5l4.667-4.667L0 1.167 1.167 0l4.666 4.667L10.5 0l1.167 1.167L7 5.833l4.667 4.667-1.167 1.167L5.833 7Z" fill="currentColor"/></svg></button>' +
+      '<button class="btn btn--big btn--pink cookie-notice__accept" type="button">Aceptar</button>';
     function close(value) {
       try { localStorage.setItem(KEY, value); } catch (e) { /* ignore */ }
       box.remove();
@@ -408,9 +479,11 @@
     initContactScroll();
     initContactForm();
     initNotifyForm();
+    initMobileNav();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-marquee]'), initMarquee);
+    playVideosInView();
     var setup = PAGE_SETUP[document.body.getAttribute('data-page')];
     if (setup) setup();
-    initHeaderScroll();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

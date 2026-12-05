@@ -48,6 +48,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/shop-link.js" defer></script>
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
@@ -56,23 +57,27 @@
 <body class="page-project" data-page="project">
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <header class="site-header">
-    <a class="brand brand--small" href="/">
-      <p class="brand__name">Edna Pedraza</p>
+  <!-- Shared header (css/site.css §5–7, js/main.js): the badge ("Logo on
+       scroll"), the folder menu (desktop) / Mobile Nav (below 768px). -->
+  <header class="site-head">
+    <a class="site-badge" href="/" aria-label="Edna Pedraza, inicio">
+      <img src="/assets/img/site/badge.svg" alt="" width="60" height="60">
     </a>
-
-    <nav class="site-menu" id="site-menu" aria-label="Principal">
-      <ul class="site-menu__list" lang="en">
-        <li class="site-menu__item"><a class="site-menu__link" href="/about"><span class="site-menu__label">About</span></a></li>
-        <li class="site-menu__item"><a class="site-menu__link" href="/#contacto"><span class="site-menu__label">Contact</span></a></li>
-        <li class="site-menu__item"><a class="site-menu__link" href="/direccion-creativa"><span class="site-menu__label">Creative direction</span></a></li>
-        <li class="site-menu__item"><a class="site-menu__link" href="/fashion-styling"><span class="site-menu__label">Fashion styling</span></a></li>
-        <li class="site-menu__item"><a class="site-menu__link" href="/direccion-de-arte"><span class="site-menu__label">Art direction</span></a></li>
-        <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (here, in index.html,
-             about.html, 404.html and templates/project.html), drop the shop
-             lines in _redirects, then run node scripts/build.mjs. -->
-        <li class="site-menu__item" hidden><a class="site-menu__link" href="/proximamente" data-shop-link data-hold-href="/tienda"><span class="site-menu__label">Shop</span></a></li>
+    <button class="btn btn--big site-head__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="site-head__toggle-open">Menu</span>
+      <span class="site-head__toggle-close">Cerrar <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about" lang="en"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">About</span></a></li>
+        <li><a class="site-nav__link" href="/proyectos"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Proyectos</span></a></li>
+        <li><a class="site-nav__link" href="/contacto"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Contacto</span></a></li>
+        <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (on every page
+             and in templates/project.html), drop the shop lines in _redirects,
+             then run node scripts/build.mjs. -->
+        <li hidden><a class="site-nav__link" href="/proximamente" lang="en" data-shop-link data-hold-href="/tienda"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Shop</span></a></li>
       </ul>
+      <img class="site-nav__logo" src="/assets/img/site/edna-pedraza-pink.svg" alt="" width="357" height="57">
     </nav>
   </header>
 
@@ -106,5 +111,13 @@
       </nav>
     </footer>
   </main>
+
+  <footer class="site-foot">
+    <img class="site-foot__name" src="/assets/img/site/edna-pedraza.svg" alt="Edna Pedraza" width="1360" height="218" loading="lazy" decoding="async">
+    <div class="site-foot__row">
+      <p class="site-foot__copy">© 2026 Edna Pedraza. Todos los derechos reservados.</p>
+      <p class="site-foot__privacy">Aviso de Privacidad</p>
+    </div>
+  </footer>
 </body>
 </html>
