@@ -8,13 +8,13 @@
  *   node scripts/build.mjs
  *
  * In place, between <!-- build:NAME --> and <!-- /build:NAME --> markers:
- *   index.html   <head> SEO block, project cards, Servicios photo carousel
+ *   index.html   <head> SEO block, project cards and their count
  *   about.html   <head> SEO block
+ *   proyectos.html  <head> SEO block, service rows (SERVICES below), project cards
  * Whole files:
  *   direccion-creativa.html, fashion-styling.html, direccion-de-arte.html
- *                          about.html with that service's intro (SERVICES
- *                          below) and its projects' photos in place of
- *                          About's contact form
+ *                          proyectos.html with that service's row opened,
+ *                          only its projects listed and its own <head>
  *   proyectos/<slug>.html  one page per project, from templates/project.html
  *   sitemap.xml
  *
@@ -50,22 +50,31 @@ const ABOUT = {
   image: { src: '/assets/img/og/about.jpg', alt: 'Fotografía de una producción de Edna Pedraza.' }
 };
 
-/** Menu services, each an About-style page at /<slug>: an intro, then the
-    photos of the projects whose discipline matches. "Dirección Creativa y
-    Moda" counts as creative direction only; Moda is not styling work.
+/** Services, each a row of the /proyectos accordion (Figma "Services",
+    State=Active panels from the Services-*-opened frames) and a page at
+    /<slug>: /proyectos with that row opened and only the projects whose
+    discipline matches. "Dirección Creativa y Moda" counts as creative
+    direction only; Moda is not styling work.
 
-    intro: four paragraphs of HTML (<strong> for names). The first is the
-    standfirst; the projects are listed after the last one.
-    DRAFT COPY: written from Edna's bio and project texts, waiting for her
-    approval. portrait: the picture set beside the intro (left out of the
-    photos below it). */
+    name: SEO title and schema name. heading: the row's label in Figma.
+    intro: four paragraphs of HTML (<strong> for names), shown two per
+    column (one column on phones), as in Figma.
+    thumbs: the panel's project thumbnails in Figma's order, [slug, image]
+    (207 × 248.4 crops of the Figma fills, at 2x). */
 const SERVICES = [
   {
     slug: 'direccion-creativa',
     name: 'Dirección Creativa',
     match: /Dirección Creativa/i,
     description: `Dirección creativa de ${NAME} en CDMX: campañas y editoriales para MEOW Magazine, Steve Madden, Crocs y Fábrica Social.`,
-    portrait: '/assets/img/fabrica-social-g1.jpg',
+    heading: 'Dirección Creativa',
+    thumbs: [
+      ['frutifantastimeow', '/assets/img/proyectos/frutifantastimeow-9e6762.webp'],
+      ['meowndalista', '/assets/img/proyectos/meowndalista-0a3248.webp'],
+      ['fabrica-social', '/assets/img/proyectos/fabrica-social-32592a.webp'],
+      ['crocs-meow', '/assets/img/proyectos/crocs-meow-a01089.webp'],
+      ['tqm-meow', '/assets/img/proyectos/tqm-meow-d89606.webp']
+    ],
     intro: [
       'Como <strong>Directora Creativa</strong>, Edna construye cada proyecto desde la idea: el concepto, la historia y el universo visual que una marca o una revista quiere contar.',
       'Su punto de partida son los colores, los textiles y el arte hecho en México. Desde ahí convierte cualquier referencia, del rock &amp; roll a la fiebre del mundial, en campañas y editoriales con una voz propia.',
@@ -78,7 +87,15 @@ const SERVICES = [
     name: 'Fashion Styling',
     match: /Fashion Styling/i,
     description: `Fashion styling de ${NAME} en CDMX: editoriales y campañas para Harper’s Bazaar México, MEOW Magazine, Coca-Cola y KFC.`,
-    portrait: '/assets/img/harpers-mx-g1.jpg',
+    heading: 'Estilismo de Moda',
+    thumbs: [
+      ['coca-cola-alina', '/assets/img/proyectos/coca-cola-alina-a24a90.webp'],
+      ['harpers-mx', '/assets/img/proyectos/harpers-mx-fe2cdf.webp'],
+      ['mabel-meow', '/assets/img/proyectos/mabel-meow-f460ee.webp'],
+      ['crocs-meow', '/assets/img/proyectos/crocs-meow-a01089.webp'],
+      ['basicos-de-mexico-2026', '/assets/img/proyectos/basicos-de-mexico-2026-0f5743.webp'],
+      ['kfc-alina', '/assets/img/proyectos/kfc-alina-aaf5e2.webp']
+    ],
     intro: [
       'Como <strong>Estilista de Moda</strong>, Edna elige cada prenda, textura y accesorio para que la ropa diga lo que la imagen necesita contar.',
       'Para ella la indumentaria es una herramienta de exploración personal y de identidad colectiva, y su estilismo juega con la tensión entre tradición y contemporaneidad.',
@@ -91,7 +108,12 @@ const SERVICES = [
     name: 'Dirección de Arte',
     match: /Arte\b/i,
     description: `Dirección de arte de ${NAME} en CDMX: producciones para MEOW Magazine, Steve Madden, Skechers y Ben & Frank.`,
-    portrait: '/assets/img/frutifantastimeow-g1.jpg',
+    heading: 'Dirección de Arte',
+    thumbs: [
+      ['frutifantastimeow', '/assets/img/proyectos/frutifantastimeow-efc281.webp'],
+      ['ben-frank', '/assets/img/proyectos/ben-frank-1aa3b9.webp'],
+      ['tqm-meow', '/assets/img/proyectos/tqm-meow-150b3f.webp']
+    ],
     intro: [
       'Como <strong>Directora de Arte</strong>, Edna da forma a lo que rodea a cada imagen: el set, los objetos, el color y la composición.',
       'Cada producción es un pequeño mundo: frutas y recetas para el verano de <strong>Steve Madden</strong>, una noche de fiesta con las DJs de <strong>TQM</strong> o los pasos felices de <strong>Skechers</strong>, todo para <strong>MEOW Magazine</strong>.',
@@ -100,6 +122,18 @@ const SERVICES = [
     ]
   }
 ];
+
+/** The fourth row, Producción: no page of its own. DRAFT COPY: Figma
+    still has placeholder text here; this line is written from the
+    Estrella Cascabel / Ben & Frank facts above, waiting for Edna's copy. */
+const PRODUCCION = {
+  slug: 'produccion',
+  heading: 'Producción',
+  intro: [
+    'Con su estudio de producción visual <strong>Estrella Cascabel</strong>, Edna también produce las sesiones que dirige, como el contenido visual de <strong>Ben &amp; Frank</strong>.'
+  ],
+  thumbs: [['ben-frank', '/assets/img/proyectos/ben-frank-1aa3b9.webp']]
+};
 
 /* ------------------------------------------------------------ schema.org */
 
@@ -245,36 +279,62 @@ function seoHead({ title, description, path: pagePath, image, schema }) {
 
 /* ------------------------------------------------------------ home lists */
 
-/** A full-width photo card: title in Anton, service in script. */
-function figmaCard(project) {
-  const media = project.video
-    ? `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video>`
-    : project.hero
-    ? `<img src="${esc(project.hero)}" alt="" width="1600" height="1000" loading="lazy" decoding="async">`
-    : '';
-  return `<li><a class="d3-card" href="${projectPath(project)}">` +
-    `<span class="d3-card__media">${media}</span>` +
-    `<span class="d3-card__info"><span class="d3-card__title">${esc(project.title)}</span>` +
-    `<span class="d3-card__role">${esc(project.discipline)}</span></span></a></li>`;
-}
+/** Figma ProjectCard gradient fills laid over some photos (css/site.css
+    .project-card--vignette / --shade / --shade-soft). */
+const CARD_SHADES = {
+  frutifantastimeow: 'vignette',
+  'fabrica-social': 'shade',
+  'crocs-meow': 'shade',
+  'mabel-meow': 'shade-soft',
+  meowndalista: 'shade-soft',
+  'ben-frank': 'shade-soft'
+};
 
-/** The Servicios carousel: the Figma photo, then the creative-direction projects. */
-function figmaSlides(projects) {
-  const first = '<li class="d3-stage__slide is-current"><img src="/assets/img/home/servicio.jpg" alt="Modelo con un gran sombrero de flor amarilla sentada en el pasto entre hongos de utilería" width="900" height="1349" loading="lazy" decoding="async"></li>';
-  const rest = projects
-    .filter((project) => project.hero && /Dirección Creativa/i.test(project.discipline))
-    .map((project) => `<li class="d3-stage__slide"><img src="${esc(project.hero)}" alt="${esc(project.title)}" width="1600" height="1000" loading="lazy" decoding="async"></li>`);
-  return [first, ...rest];
+/** Figma "Horizontal-loop-animation" (ProjectImageMarquee): the card shows
+    these cut-out photos sliding sideways over the DividerPattern lines
+    instead of its hero. Files in assets/img/site/<folder>/01.webp … */
+const CARD_LOOPS = {
+  'basicos-de-mexico-2026': { folder: 'basicos-loop', count: 13 }
+};
+
+/** Figma ProjectCard: a full-bleed photo or video, title in Anton, service
+    in script (css/site.css §10). Shared by every page that lists projects. */
+function projectCard(project) {
+  const loop = CARD_LOOPS[project.slug];
+  const shade = CARD_SHADES[project.slug];
+  let media;
+  if (loop) {
+    const imgs = [];
+    // Two runs of the photos, so the loop (one run wide) has no seam.
+    for (let run = 0; run < 2; run++) {
+      for (let i = 1; i <= loop.count; i++) {
+        imgs.push(`<img src="/assets/img/site/${loop.folder}/${String(i).padStart(2, '0')}.webp" alt="" width="600" height="900" loading="lazy" decoding="async">`);
+      }
+    }
+    media = `<span class="project-card__lines"></span><span class="image-loop" style="--loop-count: ${loop.count}"><span class="image-loop__track">${imgs.join('')}</span></span>`;
+  } else if (project.video) {
+    media = `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video>`;
+  } else if (project.hero) {
+    media = `<img src="${esc(project.hero)}" alt="" width="1600" height="1000" loading="lazy" decoding="async">`;
+  } else {
+    media = '';
+  }
+  const classes = ['project-card', loop && 'project-card--loop', shade && `project-card--${shade}`].filter(Boolean).join(' ');
+  return `<li><a class="${classes}" href="${projectPath(project)}">` +
+    `<span class="project-card__media" aria-hidden="true">${media}</span>` +
+    `<span class="project-card__info"><span class="project-card__title">${esc(project.title)}</span>` +
+    `<span class="project-card__role">${esc(project.cardRole || project.discipline)}</span></span></a></li>`;
 }
 
 // As in the Figma file, the list opens with Coca Cola rather than
 // Fruti-Fantasti Meow, whose photo is already the hero just above.
 const HOME_FIRST = 'coca-cola-alina';
+/** Project lists in Figma's order (home and /proyectos): js/data.js order,
+    Coca Cola first. */
+const listOrder = (projects) => [...projects].sort((a, b) => (b.slug === HOME_FIRST) - (a.slug === HOME_FIRST));
 
 function fillHomeLists(html, projects, file) {
-  const ordered = [...projects].sort((a, b) => (b.slug === HOME_FIRST) - (a.slug === HOME_FIRST));
-  html = fill(html, 'd3-projects', ordered.map(figmaCard), file);
-  html = fill(html, 'd3-slides', figmaSlides(projects), file);
+  html = fill(html, 'd3-projects', listOrder(projects).map(projectCard), file);
   const countTag = /(<span class="d3-projects__meta d3-projects__count">)\(\d+\)(<\/span>)/;
   if (!countTag.test(html)) throw new Error(`${file}: no d3-projects__count`);
   return html.replace(countTag, (_, open, close) => `${open}(${projects.length})${close}`);
@@ -282,69 +342,144 @@ function fillHomeLists(html, projects, file) {
 
 /* -------------------------------------------------------------- project */
 
-function projectArticle(project, index) {
-  const tags = '<div class="project__tags ui-label">' +
-    `<span class="tag tag--pill"><span class="visually-hidden">Cliente: </span>${esc(project.client)}</span>` +
-    `<span class="tag tag--pill"><span class="visually-hidden">Servicio: </span>${esc(project.discipline)}</span></div>`;
+/** Figma ProjectGallery sections (desktop, in Figma px of the 1440 frame):
+    the section height and each photo's box [x, y, w, h]. css/project.css
+    places them; on phones every photo stacks at full width.
+    move  "move on scroll" (Property 1=move on scroll_step1 / Default): a big
+          photo left, a small one bottom right; while the section scrolls
+          by they trade sizes (step2: small top left, big right; js/project.js).
+          The second box is its step2 box: CSS draws it at step1 from there.
+    row   ImageRow: small photo top left, big photo right.
+    full  ImageContainer: one 1360-wide photo. wide: the 16:9 "Video section".
+    trio  Ben & Frank: three small photos in a row.
+    row-tall / pair / drop-tall / finale: Básicos de México (cut-outs on tints;
+          finale stands on the red DividerPattern lines). */
+const GALLERY_LAYOUTS = {
+  move: { height: 1124, boxes: [[40, 40, 783, 1044], [617, 40, 783, 1044]] },
+  row: { height: 1124, boxes: [[40, 40, 322, 429], [617, 40, 783, 1044]] },
+  full: { height: 987.4, boxes: [[40, 40, 1360, 907.4]] },
+  wide: { height: 845, boxes: [[40, 40, 1360, 765]] },
+  trio: { height: 589, boxes: [[40, 80, 322, 429], [559, 80, 322, 429], [1078, 80, 322, 429]] },
+  'row-tall': { height: 1255, boxes: [[40, 40, 437, 656], [617, 40, 783, 1175]] },
+  pair: { height: 1100, boxes: [[40, 40, 680, 1020], [720, 40, 680, 1020]] },
+  'drop-tall': { height: 1255, boxes: [[40, 40, 783, 1175], [963, 559, 437, 656]] },
+  finale: { height: 700, boxes: [[486.5, 0, 467, 700]] }
+};
 
-  // A hero video plays silently on a loop, like a moving photo. Where
-  // autoplay is blocked (e.g. low-power mode) the poster frame shows.
-  const hero = project.video
-    ? `<figure class="project__hero project__hero--video"><video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1600" height="960" autoplay muted loop playsinline preload="metadata" aria-label="${esc(project.title)}: video principal."></video></figure>`
-    : project.hero
-    ? `<figure class="project__hero"><img src="${esc(project.hero)}" alt="${esc(project.title)}: imagen principal." width="1600" height="1000" decoding="async" fetchpriority="high"></figure>`
-    : '<figure class="project__hero is-empty"><figcaption class="visually-hidden">Este proyecto no tiene imagen principal.</figcaption></figure>';
+/** Previous / next project for ProjectNavigation, in the order the lists
+    show them, wrapping round at the ends. */
+function neighbours(project) {
+  const order = listOrder(PROJECTS);
+  const at = order.indexOf(project);
+  return {
+    prev: order[(at - 1 + order.length) % order.length],
+    next: order[(at + 1) % order.length]
+  };
+}
 
-  // description: runs at odd positions are bold. Body is left out when empty.
-  const body = [];
-  if (project.description.length) {
-    const lede = project.description.map((run, i) => (i % 2 ? `<strong>${esc(run)}</strong>` : esc(run))).join('');
-    body.push(`  <p class="project__lede">${lede}</p>`);
+/** heroImage / HeroMedia (video) / the Básicos ProjectCard loop. */
+function projectHero(project) {
+  const loop = CARD_LOOPS[project.slug];
+  if (loop) {
+    const imgs = [];
+    for (let run = 0; run < 2; run++) {
+      for (let i = 1; i <= loop.count; i++) {
+        imgs.push(`<img src="/assets/img/site/${loop.folder}/${String(i).padStart(2, '0')}.webp" alt="" width="600" height="900" decoding="async">`);
+      }
+    }
+    return [
+      `<div class="pd-hero pd-hero--loop" role="img" aria-label="${esc(project.title)}: fotos del desfile.">`,
+      `  <span class="project-card__lines"></span><span class="image-loop" style="--loop-count: ${loop.count}"><span class="image-loop__track">${imgs.join('')}</span></span>`,
+      '</div>'
+    ];
   }
-  if (project.credits.length) {
-    body.push('  <h2 class="project__credits-title" id="project-credits">Créditos</h2>',
-      '  <ul class="project__credits" aria-labelledby="project-credits">',
-      ...project.credits.map((line) => `    <li>${esc(line)}</li>`),
-      '  </ul>');
+  // A hero video plays silently on a loop while in view (js/main.js), like
+  // a moving photo; with reduced motion the poster frame stays.
+  if (project.video) {
+    return [`<figure class="pd-hero pd-hero--video"><video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1360" height="850" muted loop playsinline preload="metadata" data-autoplay aria-label="${esc(project.title)}: video principal."></video></figure>`];
   }
+  if (project.hero) {
+    return [`<figure class="pd-hero"><img src="${esc(project.hero)}" alt="${esc(project.title)}: imagen principal." width="1360" height="907" decoding="async" fetchpriority="high"></figure>`];
+  }
+  return [];
+}
 
+function projectGallery(project) {
   const total = project.gallery.length;
-  const gallery = [
-    `<ul class="project__gallery" style="--cols: ${total}" aria-label="Galería">`,
-    ...project.gallery.map((src, i) => `  <li><img src="${esc(src)}" alt="${esc(project.title)}: foto ${i + 1} de ${total}." width="800" height="800" loading="lazy" decoding="async"></li>`),
-    '</ul>'
-  ];
+  let n = 0;
+  const lines = ['<div class="pd-gallery">'];
+  for (const part of project.sections) {
+    const layout = GALLERY_LAYOUTS[part.layout];
+    if (!layout) throw new Error(`js/data.js: ${project.slug}: unknown gallery layout "${part.layout}"`);
+    if (part.images.length !== layout.boxes.length) {
+      throw new Error(`js/data.js: ${project.slug}: layout "${part.layout}" takes ${layout.boxes.length} photo(s)`);
+    }
+    const attrs = part.layout === 'move' ? ' data-move' : '';
+    lines.push(`  <div class="pd-shot pd-shot--${part.layout}" style="--sh: ${layout.height}"${attrs}>`);
+    if (part.layout === 'finale') lines.push('    <span class="project-card__lines" aria-hidden="true"></span>');
+    part.images.forEach((src, i) => {
+      const [x, y, w, h] = layout.boxes[i];
+      const tint = part.tints && part.tints[i] ? `; --tint: ${part.tints[i]}` : '';
+      n += 1;
+      lines.push(`    <img class="pd-shot__img" style="--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}${tint}" src="${esc(src)}" alt="${esc(project.title)}: foto ${n} de ${total}." width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async">`);
+    });
+    lines.push('  </div>');
+  }
+  lines.push('</div>');
+  return lines;
+}
 
-  const pager = [];
-  if (index > 0) pager.push(pagerItem(PROJECTS[index - 1], 'prev'));
-  if (index < PROJECTS.length - 1) pager.push(pagerItem(PROJECTS[index + 1], 'next'));
+/** Credit "Label: name" → label (half-tone) and name. */
+function creditItem(line) {
+  const at = line.indexOf(':');
+  if (at < 0) return `<li>${esc(line)}</li>`;
+  return `<li><span class="pd-credits__label">${esc(line.slice(0, at + 1))}</span> ${esc(line.slice(at + 1).trim())}</li>`;
+}
 
+const BACK_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(6.667 5)" d="M5 10 0 5l5-5 1.167 1.167L2.333 5l3.834 3.833Z" fill="currentColor"/></svg>';
+
+/** Figma ProjectDetails-* (desktop) / ProjectDetails-Mobile 77:43439:
+    ProjectContent (header, hero, overview, gallery), then ProjectNavigation.
+    css/project.css, js/project.js. */
+function projectArticle(project) {
+  const client = project.client.split('\n').map(esc).join('<br>');
+  const overview = [];
+  if (project.credits.length || project.description.length) {
+    overview.push('<div class="pd-overview">');
+    overview.push(project.credits.length
+      ? `  <ul class="pd-credits" aria-label="Créditos">${project.credits.map(creditItem).join('')}</ul>`
+      : '  <span class="pd-credits" aria-hidden="true"></span>');
+    if (project.description.length) overview.push(`  <p class="pd-desc">${esc(plainText(project.description))}</p>`);
+    overview.push('</div>');
+  }
+  const { prev, next } = neighbours(project);
+  const flush = project.sections.some((part) => part.layout === 'finale');
   return [
-    '<article class="project" aria-labelledby="project-title">',
-    `  ${tags}`,
-    `  <h1 class="project__title" id="project-title">${esc(project.title)}</h1>`,
-    '  <hr class="project__rule">',
-    `  ${hero}`,
-    ...(body.length ? ['  <div class="project__body">', ...body.map((line) => `  ${line}`), '  </div>'] : []),
-    ...gallery.map((line) => `  ${line}`),
+    `<article class="pd${flush ? ' pd--flush' : ''}" aria-labelledby="pd-title">`,
+    '  <header class="pd-head">',
+    `    <a class="btn-link pd-back" href="/proyectos">${BACK_ICON}Regresar</a>`,
+    `    <p class="pd-head__client"><span class="visually-hidden">Cliente: </span>${client}</p>`,
+    `    <h1 class="pd-head__title" id="pd-title">${esc(project.title)}</h1>`,
+    `    <p class="pd-head__service">${esc(project.discipline)}</p>`,
+    '  </header>',
+    ...projectHero(project).map((line) => `  ${line}`),
+    ...overview.map((line) => `  ${line}`),
+    ...projectGallery(project).map((line) => `  ${line}`),
     '</article>',
-    '<footer class="project-footer">',
-    '  <nav class="pager" aria-label="Proyecto anterior y siguiente">',
-    '    <ul class="pager__list">',
-    ...pager.map((line) => `      ${line}`),
-    '    </ul>',
-    '  </nav>',
-    '</footer>'
+    '<nav class="pd-nav" aria-label="Más proyectos">',
+    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--prev" href="${projectPath(prev)}" rel="prev"><span class="visually-hidden">Anterior: </span>${navLabel(prev)}</a>`,
+    '  <p class="pd-nav__title">Siguiente Historias</p>',
+    `  <a class="btn-link btn-link--xl pd-nav__link pd-nav__link--next" href="${projectPath(next)}" rel="next"><span class="visually-hidden">Siguiente: </span>${navLabel(next)}</a>`,
+    '</nav>'
   ];
 }
 
-function pagerItem(project, direction) {
-  return `<li class="pager__item pager__item--${direction}"><a class="pager__link" href="${projectPath(project)}" rel="${direction}">` +
-    `<span class="pager__label ui-label"><span class="pager__dot" aria-hidden="true"></span>${direction === 'prev' ? 'Historia anterior' : 'Siguiente historia'}</span>` +
-    `<span class="pager__title">${esc(project.title)}</span></a></li>`;
+// Prev/next label: optional navTitle with '\n' forces the Figma line break (e.g. 'Coca Cola x \nAlina Montero').
+function navLabel(project) {
+  return (project.navTitle || project.title).split('\n').map(esc).join(' <br>');
 }
 
-function projectPage(template, project, index) {
+function projectPage(template, project) {
   const description = plainText(project.description);
   const file = `proyectos/${project.slug}.html`;
   const head = seoHead({
@@ -363,8 +498,8 @@ function projectPage(template, project, index) {
       inLanguage: 'es'
     }
   });
-  const blocks = { seo: head, project: projectArticle(project, index) };
-  const inline = { bg: project.bg, pill: project.pill };
+  const blocks = { seo: head, project: projectArticle(project) };
+  const inline = { color: project.color, ink: project.ink === 'light' ? ' pd-ink-light' : '' };
   const html = template
     .replace(/^([ \t]*)\{\{(\w+)\}\}$/gm, (_, pad, key) => {
       if (!blocks[key]) throw new Error(`templates/project.html: unknown block {{${key}}}`);
@@ -372,7 +507,7 @@ function projectPage(template, project, index) {
     })
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!(key in inline)) throw new Error(`templates/project.html: unknown value {{${key}}}`);
-      return esc(inline[key]);
+      return inline[key] && esc(inline[key]);
     });
   return [file, finishGenerated(html, 'templates/project.html and js/data.js')];
 }
@@ -432,104 +567,130 @@ about = fill(about, 'seo', seoHead({
 }), 'about.html');
 write('about.html', about);
 
-/* ------------------------------------------------------- service pages */
+/* ------------------------------------------- projects list and service pages */
 
-/** Width and height of a JPEG, read from its SOF marker. */
-function jpegSize(src) {
-  const buf = fs.readFileSync(path.join(ROOT, src));
-  let i = 2;
-  while (i < buf.length) {
-    if (buf[i] !== 0xff) { i += 1; continue; }
-    const marker = buf[i + 1];
-    const length = buf.readUInt16BE(i + 2);
-    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
-      return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+/** The /proyectos page (proyectos.html) and the service pages built from it.
+    Figma "Projects": the hero, one coloured row per service (opening into
+    its State=Active panel: heading, copy in two columns, thumbnails of its
+    projects), the project cards, Galeria, CTA and footer. A service page
+    is the same page with its row opened, only its projects in the list,
+    its heading as the page's <h1> and its own <head>. */
+const PROYECTOS = {
+  path: '/proyectos',
+  title: `Proyectos — ${NAME}, ${ROLE} en CDMX`,
+  description: `Proyectos seleccionados de ${NAME} (2021–2026): dirección creativa, estilismo de moda y dirección de arte para MEOW Magazine, Harper’s Bazaar México, Coca-Cola, KFC y Ben & Frank.`
+};
+
+const ADD_ICON = '<svg class="svc__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><path transform="translate(6.667 6.667)" d="M8 10.6667H0V8h8V0h2.6667v8h8v2.6667h-8v8H8z" fill="currentColor"/></svg>';
+const CLOSE_ICON = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><path transform="translate(9.333 9.367)" d="M1.86667 13.3 0 11.4333l4.8-4.8L0 1.86667 1.86667 0l4.8 4.8L11.4333 0 13.3 1.86667l-4.8 4.76666 4.8 4.8L11.4333 13.3l-4.76663-4.8z" fill="currentColor"/></svg>';
+
+/** One accordion row. open: rendered opened (a service page);
+    headingTag: h1 for the opened row of a service page. */
+function serviceRow(service, { open = false, headingTag = 'h2' } = {}) {
+  const id = `svc-${service.slug}`;
+  const columns = [service.intro.slice(0, 2), service.intro.slice(2)].filter((col) => col.length);
+  const bySlug = new Map(PROJECTS.map((project) => [project.slug, project]));
+  const thumbs = service.thumbs.map(([slug, src]) => {
+    const project = bySlug.get(slug);
+    if (!project) throw new Error(`SERVICES ${service.slug}: no project "${slug}" in js/data.js`);
+    return `      <li><a class="svc__project" href="${projectPath(project)}"><span class="svc__thumb"><img src="${esc(src)}" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">${esc(project.title)}</span></a></li>`;
+  });
+  return [
+    `<section class="svc svc--${service.slug}${open ? ' is-open' : ''}" aria-labelledby="${id}-title">`,
+    `  <h2 class="svc__bar"><button class="svc__toggle" type="button" aria-expanded="${open}" aria-controls="${id}"><span>${esc(service.heading)}</span>${ADD_ICON}</button></h2>`,
+    `  <div class="svc__panel" id="${id}"${open ? '' : ' hidden'}>`,
+    '    <div class="svc__head">',
+    `      <${headingTag} class="svc__title" id="${id}-title" tabindex="-1">${esc(service.heading)}</${headingTag}>`,
+    `      <button class="svc__close" type="button" aria-controls="${id}"><span class="svc__close-label">Cerrar</span><span class="visually-hidden"> ${esc(service.heading)}</span>${CLOSE_ICON}</button>`,
+    '    </div>',
+    '    <div class="svc__copy">',
+    ...columns.map((col) => `      <div>${col.map((html) => `<p>${html}</p>`).join('')}</div>`),
+    '    </div>',
+    ...(thumbs.length ? [`    <ul class="svc__projects" aria-label="Proyectos de ${esc(service.heading.toLowerCase())}">`, ...thumbs, '    </ul>'] : []),
+    '  </div>',
+    '</section>'
+  ];
+}
+
+// Figma's row order: Dirección Creativa, Dirección de Arte, Estilismo de Moda, Producción.
+const ROW_ORDER = ['direccion-creativa', 'direccion-de-arte', 'fashion-styling', 'produccion'];
+const servicesOf = (openSlug) => ROW_ORDER.map((slug) => [...SERVICES, PRODUCCION].find((service) => service.slug === slug)).flatMap((service) =>
+  serviceRow(service, service.slug === openSlug ? { open: true, headingTag: 'h1' } : {}));
+
+const projectsTemplate = read('proyectos.html');
+const heroH1 = ['<h1 class="pl-hero__title" id="pl-title">', 'Seleccionados</span></h1>'];
+
+function projectsPage({ head, rows, projects, file, service }) {
+  let html = fill(projectsTemplate, 'seo', head, file);
+  html = fill(html, 'services', rows, file);
+  html = fill(html, 'projects', listOrder(projects).map(projectCard), file);
+  const countTag = /(<p class="pl-hero__meta pl-hero__count"><span class="visually-hidden">Proyectos: <\/span>)\(\d+\)(<\/p>)/;
+  if (!countTag.test(html)) throw new Error(`${file}: no pl-hero__count`);
+  html = html.replace(countTag, (_, open, close) => `${open}(${projects.length})${close}`);
+  if (service) {
+    // The opened service's heading is the page's <h1>; the hero becomes a <p>.
+    html = replaceOnce(html, heroH1[0], '<p class="pl-hero__title" id="pl-title">', file);
+    html = replaceOnce(html, heroH1[1], 'Seleccionados</span></p>', file);
+    html = replaceOnce(html, '<body class="page-projects" data-page="projects">', '<body class="page-projects page-service" data-page="service">', file);
+    html = replaceOnce(html, 'href="/proyectos" aria-current="page"', 'href="/proyectos" aria-current="true"', file);
+  }
+  return html;
+}
+
+let proyectos = projectsPage({
+  file: 'proyectos.html',
+  projects: PROJECTS,
+  rows: servicesOf(null),
+  head: seoHead({
+    ...PROYECTOS,
+    image: homeImage,
+    schema: {
+      '@type': 'CollectionPage',
+      url: ORIGIN + PROYECTOS.path,
+      name: PROYECTOS.title,
+      description: PROYECTOS.description,
+      inLanguage: 'es',
+      author: PERSON_REF,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: listOrder(PROJECTS).map((project, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGIN + projectPath(project), name: project.title }))
+      }
     }
-    i += 2 + length;
-  }
-  throw new Error(`${src}: no JPEG size found`);
-}
-
-function servicePhotos(service, projects) {
-  const photos = [];
-  for (const project of projects) {
-    const srcs = [project.hero, ...project.gallery].filter(Boolean);
-    srcs.forEach((src, i) => {
-      if (src !== service.portrait) photos.push({ src, project, n: i + 1, total: srcs.length });
-    });
-  }
-  return photos;
-}
-
-/** "a, b y c" */
-function listEs(items) {
-  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
-}
-
-function serviceIntro(service, projects) {
-  const { width, height } = jpegSize(service.portrait);
-  const links = projects.map((project) => `<a href="${projectPath(project)}">${esc(project.title)}</a>`);
-  return [
-    `<h1 class="service__title" id="service-title">${esc(service.name)}</h1>`,
-    `<section class="about__bio" aria-labelledby="service-title">`,
-    `  <img class="about__portrait" src="${esc(service.portrait)}" width="${width}" height="${height}" decoding="async" alt="">`,
-    ...service.intro.map((html) => `  <p>${html}</p>`),
-    `  <p class="service__projects">Proyectos: ${listEs(links)}.</p>`,
-    '</section>'
-  ];
-}
-
-const aboutBio = /^([ \t]*)<section class="about__bio"[\s\S]*?<\/section>/m;
-// About's contact form (and the comment above it); service pages show photos there.
-const aboutContact = /^([ \t]*)(?:<!--(?:(?!-->)[\s\S])*-->\s*)?<section class="about-contact"[\s\S]*?<\/section>/m;
-
-function servicePhotoGrid(service, projects) {
-  return [
-    '<section class="about__gallery" aria-label="Galería">',
-    '  <ul class="masonry">',
-    ...servicePhotos(service, projects).map(({ src, project, n, total }) => {
-      const { width, height } = jpegSize(src);
-      return `    <li class="masonry__item"><a href="${projectPath(project)}"><img src="${esc(src)}" alt="${esc(project.title)}, foto ${n} de ${total}." width="${width}" height="${height}" loading="lazy" decoding="async"></a></li>`;
-    }),
-    '  </ul>',
-    '</section>'
-  ];
-}
+  })
+});
+write('proyectos.html', proyectos);
 
 for (const service of SERVICES) {
   const file = `${service.slug}.html`;
   const projects = PROJECTS.filter((project) => service.match.test(project.discipline));
-  let html = fill(about, 'seo', seoHead({
-    title: `${service.name} en CDMX — ${NAME}`,
-    description: service.description,
-    path: `/${service.slug}`,
-    image: shareImage(coverOf(projects)),
-    schema: {
-      '@type': 'Service',
-      name: service.name,
-      serviceType: service.name,
-      url: `${ORIGIN}/${service.slug}`,
+  const html = projectsPage({
+    file,
+    service,
+    projects,
+    rows: servicesOf(service.slug),
+    head: seoHead({
+      title: `${service.name} en CDMX — ${NAME}`,
       description: service.description,
-      provider: PERSON_REF,
-      areaServed: AREA
-    }
-  }), file);
-  html = replaceOnce(html, '<body class="page-about" data-page="about">', '<body class="page-about page-service" data-page="service">', file);
-  // The page heading names the service; the brand stays as on About.
-  html = replaceOnce(html, '<h1 class="brand__name">Edna Pedraza</h1>', '<p class="brand__name">Edna Pedraza</p>', file);
-  html = replaceOnce(html, 'href="/about" aria-current="page">', 'href="/about">', file);
-  html = replaceOnce(html, `href="/${service.slug}">`, `href="/${service.slug}" aria-current="page">`, file);
-  if (!aboutBio.test(html)) throw new Error(`${file}: about.html has no <section class="about__bio">`);
-  html = html.replace(aboutBio, (_, pad) => indent(serviceIntro(service, projects), pad));
-  if (!aboutContact.test(html)) throw new Error(`${file}: about.html has no <section class="about-contact">`);
-  html = html.replace(aboutContact, (_, pad) => indent(servicePhotoGrid(service, projects), pad));
-  write(file, finishGenerated(html, 'about.html, js/data.js and the SERVICES list in scripts/build.mjs'));
+      path: `/${service.slug}`,
+      image: shareImage(coverOf(projects)),
+      schema: {
+        '@type': 'Service',
+        name: service.name,
+        serviceType: service.name,
+        url: `${ORIGIN}/${service.slug}`,
+        description: service.description,
+        provider: PERSON_REF,
+        areaServed: AREA
+      }
+    })
+  });
+  write(file, finishGenerated(html, 'proyectos.html, js/data.js and the SERVICES list in scripts/build.mjs'));
 }
 
 const template = read('templates/project.html');
 const projectFiles = new Set();
-PROJECTS.forEach((project, index) => {
-  const [file, html] = projectPage(template, project, index);
+PROJECTS.forEach((project) => {
+  const [file, html] = projectPage(template, project);
   projectFiles.add(path.basename(file));
   write(file, html);
 });
@@ -540,7 +701,7 @@ for (const name of fs.readdirSync(path.join(ROOT, 'proyectos'))) {
   }
 }
 
-const urls = ['/', ABOUT.path, ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
+const urls = ['/', ABOUT.path, PROYECTOS.path, '/contacto', '/galeria', ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
 write('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

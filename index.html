@@ -163,169 +163,234 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/roboto-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/home.css">
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-  <script src="js/main.js" defer></script>
-  <script src="js/home.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/home.js" defer></script>
 </head>
-<body class="d3" data-page="home">
+<body data-page="home">
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <a class="d3-badge" href="/" aria-label="Edna Pedraza, inicio">
-    <img src="/assets/img/home/badge.svg" alt="" width="60" height="60">
-  </a>
-
-  <nav class="d3-nav site-menu" aria-label="Principal">
-    <ul class="d3-nav__list">
-      <li><a class="d3-nav__link" href="/about" lang="en"><img class="d3-nav__folder" src="/assets/img/home/folder.svg" alt="" width="65" height="50"><span class="d3-button">About</span></a></li>
-      <li><a class="d3-nav__link" href="#proyectos"><img class="d3-nav__folder" src="/assets/img/home/folder.svg" alt="" width="65" height="50"><span class="d3-button">Proyectos</span></a></li>
-      <li><a class="d3-nav__link" href="/#contacto" lang="en"><img class="d3-nav__folder" src="/assets/img/home/folder.svg" alt="" width="65" height="50"><span class="d3-button">Contact</span></a></li>
-      <!-- SHOP HIDDEN for now: remove `hidden` from this <li> too when the shop comes back. -->
-      <li hidden><a class="d3-nav__link" href="/proximamente" lang="en" data-shop-link data-hold-href="/tienda"><img class="d3-nav__folder" src="/assets/img/home/folder.svg" alt="" width="65" height="50"><span class="d3-button">Shop</span></a></li>
-    </ul>
-  </nav>
+  <!-- Shared header (css/site.css §5–7, js/main.js): the badge ("Logo on
+       scroll"), the folder menu (desktop) / Mobile Nav (below 768px). -->
+  <header class="site-head">
+    <a class="site-badge" href="/" aria-label="Edna Pedraza, inicio">
+      <img src="/assets/img/site/badge.svg" alt="" width="60" height="60">
+    </a>
+    <button class="btn btn--big site-head__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="site-head__toggle-open">Menu</span>
+      <span class="site-head__toggle-close">Cerrar <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/about" lang="en"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">About</span></a></li>
+        <li><a class="site-nav__link" href="/proyectos"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Proyectos</span></a></li>
+        <li><a class="site-nav__link" href="/contacto"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Contacto</span></a></li>
+        <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (on every page
+             and in templates/project.html), drop the shop lines in _redirects,
+             then run node scripts/build.mjs. -->
+        <li hidden><a class="site-nav__link" href="/proximamente" lang="en" data-shop-link data-hold-href="/tienda"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Shop</span></a></li>
+      </ul>
+      <img class="site-nav__logo" src="/assets/img/site/edna-pedraza-pink.svg" alt="" width="357" height="57">
+    </nav>
+  </header>
 
   <main id="main" tabindex="-1">
-    <section class="d3-hero">
-      <img class="d3-hero__photo" src="/assets/img/home/hero.jpg" alt="" width="1800" height="1201" fetchpriority="high" decoding="async">
-      <h1 class="d3-hero__name"><img src="/assets/img/home/brand-logo.svg" alt="Edna Pedraza" width="900" height="151"></h1>
-      <!-- The same photo with only the shoes, bag and lemon squeezer, laid
-           over the name so they stand in front of it. -->
-      <img class="d3-hero__cutout" src="/assets/img/home/hero-recorte.webp" alt="" width="1800" height="1201" decoding="async">
-      <p class="d3-bar d3-hero__bar" aria-label="Directora creativa y estilista de moda">
-        <img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17">
-        <span>Directora  creativa y estilista  de moda</span>
-        <img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17">
-        <span aria-hidden="true">Directora  creativa y estilista  de moda</span>
-        <img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17">
-        <span aria-hidden="true">Directora  creativa y estilista  de moda</span>
-        <img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17">
-      </p>
+    <!-- Figma "Hero" (1440 × 900; phones 390 × 812): the photo, the name,
+         the same photo cut out (heroImage 1:16) so the shoes and the bag
+         stand in front of the name, and the "infinite scroll text" ribbon. -->
+    <section class="home-hero">
+      <picture class="home-hero__photo">
+        <source media="(max-width: 767.98px)" srcset="/assets/img/home/hero-mobile.jpg" width="1080" height="1440">
+        <img src="/assets/img/home/hero.jpg" alt="" width="1800" height="1201" fetchpriority="high" decoding="async">
+      </picture>
+      <h1 class="home-hero__name">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="/assets/img/home/hero-logo-mobile.svg" width="357" height="58">
+          <img src="/assets/img/home/hero-logo.svg" alt="Edna Pedraza" width="804" height="129">
+        </picture>
+      </h1>
+      <picture class="home-hero__cutout">
+        <!-- Phones use another photo with no cut-out layer: load nothing. -->
+        <source media="(max-width: 767.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        <img src="/assets/img/home/hero-recorte.webp" alt="" width="1800" height="1201" decoding="async">
+      </picture>
+      <!-- data-marquee-start: where the first text sits, as in Figma
+           (desktop, phone; js/home.js). -->
+      <div class="bar marquee home-hero__bar" data-marquee data-marquee-start="318 12.2">
+        <p class="visually-hidden">Directora creativa y estilista de moda</p>
+        <div class="marquee__track" aria-hidden="true">
+          <div class="marquee__group">
+            <span>Directora  creativa y estilista  de moda</span>
+            <img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17">
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="d3-clients" aria-labelledby="clientes-title">
+    <!-- Figma "ClientLogos-infinite scroll": the logos slide sideways
+         forever (main.js repeats the list); still, and centred, with
+         reduced motion. -->
+    <section class="home-clients" aria-labelledby="clientes-title">
       <h2 class="visually-hidden" id="clientes-title">Clientes</h2>
-      <ul class="d3-clients__list">
-        <li><img class="d3-logo d3-logo--gq" src="/assets/img/home/gq.svg" alt="GQ" width="77" height="42"></li>
-        <li><img class="d3-logo d3-logo--coca" src="/assets/img/home/cocacola.svg" alt="Coca-Cola" width="125" height="39"></li>
-        <li><img class="d3-logo d3-logo--vogue" src="/assets/img/home/vogue.svg" alt="Vogue" width="120" height="30"></li>
-        <li><img class="d3-logo d3-logo--crocs" src="/assets/img/home/crocs.svg" alt="Crocs" width="158" height="34"></li>
-        <li><img class="d3-logo d3-logo--benfrank" src="/assets/img/home/benfrank.svg" alt="Ben &amp; Frank" width="220" height="26"></li>
-        <li><img class="d3-logo d3-logo--bazaar" src="/assets/img/home/bazaar.svg" alt="Harper’s Bazaar" width="155" height="29"></li>
-      </ul>
+      <div class="marquee home-clients__strip" data-marquee data-marquee-start="139.5 -385.5">
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li><img src="/assets/img/home/gq.svg" alt="GQ" width="77" height="42"></li>
+            <li><img src="/assets/img/home/cocacola.svg" alt="Coca-Cola" width="125" height="39"></li>
+            <li><img src="/assets/img/home/vogue.svg" alt="Vogue" width="122" height="32"></li>
+            <li><img src="/assets/img/home/crocs.svg" alt="Crocs" width="158" height="34"></li>
+            <li><img src="/assets/img/home/benfrank.svg" alt="Ben &amp; Frank" width="244" height="50"></li>
+            <li><img src="/assets/img/home/bazaar.svg" alt="Harper’s Bazaar" width="155" height="32"></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="d3-services" aria-labelledby="servicios-title">
-      <h2 class="d3-bar" id="servicios-title">
-        <img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17">
+    <section class="home-services" aria-labelledby="servicios-title">
+      <h2 class="bar" id="servicios-title">
+        <img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17">
         <span>Servicios</span>
-        <img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17">
+        <img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17">
       </h2>
 
-      <div class="d3-stage d3-dots">
-        <img class="d3-stage__backdrop d3-stage__backdrop--top" src="/assets/img/home/backdrop-top.svg" alt="">
-        <img class="d3-stage__backdrop d3-stage__backdrop--bottom" src="/assets/img/home/backdrop-bottom.svg" alt="">
-        <div class="d3-stage__wall d3-stage__wall--left d3-dots"></div>
-        <div class="d3-stage__wall d3-stage__wall--right d3-dots"></div>
-        <img class="d3-stage__outline" src="/assets/img/home/services-outline.svg" alt="">
-        <h3 class="d3-stage__heading d3-stage__heading--top"><img src="/assets/img/home/heading-top.svg" alt="Dirección creativa" width="598" height="143"></h3>
-        <img class="d3-stage__heading d3-stage__heading--bottom" src="/assets/img/home/heading-bottom.svg" alt="" width="840" height="169">
+      <!-- Figma Services_Dirección Creativa / Services_Estilismo de Moda /
+           Services_Dirección de Arte (1440 × 900; phones 390 × 700): one
+           stage per service, switched by the arrows (js/home.js). Each
+           layer carries its Figma box: --x --y --w --h on desktop, --mx …
+           on phones. The coloured walls are one picture rendered from the
+           Figma frame; the names are the Figma vectors. -->
+      <div class="stage" data-stage aria-roledescription="carrusel" aria-label="Servicios">
+        <div class="stage__states" aria-live="polite">
+          <div class="stage__state is-current" id="servicio-1" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: Dirección creativa">
+            <picture class="stage__back">
+              <source media="(max-width: 767.98px)" srcset="/assets/img/home/escenario-creativa-m.webp" width="1170" height="2100">
+              <img src="/assets/img/home/escenario-creativa-1440.webp" srcset="/assets/img/home/escenario-creativa-1440.webp 1440w, /assets/img/home/escenario-creativa.webp 2880w" sizes="100vw" alt="" width="1440" height="900" loading="lazy" decoding="async">
+            </picture>
+            <h3 class="stage__layer" style="--x:426;--y:10;--w:598;--h:143;--mx:115.4;--my:7.8;--mw:162;--mh:111.2"><img src="/assets/img/home/titulo-creativa.svg" alt="Dirección creativa" width="598" height="143"></h3>
+            <img class="stage__layer" style="--x:336;--y:731;--w:840;--h:169;--mx:91;--my:568.6;--mw:227.5;--mh:131.4" src="/assets/img/home/titulo-creativa-abajo.svg" alt="" width="840" height="169" loading="lazy">
+            <div class="stage__layer stage__media"><img src="/assets/img/home/servicio.jpg" alt="Modelo con un gran sombrero de flor amarilla sentada en el pasto entre hongos de utilería" width="900" height="1349" loading="lazy" decoding="async"></div>
+            <a class="btn btn--big stage__link" href="/direccion-creativa" aria-label="Ver proyectos de dirección creativa">Ver proyectos</a>
+            <img class="stage__layer stage__decor" style="--x:268.9;--y:314;--w:869.4;--h:832;--mx:0;--my:352.3;--mw:390;--mh:346.9" src="/assets/img/home/burbujas.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
 
-        <div class="d3-stage__media" data-carousel aria-roledescription="carrusel" aria-label="Fotos de dirección creativa">
-          <img class="d3-stage__frame" src="/assets/img/home/vector-frame.svg" alt="">
-          <ul class="d3-stage__slides">
-            <!-- build:d3-slides -->
-            <li class="d3-stage__slide is-current"><img src="/assets/img/home/servicio.jpg" alt="Modelo con un gran sombrero de flor amarilla sentada en el pasto entre hongos de utilería" width="900" height="1349" loading="lazy" decoding="async"></li>
-            <li class="d3-stage__slide"><img src="/assets/img/frutifantastimeow-hero.jpg" alt="Fruti-Fantasti Meow" width="1600" height="1000" loading="lazy" decoding="async"></li>
-            <li class="d3-stage__slide"><img src="/assets/img/fabrica-social-hero.jpg" alt="Fábrica Social" width="1600" height="1000" loading="lazy" decoding="async"></li>
-            <li class="d3-stage__slide"><img src="/assets/img/crocs-meow-hero.jpg" alt="Dark Romance" width="1600" height="1000" loading="lazy" decoding="async"></li>
-            <li class="d3-stage__slide"><img src="/assets/img/tqm-meow-hero.jpg" alt="TQM x MEOW" width="1600" height="1000" loading="lazy" decoding="async"></li>
-            <li class="d3-stage__slide"><img src="/assets/img/meowndalista-hero.jpg" alt="Meowndalista" width="1600" height="1000" loading="lazy" decoding="async"></li>
-            <!-- /build:d3-slides -->
-          </ul>
-          <div class="d3-stage__toolbar">
-            <a class="d3-button d3-button--big" href="/direccion-creativa">Ver proyectos</a>
-            <div class="d3-stage__arrows">
-              <button class="d3-button d3-button--icon" type="button" data-carousel-prev aria-label="Foto anterior"><img class="d3-arrow d3-arrow--up" src="/assets/img/home/arrow-left.svg" alt="" width="20" height="20"></button>
-              <button class="d3-button d3-button--icon" type="button" data-carousel-next aria-label="Foto siguiente"><img class="d3-arrow d3-arrow--down" src="/assets/img/home/arrow-right.svg" alt="" width="20" height="20"></button>
-            </div>
+          <div class="stage__state" id="servicio-2" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: Estilismo de moda">
+            <picture class="stage__back">
+              <source media="(max-width: 767.98px)" srcset="/assets/img/home/escenario-moda-m.webp" width="1170" height="2100">
+              <img src="/assets/img/home/escenario-moda-1440.webp" srcset="/assets/img/home/escenario-moda-1440.webp 1440w, /assets/img/home/escenario-moda.webp 2880w" sizes="100vw" alt="" width="1440" height="900" loading="lazy" decoding="async">
+            </picture>
+            <div class="stage__layer stage__media"><img src="/assets/img/home/servicio-moda.jpg" alt="Joven con bandana negra y chamarra deportiva sosteniendo un balón de futbol rojo" width="1200" height="1800" loading="lazy" decoding="async"></div>
+            <img class="stage__layer stage__decor" style="--x:273;--y:384;--w:173;--h:170;--mx:44;--my:300;--mw:86;--mh:85" src="/assets/img/home/balon.webp" alt="" width="534" height="526" loading="lazy" decoding="async">
+            <h3 class="stage__layer" style="--x:366;--y:9.8;--w:716;--h:145.4;--mx:115.4;--my:7.8;--mw:162;--mh:111.2"><img src="/assets/img/home/titulo-moda.svg" alt="Estilismo de moda" width="716" height="145"></h3>
+            <img class="stage__layer" style="--x:364;--y:743;--w:696;--h:157;--mx:91;--my:568.6;--mw:227.5;--mh:131.4" src="/assets/img/home/titulo-moda-abajo.svg" alt="" width="696" height="157" loading="lazy">
+            <a class="btn btn--big stage__link" href="/fashion-styling" aria-label="Ver proyectos de estilismo de moda">Ver proyectos</a>
+            <img class="stage__layer stage__decor" style="--x:924;--y:519;--w:267;--h:263;--mx:238;--my:420;--mw:128;--mh:126" src="/assets/img/home/balon.webp" alt="" width="534" height="526" loading="lazy" decoding="async">
+          </div>
+
+          <div class="stage__state" id="servicio-3" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Dirección de arte">
+            <picture class="stage__back">
+              <source media="(max-width: 767.98px)" srcset="/assets/img/home/escenario-arte-m.webp" width="1170" height="2100">
+              <img src="/assets/img/home/escenario-arte-1440.webp" srcset="/assets/img/home/escenario-arte-1440.webp 1440w, /assets/img/home/escenario-arte.webp 2880w" sizes="100vw" alt="" width="1440" height="900" loading="lazy" decoding="async">
+            </picture>
+            <div class="stage__layer stage__media"><img src="/assets/img/home/servicio-arte.jpg" alt="Saco de rayas con dos alcachofas en flor saliendo del cuello, sobre fondo amarillo" width="1200" height="1600" loading="lazy" decoding="async"></div>
+            <h3 class="stage__layer" style="--x:462;--y:4;--w:568;--h:153;--mx:115.4;--my:7.8;--mw:162;--mh:111.2"><img src="/assets/img/home/titulo-arte.svg" alt="Dirección de arte" width="568" height="153"></h3>
+            <img class="stage__layer" style="--x:441;--y:730;--w:558;--h:172;--mx:91;--my:568.6;--mw:227.5;--mh:131.4" src="/assets/img/home/titulo-arte-abajo.svg" alt="" width="558" height="172" loading="lazy">
+            <a class="btn btn--big stage__link" href="/direccion-de-arte" aria-label="Ver proyectos de dirección de arte">Ver proyectos</a>
+            <img class="stage__layer stage__decor" style="--x:-12;--y:296;--w:522;--h:787;--mx:-34;--my:330;--mw:209;--mh:315" src="/assets/img/home/peonia-1.webp" alt="" width="1044" height="1574" loading="lazy" decoding="async">
+            <img class="stage__layer stage__decor" style="--x:-129;--y:-44;--w:546;--h:307;--mx:-70;--my:-14;--mw:218;--mh:123" src="/assets/img/home/peonia-2.webp" alt="" width="1092" height="614" loading="lazy" decoding="async">
+            <img class="stage__layer stage__decor" style="--x:932;--y:480;--w:584;--h:670;--mx:226;--my:380;--mw:234;--mh:268" src="/assets/img/home/peonia-3.webp" alt="" width="1168" height="1340" loading="lazy" decoding="async">
           </div>
         </div>
 
-        <img class="d3-stage__bubbles" src="/assets/img/home/burbujas.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+        <!-- Figma CarouselControls: 38px buttons, 8px apart. -->
+        <div class="stage__controls">
+          <button class="btn btn--icon" type="button" data-stage-prev aria-controls="servicio-1 servicio-2 servicio-3" aria-label="Servicio anterior"><img class="stage__arrow" src="/assets/img/home/arrow-left.svg" alt="" width="20" height="20"></button>
+          <button class="btn btn--icon" type="button" data-stage-next aria-controls="servicio-1 servicio-2 servicio-3" aria-label="Servicio siguiente"><img class="stage__arrow" src="/assets/img/home/arrow-right.svg" alt="" width="20" height="20"></button>
+        </div>
       </div>
 
-      <ul class="d3-bar d3-services__list">
-        <li><img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17"><a href="/direccion-creativa">Dirección creativa</a></li>
-        <li><img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17"><a href="/fashion-styling">Estilismo de moda</a></li>
-        <li><img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17"><a href="/direccion-de-arte">Dirección de arte</a></li>
-        <li><img class="d3-flower" src="/assets/img/home/flower.svg" alt="" width="18" height="17"><span>Producción</span></li>
-      </ul>
+      <!-- The services ribbon (desktop only, as in Figma). -->
+      <div class="bar marquee home-services__list" data-marquee data-marquee-start="-175.1 0">
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li><img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17"><a href="/direccion-creativa">Dirección creativa</a></li>
+            <li><img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17"><a href="/fashion-styling">Estilismo de moda</a></li>
+            <li><img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17"><a href="/direccion-de-arte">Dirección de arte</a></li>
+            <li><img class="flower" src="/assets/img/site/flower.svg" alt="" width="18" height="17"><span>Producción</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="d3-projects" id="proyectos" aria-labelledby="proyectos-title">
-      <div class="d3-projects__head">
+    <!-- Figma "ProjectsHeader": PROYECTOS 2021–2026 / (11) SELECCIONADOS. -->
+    <section class="home-projects" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="home-projects__head">
         <h2 class="visually-hidden" id="proyectos-title">Proyectos seleccionados</h2>
-        <span class="d3-projects__word d3-projects__word--one" aria-hidden="true">Proyectos</span>
-        <span class="d3-projects__meta d3-projects__years">2021–2026</span>
-        <span class="d3-projects__meta d3-projects__count">(11)</span>
-        <span class="d3-projects__word d3-projects__word--two" aria-hidden="true">Seleccionados</span>
+        <p class="home-projects__row">
+          <span class="home-projects__word" aria-hidden="true">Proyectos</span>
+          <span class="d3-projects__meta d3-projects__years">2021–2026</span>
+        </p>
+        <p class="home-projects__row home-projects__row--two">
+          <span class="d3-projects__meta d3-projects__count">(11)</span>
+          <span class="home-projects__word" aria-hidden="true">Seleccionados</span>
+        </p>
       </div>
       <ol class="d3-projects__list" data-d3-projects>
         <!-- build:d3-projects -->
-        <li><a class="d3-card" href="/proyectos/coca-cola-alina"><span class="d3-card__media"><video src="/assets/video/coca-cola-alina-hero.mp4" poster="/assets/img/coca-cola-alina-poster.jpg" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="d3-card__info"><span class="d3-card__title">Coca Cola x Alina Montero</span><span class="d3-card__role">Fashion Styling</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/frutifantastimeow"><span class="d3-card__media"><img src="/assets/img/frutifantastimeow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Fruti-Fantasti Meow</span><span class="d3-card__role">Dirección Creativa y Arte</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/fabrica-social"><span class="d3-card__media"><img src="/assets/img/fabrica-social-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Fábrica Social</span><span class="d3-card__role">Dirección Creativa y Moda</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/harpers-mx"><span class="d3-card__media"><img src="/assets/img/harpers-mx-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Harper’s Bazaar MX</span><span class="d3-card__role">Fashion Styling</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/crocs-meow"><span class="d3-card__media"><img src="/assets/img/crocs-meow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Dark Romance</span><span class="d3-card__role">Dirección Creativa y Fashion Styling</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/tqm-meow"><span class="d3-card__media"><img src="/assets/img/tqm-meow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">TQM x MEOW</span><span class="d3-card__role">Dirección Creativa y Arte</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/mabel-meow"><span class="d3-card__media"><img src="/assets/img/mabel-meow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Mabel Cadena x MEOW</span><span class="d3-card__role">Fashion Styling</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/basicos-de-mexico-2026"><span class="d3-card__media"><img src="/assets/img/basicos-de-mexico-2026-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Básicos de México 2026</span><span class="d3-card__role">Fashion Styling</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/kfc-alina"><span class="d3-card__media"><video src="/assets/video/kfc-alina-hero.mp4" poster="/assets/img/kfc-alina-poster.jpg" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="d3-card__info"><span class="d3-card__title">KFC x Alina Montero</span><span class="d3-card__role">Fashion Styling</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/meowndalista"><span class="d3-card__media"><img src="/assets/img/meowndalista-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Meowndalista</span><span class="d3-card__role">Dirección Creativa y Moda</span></span></a></li>
-        <li><a class="d3-card" href="/proyectos/ben-frank"><span class="d3-card__media"><img src="/assets/img/ben-frank-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="d3-card__info"><span class="d3-card__title">Ben &amp; Frank</span><span class="d3-card__role">Dirección de Arte</span></span></a></li>
+        <li><a class="project-card" href="/proyectos/coca-cola-alina"><span class="project-card__media" aria-hidden="true"><video src="/assets/video/coca-cola-alina-hero.mp4" poster="/assets/img/coca-cola-alina-poster.jpg" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="project-card__info"><span class="project-card__title">Coca Cola x Alina Montero</span><span class="project-card__role">Fashion Styling</span></span></a></li>
+        <li><a class="project-card project-card--vignette" href="/proyectos/frutifantastimeow"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/frutifantastimeow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Fruti-Fantasti Meow</span><span class="project-card__role">Dirección Creativa y Arte</span></span></a></li>
+        <li><a class="project-card project-card--shade" href="/proyectos/fabrica-social"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/fabrica-social-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Fábrica Social</span><span class="project-card__role">Dirección Creativa y Moda</span></span></a></li>
+        <li><a class="project-card" href="/proyectos/harpers-mx"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/harpers-mx-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Harper’s Bazaar MX</span><span class="project-card__role">Fashion Styling</span></span></a></li>
+        <li><a class="project-card project-card--shade" href="/proyectos/crocs-meow"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/crocs-meow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Dark Romance</span><span class="project-card__role">Dirección Creativa y Fashion Styling</span></span></a></li>
+        <li><a class="project-card" href="/proyectos/tqm-meow"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/tqm-meow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">TQM x MEOW</span><span class="project-card__role">Fashion Styling</span></span></a></li>
+        <li><a class="project-card project-card--shade-soft" href="/proyectos/mabel-meow"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/mabel-meow-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Mabel Cadena x MEOW</span><span class="project-card__role">Fashion Styling</span></span></a></li>
+        <li><a class="project-card project-card--loop" href="/proyectos/basicos-de-mexico-2026"><span class="project-card__media" aria-hidden="true"><span class="project-card__lines"></span><span class="image-loop" style="--loop-count: 13"><span class="image-loop__track"><img src="/assets/img/site/basicos-loop/01.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/02.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/03.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/04.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/05.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/06.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/07.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/08.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/09.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/10.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/11.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/12.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/13.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/01.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/02.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/03.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/04.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/05.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/06.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/07.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/08.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/09.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/10.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/11.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/12.webp" alt="" width="600" height="900" loading="lazy" decoding="async"><img src="/assets/img/site/basicos-loop/13.webp" alt="" width="600" height="900" loading="lazy" decoding="async"></span></span></span><span class="project-card__info"><span class="project-card__title">Básicos de México 2026</span><span class="project-card__role">Fashion Styling</span></span></a></li>
+        <li><a class="project-card" href="/proyectos/kfc-alina"><span class="project-card__media" aria-hidden="true"><video src="/assets/video/kfc-alina-hero.mp4" poster="/assets/img/kfc-alina-poster.jpg" width="1600" height="960" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="project-card__info"><span class="project-card__title">KFC x Alina Montero</span><span class="project-card__role">Fashion Styling</span></span></a></li>
+        <li><a class="project-card project-card--shade-soft" href="/proyectos/meowndalista"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/meowndalista-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Meowndalista</span><span class="project-card__role">Dirección Creativa y Moda</span></span></a></li>
+        <li><a class="project-card project-card--shade-soft" href="/proyectos/ben-frank"><span class="project-card__media" aria-hidden="true"><img src="/assets/img/ben-frank-hero.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="project-card__info"><span class="project-card__title">Ben &amp; Frank</span><span class="project-card__role">Dirección de Arte</span></span></a></li>
         <!-- /build:d3-projects -->
       </ol>
     </section>
 
-    <section class="d3-gallery" aria-labelledby="galeria-title">
-      <div class="d3-gallery__card">
-        <h2 class="d3-gallery__title" id="galeria-title">Galería de imágenes</h2>
-        <div class="d3-gallery__body">
-          <a class="d3-button d3-button--big d3-button--pink d3-gallery__button" href="#proyectos">Ver galería</a>
-          <ul class="d3-gallery__photos">
-            <li class="d3-gallery__photo d3-gallery__photo--1"><img src="/assets/img/home/galeria-1.jpg" alt="Mesa de centro con whisky, vasos y fichas de dominó junto a un sillón rosa" width="700" height="933" loading="lazy" decoding="async"></li>
-            <li class="d3-gallery__photo d3-gallery__photo--2"><img src="/assets/img/home/galeria-2.jpg" alt="Picnic sobre un mantel a cuadros rojo y naranja, con el logo de GQ" width="700" height="466" loading="lazy" decoding="async"></li>
-            <li class="d3-gallery__photo d3-gallery__photo--3"><img src="/assets/img/home/galeria-3.jpg" alt="Retrato con gorra rosa, sombra dorada y aretes de cuentas rosas" width="700" height="1050" loading="lazy" decoding="async"></li>
-            <li class="d3-gallery__photo d3-gallery__photo--4"><img src="/assets/img/home/galeria-4.jpg" alt="Modelo con suéter rojo bajo un letrero de neón, vista desde abajo" width="700" height="525" loading="lazy" decoding="async"></li>
-            <li class="d3-gallery__photo d3-gallery__photo--5"><img src="/assets/img/home/galeria-5.jpg" alt="Modelo con saco de cuadros mordiendo un durazno" width="700" height="1042" loading="lazy" decoding="async"></li>
-          </ul>
-        </div>
+    <!-- Figma "Galeria": the tunnel of photos and pink tiles (one picture
+         rendered from the Figma group) around a purple card. -->
+    <section class="galeria" aria-labelledby="galeria-title">
+      <picture class="galeria__tunnel">
+        <source media="(max-width: 767.98px)" srcset="/assets/img/site/galeria-tunel-mobile.webp" width="390" height="500">
+        <img src="/assets/img/site/galeria-tunel.webp" srcset="/assets/img/site/galeria-tunel-1440.webp 1440w, /assets/img/site/galeria-tunel.webp 2880w" sizes="100vw" alt="" width="1440" height="700" loading="lazy" decoding="async">
+      </picture>
+      <div class="galeria__card">
+        <h2 class="galeria__title" id="galeria-title">Galería de imágenes</h2>
+        <a class="btn btn--big btn--pink" href="/galeria">Explora más proyectos</a>
       </div>
     </section>
 
-    <section class="d3-cta" id="contacto" aria-labelledby="contacto-title">
-      <div class="d3-cta__inner">
-        <div class="d3-idea">
-          <img class="d3-idea__image" src="/assets/img/home/idea.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
-          <h2 class="d3-idea__title" id="contacto-title"><span>De la idea</span> <span class="d3-idea__end">al<br>styling</span></h2>
+    <!-- Figma "CTA block" (Order=Magig Top). For Order=Magic bottom add
+         class "cta--magic-bottom" to the section. -->
+    <section class="cta" id="contacto" aria-labelledby="contacto-title">
+      <div class="cta__inner">
+        <div class="cta__art">
+          <video class="cta__media" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+          <h2 class="cta__title" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
         </div>
 
-        <div class="d3-contact">
-          <div class="d3-contact__info">
-            <p class="d3-contact__shout">¡Escríbeme<br>y armamos<br>algo!</p>
-            <ul class="d3-contact__links">
-              <li><a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a></li>
-              <li><a href="https://www.instagram.com/ednamiau/" rel="noopener">@ednamiau</a></li>
+        <div class="cta__contact">
+          <div class="cta__info">
+            <p class="cta__shout">¡Escríbeme <br>y armamos algo!</p>
+            <ul class="cta__links">
+              <li><a class="btn-link btn-link--big" href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a></li>
+              <li><a class="btn-link btn-link--big" href="https://www.instagram.com/ednamiau/" rel="noopener">@ednamiau</a></li>
             </ul>
           </div>
 
-          <!-- The same form as on the other designs: posts to the site's Worker
-               (worker/index.js), which emails Edna. main.js validates it and
-               sends it with fetch; without JavaScript it posts as a normal page. -->
-          <form class="contact-form d3-form" data-contact-form action="/api/contacto" method="post" aria-label="Formulario de contacto">
+          <!-- Posts to the site's Worker (worker/index.js), which emails Edna.
+               main.js validates it and sends it with fetch; without
+               JavaScript it posts as a normal page. -->
+          <form class="contact-form cta-form" data-contact-form action="/api/contacto" method="post" aria-label="Formulario de contacto">
             <div class="field">
               <label class="visually-hidden" for="f-nombre">Nombre</label>
               <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name"
@@ -356,7 +421,7 @@
             </div>
             <!-- Spam check (Cloudflare Turnstile, set up by main.js). -->
             <div class="contact-form__check" data-spam-check></div>
-            <button class="d3-button d3-button--big d3-button--pink contact-form__submit" type="submit">Enviar</button>
+            <button class="btn btn--big btn--pink contact-form__submit" type="submit">Enviar</button>
             <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -364,11 +429,11 @@
     </section>
   </main>
 
-  <footer class="d3-footer">
-    <img class="d3-footer__name" src="/assets/img/home/footer-logo.svg" alt="Edna Pedraza" width="1359" height="228" loading="lazy">
-    <div class="d3-footer__row">
-      <p>© 2026 Edna Pedraza. Todos los derechos reservados.</p>
-      <p>Aviso de privacidad</p>
+  <footer class="site-foot">
+    <img class="site-foot__name" src="/assets/img/site/edna-pedraza.svg" alt="Edna Pedraza" width="1360" height="218" loading="lazy" decoding="async">
+    <div class="site-foot__row">
+      <p class="site-foot__copy">© 2026 Edna Pedraza. Todos los derechos reservados.</p>
+      <p class="site-foot__privacy">Aviso de Privacidad</p>
     </div>
   </footer>
 </body>

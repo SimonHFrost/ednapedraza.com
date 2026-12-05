@@ -1,0 +1,17 @@
+/*
+ * Contact page (/contacto): Figma "Contact" 77:43594 / "Contact-Mobile"
+ * 77:43684. The page is the shared CTA block (Order=Magic bottom, see
+ * css/site.css §12) followed by the footer, so almost everything comes
+ * from site.css; only page-level tweaks live here.
+ */
+
+/* The heading of the page is the ContactSection shout ("¡Escríbeme y
+   armamos algo!"), promoted to <h1>: keep the browser's h1 sizing out. */
+.contact .cta__shout { font-weight: 400; }
+
+/* Contact-Mobile overrides the block's ContactLinks gap: 16px, not 8px
+   (the instance is 1227 tall, the component 1219). */
+@media (max-width: 767.98px) {
+  .contact .cta__links { gap: 16px; }
+}
+
