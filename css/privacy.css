@@ -63,7 +63,10 @@
   left: 0;
   width: 15px;
   height: 14px;
-  background: url("../assets/img/site/flower.svg") center / contain no-repeat;
+  /* The site's flower, in purple (#5d19ec) inside the text (Simon). */
+  background: var(--purple);
+  -webkit-mask: url("../assets/img/site/flower.svg") center / contain no-repeat;
+  mask: url("../assets/img/site/flower.svg") center / contain no-repeat;
 }
 
 .privacy a {
