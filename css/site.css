@@ -461,7 +461,7 @@ main:focus { outline: none; }
 .bar > *, .bar li { flex: none; }
 
 /* "infinite scroll text": the group repeats (main.js) and the track slides
-   left by one group, forever. Pauses on hover; still with reduced motion. */
+   by one group, forever (text bars rightwards, the logo belt leftwards). Pauses on hover; still with reduced motion. */
 .marquee { justify-content: flex-start; padding-right: 0; padding-left: 0; }
 .marquee__track,
 .marquee__group { display: flex; flex: none; align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
@@ -473,6 +473,9 @@ main:focus { outline: none; }
 .marquee:hover .marquee__track,
 .marquee:focus-within .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(calc(-1 * var(--marquee-shift, 50%))); } }
+/* Text ribbons run left to right (Figma comment, 2026-12-08); the client
+   logo belt keeps running right to left. */
+.js .bar.marquee .marquee__track { animation-direction: reverse; }
 
 @media (max-width: 767.98px) {
   .bar { min-height: 42px; font-size: 16px; line-height: 18px; }

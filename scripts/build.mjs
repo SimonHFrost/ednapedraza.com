@@ -50,8 +50,7 @@ const HOME = {
 const ABOUT = {
   path: '/about',
   title: `Sobre ${NAME} — ${ROLE} en CDMX`,
-  description: `${NAME} es Directora Creativa, Estilista de Moda y Directora de Arte en CDMX, Editora Creativa de MEOW Magazine y fundadora del estudio Estrella Cascabel.`,
-  image: { src: '/assets/img/og/about.jpg', alt: 'Fotografía de una producción de Edna Pedraza.' }
+  description: `${NAME} es Directora Creativa, Estilista de Moda y Directora de Arte en CDMX, Editora Creativa de MEOW Magazine y fundadora del estudio Estrella Cascabel.`
 };
 
 /** Services, each a row of the /proyectos accordion (Figma "Services",
@@ -522,7 +521,9 @@ function projectPage(template, project) {
 
 /* ------------------------------------------------------------------ build */
 
-const homeImage = shareImage(coverOf(PROJECTS));
+/** The site's own share image (Figma "Open Graph" frame 95:3510, rendered
+    1200×630): every page but a project's, which shares its own photo. */
+const homeImage = { src: '/assets/img/og/edna-pedraza.jpg', width: 1200, height: 630, alt: `${NAME}, directora creativa y estilista de moda.` };
 
 let home = read('index.html');
 home = fill(home, 'seo', seoHead({
@@ -564,7 +565,7 @@ page('index.html', home);
 let about = read('about.html');
 about = fill(about, 'seo', seoHead({
   ...ABOUT,
-  image: { ...ABOUT.image, width: 1200, height: 630 },
+  image: homeImage,
   schema: {
     '@graph': [
       { '@type': 'ProfilePage', url: ORIGIN + ABOUT.path, name: ABOUT.title, inLanguage: 'es', mainEntity: { '@id': PERSON_ID } },
@@ -680,7 +681,7 @@ for (const service of SERVICES) {
       title: `${service.name} en CDMX — ${NAME}`,
       description: service.description,
       path: `/${service.slug}`,
-      image: shareImage(coverOf(projects)),
+      image: homeImage,
       schema: {
         '@type': 'Service',
         name: service.name,
