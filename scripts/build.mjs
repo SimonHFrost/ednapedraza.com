@@ -17,7 +17,7 @@
  *                          only its projects listed and its own <head>
  *   proyectos/<slug>.html  one page per project, from templates/project.html
  *   sitemap.xml
- *   en/…         the English copy of every page above (and contacto, galeria,
+ *   en/…         the English copy of every page above (and contacto, galeria, privacidad,
  *                404), from scripts/en.mjs via scripts/i18n.mjs; all pages
  *                get the globe link to the other language
  *
@@ -709,11 +709,11 @@ for (const name of fs.readdirSync(path.join(ROOT, 'proyectos'))) {
   }
 }
 
-const urls = ['/', ABOUT.path, PROYECTOS.path, '/contacto', '/galeria', ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
+const urls = ['/', ABOUT.path, PROYECTOS.path, '/contacto', '/galeria', '/privacidad', ...SERVICES.map((service) => `/${service.slug}`), ...PROJECTS.map(projectPath)];
 
 /* ------------------------------------------------------- English pages */
 
-/** Every page above (and contacto, galeria, 404) gets the globe link to
+/** Every page above (and contacto, galeria, privacidad, 404) gets the globe link to
     its other-language version; en/<file> is the English copy, translated
     with scripts/en.mjs (scripts/i18n.mjs). */
 const fileOf = (url) => (url === '/' ? 'index.html' : `${url.slice(1)}.html`);

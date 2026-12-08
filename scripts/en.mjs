@@ -237,5 +237,66 @@ export const EN = {
   'La página que buscas no existe. Vuelve al inicio para ver los proyectos de Edna Pedraza.': 'The page you’re looking for doesn’t exist. Go back home to see Edna Pedraza’s projects.',
   'Error 404:': 'Error 404:',
   'No pudimos encontrar esa página': 'We couldn’t find that page',
-  'Ir a inicio': 'Go home'
+  'Ir a inicio': 'Go home',
+
+  /* ----------------------------------------------------- privacy notice */
+  'Aviso de Privacidad — Edna Pedraza': 'Privacy Notice — Edna Pedraza',
+  'Cómo Edna Pedraza trata los datos personales que compartes en ednapedraza.com: formulario de contacto, avisos por correo, cookies y tus derechos ARCO.':
+    'How Edna Pedraza handles the personal data you share on ednapedraza.com: the contact form, email alerts, cookies and your ARCO rights.',
+  'Tus datos': 'Your data',
+  'Con cuidado': 'Handled with care',
+  'Última actualización: 8 de diciembre de 2026': 'Last updated: 8 December 2026',
+  'Este aviso explica qué datos personales recibo a través de ednapedraza.com, para qué los uso y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.':
+    'This notice explains what personal data I receive through ednapedraza.com, what I use it for and how you can exercise your rights, under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP).',
+  '1. Quién es responsable de tus datos': '1. Who is responsible for your data',
+  ', directora creativa y estilista de moda, con domicilio en': ', creative director and fashion stylist, with address at',
+  '[calle, número, colonia y código postal]': '[street, number, neighbourhood and postcode]',
+  ', Ciudad de México, México, es responsable del tratamiento de tus datos personales.': ', Mexico City, Mexico, is responsible for processing your personal data.',
+  'Para cualquier tema de privacidad, escríbeme a <a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a>.':
+    'For any privacy matter, write to me at <a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a>.',
+  '2. Qué datos recibo': '2. What data I receive',
+  '<strong>Formulario de contacto:</strong> tu nombre, tu correo electrónico y el mensaje que escribas.':
+    '<strong>Contact form:</strong> your name, your email address and the message you write.',
+  '<strong>Avisos por correo:</strong> si te registras para saber cuándo abre la tienda, tu correo electrónico y la fecha de registro.':
+    '<strong>Email alerts:</strong> if you sign up to hear when the shop opens, your email address and the date you signed up.',
+  '<strong>Datos técnicos:</strong> al visitar el sitio, el servidor recibe tu dirección IP y datos de tu navegador. Se usan solo para entregar las páginas, limitar el envío de mensajes y detectar spam.':
+    '<strong>Technical data:</strong> when you visit the site, the server receives your IP address and details about your browser. They are used only to deliver the pages, limit how many messages can be sent and detect spam.',
+  'No pido ni trato datos personales sensibles. Te pido que no los incluyas en tus mensajes.': 'I don’t ask for or process sensitive personal data. Please don’t include any in your messages.',
+  '3. Para qué los uso': '3. What I use it for',
+  'Uso tus datos solo para estas finalidades, que son necesarias para atender lo que me pides:': 'I use your data only for these purposes, which are needed to handle what you ask me for:',
+  'Responder tus mensajes, preparar cotizaciones y dar seguimiento a proyectos que me propongas.': 'Answering your messages, preparing quotes and following up on projects you propose.',
+  'Avisarte por correo cuando abra la tienda, si te registraste para ello.': 'Letting you know by email when the shop opens, if you signed up for it.',
+  'Proteger el sitio y el formulario contra spam y abusos.': 'Protecting the site and the form against spam and abuse.',
+  'No uso tus datos para publicidad, no hago perfiles y no los vendo.': 'I don’t use your data for advertising, I don’t build profiles and I don’t sell it.',
+  '4. Con quién se comparten': '4. Who it is shared with',
+  'No comparto tus datos con terceros para sus propios fines. Para que el sitio funcione, estos proveedores los tratan por mi cuenta y bajo mis instrucciones:':
+    'I don’t share your data with third parties for their own purposes. To make the site work, these providers process it on my behalf and under my instructions:',
+  '<strong>Cloudflare, Inc.</strong> aloja el sitio, reenvía los mensajes del formulario a mi correo, guarda la lista de avisos y revisa que quien escribe no sea un robot (Cloudflare Turnstile).':
+    '<strong>Cloudflare, Inc.</strong> hosts the site, forwards form messages to my inbox, stores the alert list and checks that whoever writes isn’t a robot (Cloudflare Turnstile).',
+  '<strong>Google LLC</strong> (Gmail) es donde recibo y guardo los mensajes del formulario.':
+    '<strong>Google LLC</strong> (Gmail) is where I receive and keep form messages.',
+  'Sus servidores pueden estar fuera de México, por ejemplo en Estados Unidos. Solo compartiría tus datos con una autoridad si la ley me obliga a hacerlo.':
+    'Their servers may be outside Mexico, for example in the United States. I would only share your data with an authority if the law requires me to.',
+  '5. Cuánto tiempo los guardo': '5. How long I keep it',
+  'Guardo los mensajes del formulario mientras dure nuestra conversación o colaboración y hasta': 'I keep form messages for as long as our conversation or collaboration lasts and for up to',
+  'dos años': 'two years',
+  'después de tu último mensaje. Tu correo de la lista de avisos se borra cuando ya no quieras recibirlos o cuando deje de usar la lista.':
+    'after your last message. Your email on the alert list is deleted when you no longer want alerts or when I stop using the list.',
+  '6. Cookies y almacenamiento local': '6. Cookies and local storage',
+  'Este sitio no usa cookies de publicidad ni de seguimiento. Guarda en tu navegador una sola preferencia: que ya cerraste o aceptaste el aviso de cookies, para no volver a mostrarlo.':
+    'This site doesn’t use advertising or tracking cookies. It saves a single preference in your browser: that you closed or accepted the cookie notice, so it isn’t shown again.',
+  'Cloudflare puede usar cookies técnicas, estrictamente necesarias, para la seguridad del sitio y la verificación contra spam. Puedes borrar o bloquear las cookies desde la configuración de tu navegador; el sitio seguirá funcionando.':
+    'Cloudflare may use strictly necessary technical cookies for site security and the spam check. You can delete or block cookies in your browser settings; the site will keep working.',
+  '7. Tus derechos ARCO': '7. Your ARCO rights',
+  'Tienes derecho a acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), así como a revocar tu consentimiento o limitar el uso de tus datos.':
+    'You have the right to access, rectify or cancel your data, or to object to its use (known in Mexico as ARCO rights), and to withdraw your consent or limit how your data is used.',
+  'Para hacerlo, escríbeme a <a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a> con tu nombre, el correo con el que me contactaste, qué derecho quieres ejercer y sobre qué datos. Si hace falta, te pediré algo que confirme tu identidad.':
+    'To do so, write to me at <a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a> with your name, the email address you contacted me from, which right you want to exercise and for which data. If needed, I’ll ask for something that confirms your identity.',
+  'Te responderé en un máximo de 20 días hábiles y, si tu solicitud procede, la haré efectiva dentro de los 15 días hábiles siguientes.':
+    'I’ll reply within 20 business days and, if your request is granted, carry it out within the following 15 business days.',
+  'Si crees que tus datos no se trataron conforme a la ley, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad de protección de datos personales en México.':
+    'If you believe your data was not handled lawfully, you can go to the Secretaría Anticorrupción y Buen Gobierno, Mexico’s personal data protection authority.',
+  '8. Cambios a este aviso': '8. Changes to this notice',
+  'Si este aviso cambia, publicaré la nueva versión en esta página con su fecha de actualización. Si un cambio agrega nuevas finalidades, te pediré tu consentimiento antes de usar tus datos para ellas.':
+    'If this notice changes, I’ll publish the new version on this page with its update date. If a change adds new purposes, I’ll ask for your consent before using your data for them.'
 };
