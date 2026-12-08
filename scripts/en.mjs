@@ -278,10 +278,9 @@ export const EN = {
   'Sus servidores pueden estar fuera de México, por ejemplo en Estados Unidos. Solo compartiría tus datos con una autoridad si la ley me obliga a hacerlo.':
     'Their servers may be outside Mexico, for example in the United States. I would only share your data with an authority if the law requires me to.',
   '5. Cuánto tiempo los guardo': '5. How long I keep it',
-  'Guardo los mensajes del formulario mientras dure nuestra conversación o colaboración y hasta': 'I keep form messages for as long as our conversation or collaboration lasts and for up to',
-  'dos años': 'two years',
-  'después de tu último mensaje. Tu correo de la lista de avisos se borra cuando ya no quieras recibirlos o cuando deje de usar la lista.':
-    'after your last message. Your email on the alert list is deleted when you no longer want alerts or when I stop using the list.',
+  'Guardo los mensajes del formulario solo mientras sean necesarios para nuestra conversación o colaboración.': 'I keep form messages only for as long as they are needed for our conversation or collaboration.',
+  'Tu correo de la lista de avisos se borra cuando ya no quieras recibirlos o cuando deje de usar la lista.':
+    'Your email on the alert list is deleted when you no longer want alerts or when I stop using the list.',
   '6. Cookies y almacenamiento local': '6. Cookies and local storage',
   'Este sitio no usa cookies de publicidad ni de seguimiento. Guarda en tu navegador una sola preferencia: que ya cerraste o aceptaste el aviso de cookies, para no volver a mostrarlo.':
     'This site doesn’t use advertising or tracking cookies. It saves a single preference in your browser: that you closed or accepted the cookie notice, so it isn’t shown again.',

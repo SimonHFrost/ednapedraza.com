@@ -810,6 +810,8 @@ main:focus { outline: none; }
 }
 .cookie-notice__icon { grid-area: icon; width: 36px; height: 35px; }
 .cookie-notice__text { grid-area: text; margin: -3px 0 0; font: 400 14px/16.8px var(--ui); }
+.cookie-notice__text a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cookie-notice__text a:hover { color: var(--hot-pink); }
 .cookie-notice__close {
   grid-area: close;
   display: grid;
