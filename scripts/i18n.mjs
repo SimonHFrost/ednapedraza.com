@@ -2,7 +2,7 @@
  * English pages for scripts/build.mjs. Each Spanish page, once built, is
  * copied to en/<same path> with its text swapped for the English in
  * scripts/en.mjs, its links pointed at the English pages, lang="en" and the
- * English canonical/hreflang tags. Both versions get the globe link
+ * English canonical/hreflang tags. Both versions get the language switch
  * (.site-lang in the header) to the other language.
  *
  * Lookups are exact, on whitespace-collapsed text: a text node, an
@@ -181,23 +181,24 @@ export function toEnglish(html, pagePath, file, { alternates = true } = {}) {
   return withLanguageLinks(rest, pagePath, 'en', { alternates });
 }
 
-const GLOBE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.07 16Zm2.95-8H5.07a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z" fill="currentColor"/></svg>';
-
-/** The globe link to the other language, for the header. */
+/** The language switch for the header (Figma "language_switcher" 142:2300,
+    designer's comment 2026-12-08): a 46px white circle with the code of the
+    language the page is in (ES / EN); it goes to the same page in the
+    other language. */
 export function languageLink(pagePath, lang) {
   if (lang === 'en') {
-    return `<a class="btn site-lang" href="${pagePath}" hreflang="es" lang="es" aria-label="Ver en español">${GLOBE}<span class="site-lang__code" aria-hidden="true">ES</span></a>`;
+    return `<a class="site-lang" href="${pagePath}" hreflang="es" lang="es" aria-label="Ver en español"><span class="site-lang__code" aria-hidden="true">EN</span></a>`;
   }
-  return `<a class="btn site-lang" href="${toEnglishPath(pagePath)}" hreflang="en" lang="en" aria-label="View in English">${GLOBE}<span class="site-lang__code" aria-hidden="true">EN</span></a>`;
+  return `<a class="site-lang" href="${toEnglishPath(pagePath)}" hreflang="en" lang="en" aria-label="View in English"><span class="site-lang__code" aria-hidden="true">ES</span></a>`;
 }
 
-/** Puts the globe link after the badge and the hreflang tags in <head>,
+/** Puts the language switch after the badge and the hreflang tags in <head>,
     replacing any from an earlier build. */
 export function withLanguageLinks(html, pagePath, lang, { alternates = true } = {}) {
   const link = languageLink(pagePath, lang);
   html = html.replace(/[ \t]*<a class="(?:btn )?site-lang"[^]*?<\/a>\n/g, '');
   html = html.replace(/(\n([ \t]*)<a class="site-badge"[^]*?<\/a>\n)/, (_, block, pad) => `${block}${pad}${link}\n`);
-  if (!html.includes('class="btn site-lang"')) throw new Error(`${pagePath}: no .site-badge to put the language link after`);
+  if (!html.includes('class="site-lang"')) throw new Error(`${pagePath}: no .site-badge to put the language link after`);
   html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/g, '');
   if (!alternates) return html;
   const pad = (html.match(/\n([ \t]*)<meta name="viewport"/) || [, '  '])[1];

@@ -18,19 +18,22 @@
 /* ServicesHeading: text, flower, text 24px apart (20 on phones); the
    shared .bar does the rest. */
 
+/* Full width with 40px margins (designer's comment 2026-12-08): the big
+   photo and the scrollable part share the width 668 : 676, the big photo
+   keeps Figma's 668 × 860 shape and the scrollable part is as tall. */
 .gallery {
   display: grid;
-  grid-template-columns: calc(668 * var(--u)) calc(676 * var(--u));
-  justify-content: center;
-  gap: calc(16 * var(--u));
-  height: calc(900 * var(--u));
-  padding: calc(40 * var(--u)) calc(40 * var(--u)) 0;
+  grid-template-columns: minmax(0, 668fr) minmax(0, 676fr);
+  align-items: start;
+  gap: 16px;
+  padding: 40px 40px 0;
   background: var(--pink);
 }
 
 /* The big photo: Figma "Photo19_19-scaled 1", image FILL. Landscape
-   photos are shown whole (contain) instead of cropped to a sliver. */
-.gallery__view { position: relative; min-width: 0; height: calc(860 * var(--u)); margin: 0; }
+   photos are shown whole and sit at the top (designer's comment
+   2026-12-08, Figma 121:8215). */
+.gallery__view { position: relative; min-width: 0; aspect-ratio: 668 / 860; margin: 0; }
 .gallery__view picture { display: contents; }
 .gallery__view-img {
   width: 100%;
@@ -38,13 +41,13 @@
   object-fit: cover;
   transition: opacity .2s ease;
 }
-.gallery__view-img[data-fit="contain"] { object-fit: contain; }
+.gallery__view-img[data-fit="contain"] { object-fit: contain; object-position: 50% 0; }
 .gallery__view-img.is-loading { opacity: .4; }
 
 /* "scrollable part": the images-table scrolls on its own; the native
    scrollbar is replaced by the hot-pink "scroll" thumb (js/gallery.js).
    Without JavaScript the native scrollbar stays. */
-.gallery__scroll { display: flex; gap: calc(4 * var(--u)); min-width: 0; height: calc(860 * var(--u)); }
+.gallery__scroll { display: flex; align-self: stretch; gap: 4px; min-width: 0; height: 0; min-height: 100%; }
 .gallery__table {
   display: flex;
   flex: 1 1 auto;
@@ -114,6 +117,47 @@
   .gallery__view-img, .gallery__thumb img { transition: none; }
 }
 
+/* Phones and tablets: a tap on a photo opens it full size (Figma
+   "image-click-pop-up" 121:8431, designer's comment 2026-12-08): pink
+   screen, 16px padding, Cerrar top right, the photo, then the previous /
+   next arrows (52px, 16px apart), 24px apart and centred. Swipe or use
+   the arrows to move through the photos (js/gallery.js). */
+.gallery-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  background: var(--pink);
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.gallery-pop[hidden] { display: none; }
+.gallery-pop__close { align-self: flex-end; }
+.gallery-pop__frame {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+}
+.gallery-pop__img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 32px - 44px - 52px - 48px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.gallery-pop__arrows { display: flex; gap: 16px; }
+.gallery-pop__arrows .btn { width: 52px; height: 52px; }
+html.has-pop, html.has-pop body { overflow: hidden; }
+
 /* The fixed desktop Nav (106 x 250) sits over the scroll bar and the
    4th images-column: only its links take clicks (Figma: only its Buttons
    are hit targets), so the thumb can be dragged and every photo clicked. */
@@ -132,12 +176,14 @@
   .gallery__view,
   .gallery__bar,
   .gallery__col--desktop { display: none; }
-  .gallery__scroll { display: block; height: auto; }
+  .gallery__scroll { display: block; height: auto; min-height: 0; }
   .gallery__table { gap: 16px; overflow: visible; }
   .gallery__col { gap: 16px; }
   .gallery__thumb { aspect-ratio: var(--ar-m, var(--ar)); }
   .gallery__thumb[aria-pressed="true"] img { filter: none; }
   .gallery__thumb[aria-pressed="true"]::after { border-color: transparent; }
+  .gallery__thumb:not(:disabled):hover::after { border-color: transparent; }
+  .gallery__thumb { cursor: zoom-in; }
 }
 
 /* Tablets (768-1023): the desktop Nav is still fixed at the right

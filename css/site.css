@@ -222,9 +222,10 @@ main:focus { outline: none; }
 
 /* 5. Badge (Figma "Logo on scroll" 105:5270) --------------------------------- */
 
-/* The round black badge with the white flower, on every frame. Desktop:
-   60px, fixed 20px from the top left, so it stays in view while the page
-   scrolls ("on scroll"); it links home. Phones: 46px, inside the fixed
+/* The round black badge with the white flower, on every frame, 46px
+   (Figma "nav-logo-language" 142:2310, designer's comment 2026-12-08).
+   Desktop: fixed 20px from the top left, so it stays in view while the
+   page scrolls ("on scroll"); it links home. Phones: inside the fixed
    Mobile Nav bar. */
 .site-badge {
   position: fixed;
@@ -232,8 +233,8 @@ main:focus { outline: none; }
   left: 20px;
   z-index: 40;
   display: block;
-  width: 60px;
-  height: 60px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
 }
 .site-badge img { width: 100%; height: 100%; }
@@ -241,25 +242,34 @@ main:focus { outline: none; }
 @keyframes badge-spin { to { transform: rotate(72deg); } }
 @media (prefers-reduced-motion: reduce) { .site-badge:hover img { animation: none; } }
 
-/* 5b. Language switch ---------------------------------------------------- */
+/* 5b. Language switch (Figma "language_switcher" 142:2300) ---------------- */
 
-/* The globe next to the badge (designer's Figma comment on Home, 2026-12-05):
-   a small Button with the globe and the other language's code; it goes to
-   the same page in that language (Spanish at /, English at /en/). Desktop:
-   fixed beside the badge, centred on it. Phones: in the Mobile Nav bar,
-   after the badge. */
+/* A 46px white circle 8px right of the badge with the page's language
+   code (ES / EN, Roboto Medium 14, 1px tracking); it goes to the same
+   page in the other language (Spanish at /, English at /en/). Desktop:
+   fixed beside the badge. Phones: in the Mobile Nav bar, after the badge. */
 .site-lang {
   position: fixed;
-  top: 33px;
-  left: 92px;
+  top: 20px;
+  left: 74px;
   z-index: 40;
-  gap: 6px;
-  padding: 6px 10px 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
   text-decoration: none;
-  font: 500 14px/20px var(--ui);
+  font: 500 14px/16.8px var(--ui);
   letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background-color .15s ease;
 }
-.site-lang svg { width: 20px; height: 20px; }
+.site-lang__code { margin-right: -1px; } /* the last letter's tracking */
+.site-lang:hover { background: var(--pink-400); }
+.site-lang:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* 6. Desktop nav (Figma "Nav" 1:701) ---------------------------------------- */
 
@@ -334,7 +344,8 @@ main:focus { outline: none; }
     top: auto;
     left: auto;
     z-index: 2;
-    margin: 0 auto 0 12px;
+    flex: none;
+    margin: 0 auto 0 8px;
   }
   .site-head__toggle {
     position: relative;
@@ -410,13 +421,14 @@ main:focus { outline: none; }
   background: var(--pink);
   color: var(--purple);
 }
-.site-foot__name { width: 100%; max-width: 1360px; height: auto; aspect-ratio: 1360 / 218.18; }
+/* 40px margins at every width (designer's comment 2026-12-08): the name
+   and the row run the full width, with no 1360px cap. */
+.site-foot__name { width: 100%; height: auto; aspect-ratio: 1360 / 218.18; }
 .site-foot__row {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  max-width: 1360px;
   margin: 0;
   font: 500 14px/20px var(--ui);
   letter-spacing: 1px;

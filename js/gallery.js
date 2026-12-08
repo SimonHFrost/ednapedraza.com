@@ -3,8 +3,10 @@
  *
  * 1. The thumbnails are buttons: on desktop (1024px and up) a click shows
  *    that photo in the big photo on the left and marks the thumbnail
- *    (aria-pressed, greyscale + purple stroke). On phones and tablets there is no big
- *    photo, so the buttons stay disabled and the thumbnails are just photos.
+ *    (aria-pressed, greyscale + purple stroke). On phones and tablets there
+ *    is no big photo: a tap opens the photo full size in a pop-up (Figma
+ *    "image-click-pop-up" 121:8431, designer's comment 2026-12-08) with
+ *    Cerrar, previous / next arrows, swipe and the arrow keys.
  * 2. The "scrollable part" gets the Figma "scroll" bar: a 6 × 24 hot-pink
  *    thumb that follows the column's scroll position and can be dragged or
  *    clicked along its track. The native scrollbar is hidden by CSS only
@@ -26,7 +28,7 @@
   /* ------------------------------------------------------------ big photo */
 
   function setEnabled() {
-    thumbs.forEach(function (button) { button.disabled = !desktop.matches; });
+    thumbs.forEach(function (button) { button.disabled = false; });
   }
 
   function show(button) {
@@ -63,8 +65,113 @@
 
   root.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('.gallery__thumb');
-    if (button && !button.disabled) show(button);
+    if (!button || button.disabled) return;
+    if (desktop.matches) show(button);
+    else openPop(button);
   });
+
+  /* ---------------------------------------------- pop-up (phones, tablets) */
+
+  var en = document.documentElement.lang === 'en';
+  var T = en
+    ? { close: 'Close', prev: 'Previous photo', next: 'Next photo', label: 'Photo' }
+    : { close: 'Cerrar', prev: 'Foto anterior', next: 'Foto siguiente', label: 'Foto' };
+  var pop = null;
+  var popImg, popList = [], popIndex = 0, opener = null;
+
+  function buildPop() {
+    pop = document.createElement('div');
+    pop.className = 'gallery-pop';
+    pop.hidden = true;
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-modal', 'true');
+    pop.setAttribute('aria-label', T.label);
+    pop.innerHTML =
+      '<button class="btn btn--big gallery-pop__close" type="button" data-pop-close>' + T.close +
+        ' <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></button>' +
+      '<figure class="gallery-pop__frame"><img class="gallery-pop__img" alt="" decoding="async"></figure>' +
+      '<div class="gallery-pop__arrows">' +
+        '<button class="btn btn--icon" type="button" data-pop-step="-1" aria-label="' + T.prev + '"><img src="/assets/img/home/arrow-left.svg" alt="" width="20" height="20"></button>' +
+        '<button class="btn btn--icon" type="button" data-pop-step="1" aria-label="' + T.next + '"><img src="/assets/img/home/arrow-right.svg" alt="" width="20" height="20"></button>' +
+      '</div>';
+    document.body.appendChild(pop);
+    popImg = pop.querySelector('.gallery-pop__img');
+
+    pop.addEventListener('click', function (event) {
+      var t = event.target.closest ? event.target : null;
+      if (!t) return;
+      if (t.closest('[data-pop-close]')) closePop();
+      var step = t.closest('[data-pop-step]');
+      if (step) go(parseInt(step.getAttribute('data-pop-step'), 10));
+    });
+    pop.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { event.preventDefault(); closePop(); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+      else if (event.key === 'Tab') {
+        // Keep focus inside the pop-up.
+        var f = pop.querySelectorAll('button');
+        var first = f[0], last = f[f.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Swipe: a mostly horizontal drag of 40px or more goes to the next or
+    // previous photo.
+    var start = null;
+    pop.addEventListener('touchstart', function (event) {
+      if (event.touches.length !== 1) { start = null; return; }
+      start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+    pop.addEventListener('touchend', function (event) {
+      if (!start) return;
+      var touch = event.changedTouches[0];
+      var dx = touch.clientX - start.x;
+      var dy = touch.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  function visibleThumbs() {
+    return thumbs.filter(function (button) { return button.offsetParent !== null; });
+  }
+
+  function render() {
+    var button = popList[popIndex];
+    var img = button.querySelector('img');
+    var srcset = button.getAttribute('data-view');
+    popImg.removeAttribute('src');
+    popImg.sizes = '100vw';
+    popImg.srcset = srcset;
+    popImg.src = srcset.split(',').pop().trim().split(' ')[0];
+    popImg.alt = img ? img.alt : '';
+  }
+
+  function go(step) {
+    if (!popList.length) return;
+    popIndex = (popIndex + step + popList.length) % popList.length;
+    render();
+  }
+
+  function openPop(button) {
+    if (!pop) buildPop();
+    popList = visibleThumbs();
+    popIndex = Math.max(0, popList.indexOf(button));
+    opener = button;
+    render();
+    pop.hidden = false;
+    document.documentElement.classList.add('has-pop');
+    pop.querySelector('[data-pop-close]').focus();
+  }
+
+  function closePop() {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    document.documentElement.classList.remove('has-pop');
+    if (opener) opener.focus();
+  }
 
   /* ------------------------------------------------------------ scrollbar */
 
@@ -122,6 +229,7 @@
 
   function onChange() {
     setEnabled();
+    if (desktop.matches) closePop();
     if (scroller && bar && handle) update();
   }
   if (desktop.addEventListener) desktop.addEventListener('change', onChange);
