@@ -94,6 +94,7 @@ export const EN = {
   'Edna Pedraza es Directora Creativa, Estilista de Moda y Directora de Arte en CDMX, Editora Creativa de MEOW Magazine y fundadora del estudio Estrella Cascabel.':
     'Edna Pedraza is a Creative Director, Fashion Stylist and Art Director in Mexico City, Creative Editor of MEOW Magazine and founder of the studio Estrella Cascabel.',
   'Fotografía de una producción de Edna Pedraza.': 'Photograph from a production by Edna Pedraza.',
+  'Edna Pedraza, directora creativa y estilista de moda.': 'Edna Pedraza, creative director and fashion stylist.',
   'Los colores, textiles y arte de México son la mayor inspiración': 'The colours, textiles and art of Mexico are the greatest inspiration',
   'de Edna Pedraza': 'for Edna Pedraza',
   'trabaja en producciones visuales como Directora Creativa, Estilista de Moda y Directora de Arte': 'works on visual productions as a Creative Director, Fashion Stylist and Art Director',

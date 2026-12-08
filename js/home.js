@@ -61,7 +61,9 @@
         track.style.transform = 'translateX(' + shift + 'px)';
       } else {
         track.style.transform = '';
-        track.style.animationDelay = (shift / 40) + 's';
+        // A reversed (left-to-right) ribbon counts its delay from the far end.
+        var reversed = getComputedStyle(track).animationDirection === 'reverse';
+        track.style.animationDelay = ((reversed && shift ? -(step + shift) : shift) / 40) + 's';
       }
     }
     set();
