@@ -420,7 +420,7 @@
     box.setAttribute('aria-label', 'Cookies');
     box.innerHTML =
       '<img class="cookie-notice__icon" src="/assets/img/site/cookie.svg" alt="" width="36" height="35">' +
-      '<p class="cookie-notice__text" lang="en">We use third-party cookies to provide you the best user experience and for performance analytics.</p>' +
+      '<p class="cookie-notice__text">' + t('Este sitio solo usa cookies técnicas necesarias para funcionar y protegerse del spam.', 'This site only uses technical cookies it needs to work and to guard against spam.') + ' <a href="' + t('/privacidad', '/en/privacidad') + '">' + t('Aviso de Privacidad', 'Privacy Notice') + '</a></p>' +
       '<button class="cookie-notice__close" type="button" aria-label="' + t('Cerrar', 'Close') + '"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path transform="translate(4.167 4.167)" d="M1.167 11.667 0 10.5l4.667-4.667L0 1.167 1.167 0l4.666 4.667L10.5 0l1.167 1.167L7 5.833l4.667 4.667-1.167 1.167L5.833 7Z" fill="currentColor"/></svg></button>' +
       '<button class="btn btn--big btn--pink cookie-notice__accept" type="button">' + t('Aceptar', 'Accept') + '</button>';
     function close(value) {

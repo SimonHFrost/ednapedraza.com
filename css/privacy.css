@@ -1,0 +1,87 @@
+/*
+ * Privacy notice (/privacidad, /en/privacidad). No Figma frame: it uses the
+ * site's parts and tokens (css/site.css): the purple ServicesHeading bar,
+ * an Anton title, Roboto Condensed caps for section headings and Roboto
+ * body text in one readable column on the pink page. On desktop the column
+ * is narrow enough to stay clear of the fixed badge (left) and folder menu
+ * (right).
+ */
+
+.privacy { background: var(--pink); color: var(--text); }
+
+.privacy__bar { gap: 24px; }
+
+.privacy__body {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 72px 0 120px;
+}
+
+.privacy__head {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--purple);
+}
+.privacy__title {
+  color: var(--purple);
+  font: 400 clamp(48px, 6.25vw, 90px)/.95 var(--display);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.privacy__date {
+  color: var(--purple);
+  font: 500 14px/20px var(--ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.privacy__lead { font: 400 20px/30px var(--ui); }
+
+.privacy__section {
+  display: grid;
+  gap: 16px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--purple);
+}
+.privacy__section:last-child { border-bottom: 0; padding-bottom: 0; }
+.privacy__section h2 {
+  color: var(--purple);
+  font: 600 24px/28px var(--condensed);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+.privacy__section p,
+.privacy__list li { font: 400 17px/27px var(--ui); }
+.privacy__section strong { font-weight: 500; color: var(--purple); }
+
+.privacy__list { display: grid; gap: 12px; }
+.privacy__list li { position: relative; padding-left: 28px; }
+.privacy__list li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 15px;
+  height: 14px;
+  background: url("../assets/img/site/flower.svg") center / contain no-repeat;
+}
+
+.privacy a {
+  color: var(--purple);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.privacy a:hover { color: var(--hot-pink); }
+
+@media (max-width: 767.98px) {
+  .privacy { padding-top: 70px; } /* under the Mobile Nav bar */
+  .privacy__bar { gap: 20px; }
+  .privacy__body { padding: 40px 0 80px; }
+  .privacy__head { gap: 16px; padding-bottom: 32px; }
+  .privacy__lead { font-size: 18px; line-height: 27px; }
+  .privacy__section { padding: 32px 0; }
+  .privacy__section h2 { font-size: 20px; line-height: 24px; }
+  .privacy__section p,
+  .privacy__list li { font-size: 16px; line-height: 25px; }
+}

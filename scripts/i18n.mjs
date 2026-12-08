@@ -18,7 +18,7 @@ const ORIGIN = 'https://ednapedraza.com';
 /** Paths that have an English version (under /en). The shop pages don't. */
 export function hasEnglish(pathname) {
   const p = pathname.replace(/[?#].*$/, '');
-  return p === '/' || /^\/(about|proyectos|contacto|galeria|direccion-creativa|fashion-styling|direccion-de-arte)(\/[\w-]+)?$/.test(p);
+  return p === '/' || /^\/(about|proyectos|contacto|galeria|privacidad|direccion-creativa|fashion-styling|direccion-de-arte)(\/[\w-]+)?$/.test(p);
 }
 
 export const toEnglishPath = (pathname) => (pathname === '/' ? '/en/' : `/en${pathname}`);
