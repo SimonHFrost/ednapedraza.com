@@ -74,10 +74,6 @@
 }
 .privacy a:hover { color: var(--hot-pink); }
 
-/* Placeholder text still to be confirmed with Edna (see the page's top
-   comment). Remove the <mark> once the real value is in. */
-.privacy mark.todo { background: var(--lemon); color: inherit; padding: 0 2px; }
-
 @media (max-width: 767.98px) {
   .privacy { padding-top: 70px; } /* under the Mobile Nav bar */
   .privacy__bar { gap: 20px; }

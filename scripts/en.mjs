@@ -249,9 +249,8 @@ export const EN = {
   'Este aviso explica qué datos personales recibo a través de ednapedraza.com, para qué los uso y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.':
     'This notice explains what personal data I receive through ednapedraza.com, what I use it for and how you can exercise your rights, under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP).',
   '1. Quién es responsable de tus datos': '1. Who is responsible for your data',
-  ', directora creativa y estilista de moda, con domicilio en': ', creative director and fashion stylist, with address at',
-  '[calle, número, colonia y código postal]': '[street, number, neighbourhood and postcode]',
-  ', Ciudad de México, México, es responsable del tratamiento de tus datos personales.': ', Mexico City, Mexico, is responsible for processing your personal data.',
+  'Edna Pedraza, directora creativa y estilista de moda en Ciudad de México, México, es responsable del tratamiento de tus datos personales.':
+    'Edna Pedraza, creative director and fashion stylist in Mexico City, Mexico, is responsible for processing your personal data.',
   'Para cualquier tema de privacidad, escríbeme a <a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a>.':
     'For any privacy matter, write to me at <a href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a>.',
   '2. Qué datos recibo': '2. What data I receive',
