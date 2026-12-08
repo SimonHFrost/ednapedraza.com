@@ -19,7 +19,7 @@
  *   sitemap.xml
  *   en/…         the English copy of every page above (and contacto, galeria, privacidad,
  *                404), from scripts/en.mjs via scripts/i18n.mjs; all pages
- *                get the globe link to the other language
+ *                get the language switch to the other language
  *
  * Share images are assets/img/og/<slug>.jpg (1200×630); a project without one
  * falls back to its hero. To make one:
@@ -714,7 +714,7 @@ const urls = ['/', ABOUT.path, PROYECTOS.path, '/contacto', '/galeria', '/privac
 
 /* ------------------------------------------------------- English pages */
 
-/** Every page above (and contacto, galeria, privacidad, 404) gets the globe link to
+/** Every page above (and contacto, galeria, privacidad, 404) gets the language switch to
     its other-language version; en/<file> is the English copy, translated
     with scripts/en.mjs (scripts/i18n.mjs). */
 const fileOf = (url) => (url === '/' ? 'index.html' : `${url.slice(1)}.html`);

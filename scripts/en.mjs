@@ -32,6 +32,8 @@ export const EN = {
   'Proyectos': 'Projects',
   'Contacto': 'Contact',
   'Cerrar': 'Close',
+  // Language switch label (scripts/i18n.mjs replaces the whole link on English pages).
+  'ES': 'EN',
   'Aviso de Privacidad': 'Privacy Notice',
   '© 2026 Edna Pedraza. Todos los derechos reservados.': '© 2026 Edna Pedraza. All rights reserved.',
 
