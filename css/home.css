@@ -146,7 +146,7 @@ img.stage__layer { max-width: none; }
   gap: calc(8 * var(--px));
   width: calc(1325 * var(--px));
   max-width: 100%;
-  padding: calc(80 * var(--px)) calc(40 * var(--px)) calc(40 * var(--px));
+  padding: calc(80 * var(--px)) 40px calc(40 * var(--px));
   color: var(--purple);
   text-transform: uppercase;
 }

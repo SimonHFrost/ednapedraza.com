@@ -183,6 +183,8 @@
 .no-js .svc__panel[hidden] { display: block; }
 .no-js .svc__bar,
 .no-js .svc__close { display: none; }
+/* "desliza →" is for phones only. */
+.svc__swipe { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .svc__panel.is-entering { animation: none; }
@@ -236,7 +238,26 @@
   .svc__copy { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .svc__copy strong { font-weight: 700; }
 
-  /* Projects: 171 × 205.2 photos, 16 apart, scrolling sideways. */
+  /* Close Button on phones: secondary pink, the 20px close_small icon. */
+  .svc__close { color: var(--pink); }
+  .svc__close svg { width: 20px; height: 20px; }
+
+  /* Projects: 171 × 205.2 photos, 16 apart, scrolling sideways. Above
+     them, when there are more than 2, "desliza →" (Roboto Medium 12,
+     uppercase, right-aligned, pink 400), 16 above the row. */
+  .svc__swipe {
+    display: block;
+    margin: 32px 0 -16px auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pink-400);
+    font: 500 12px/13.2px var(--ui);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .svc__swipe:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; }
   .svc__projects { gap: 16px; }
   .svc__projects li { width: 171px; }
 }
