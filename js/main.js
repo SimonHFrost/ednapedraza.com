@@ -586,7 +586,22 @@
     var videos = document.querySelectorAll('.project-card__media video, video[data-autoplay]');
     if (!videos.length) return;
     function set(video, play) {
+      video._inView = play;
       if (!play || reduceMotion.matches) { video.pause(); return; }
+      // A video still waiting for its load animation (js/reveal.js) starts
+      // once the animation has ended.
+      var pending = !document.documentElement.classList.contains('reveal-off') &&
+        video.closest('[data-reveal]:not(.is-revealed)');
+      if (pending) {
+        if (!video._waitingForReveal) {
+          video._waitingForReveal = true;
+          pending.addEventListener('revealend', function () {
+            video._waitingForReveal = false;
+            set(video, video._inView);
+          }, { once: true });
+        }
+        return;
+      }
       var started = video.play();
       if (started && started.catch) started.catch(function () {});
     }

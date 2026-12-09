@@ -939,3 +939,32 @@ main:focus { outline: none; }
 @media (max-width: 767.98px) {
   .cookie-notice { right: 16px; bottom: 16px; left: 16px; width: auto; grid-template-columns: 36px 1fr 28px; column-gap: 12px; }
 }
+
+/* 14. Load animations (js/reveal.js; designer's comment 2026-12-09) -------- */
+
+/* data-reveal="image" | "text". Hidden only on .js pages and only until
+   revealed; if js/reveal.js never runs, the <head> script adds
+   html.reveal-off after 3s and everything shows. */
+/* Opacity, not clip-path: browsers count a fully clipped element as out
+   of view, so it would never start. The animation itself wipes. */
+.js:not(.reveal-off) [data-reveal="image"]:not(.is-revealed) { opacity: 0; }
+.js:not(.reveal-off) [data-reveal="text"]:not(.is-split) { opacity: 0; }
+.js:not(.reveal-off) [data-reveal="text"].is-split:not(.is-revealed) .reveal-mask__in { transform: translateY(110%); }
+@media (prefers-reduced-motion: reduce) {
+  .js:not(.reveal-off) [data-reveal="text"]:not(.is-revealed) { opacity: 0; }
+}
+/* One mask per word: the word rises from behind its own bottom edge. The
+   mask reaches a little past the word (padding, cancelled by the negative
+   margin) so accents and swashes aren't cut while it moves; barely below
+   it, so a rising word never shows over the line underneath. */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  margin: -.14em -.1em -.04em;
+  padding: .14em .1em .04em;
+  vertical-align: top;
+}
+.reveal-mask__in { display: inline-block; }
+.reveal-mask--block { display: block; margin: 0; padding: 0; }
+.reveal-mask--block > .reveal-mask__in { display: block; }
+.is-revealed .reveal-mask { overflow: visible; }

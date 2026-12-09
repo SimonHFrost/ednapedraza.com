@@ -52,8 +52,9 @@
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/project.css">
   <script src="/js/shop-link.js" defer></script>
-  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js'); setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('reveal-ready')) h.classList.add('reveal-off'); }, 3000);</script>
   <script src="/js/main.js" defer></script>
+  <script src="/js/reveal.js" defer></script>
   <script src="/js/project.js" defer></script>
   <link rel="alternate" hreflang="es" href="https://ednapedraza.com/proyectos/fabrica-social">
   <link rel="alternate" hreflang="en" href="https://ednapedraza.com/en/proyectos/fabrica-social">
@@ -92,25 +93,25 @@
       <header class="pd-head">
         <a class="btn-link pd-back" href="/en/proyectos"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(6.667 5)" d="M5 10 0 5l5-5 1.167 1.167L2.333 5l3.834 3.833Z" fill="currentColor"/></svg>Back</a>
         <p class="pd-head__client"><span class="visually-hidden">Client: </span>Fábrica Social</p>
-        <h1 class="pd-head__title" id="pd-title">Fábrica Social</h1>
+        <h1 class="pd-head__title" id="pd-title" data-reveal="text">Fábrica Social</h1>
         <p class="pd-head__service">Creative Direction and Fashion</p>
       </header>
-      <figure class="pd-hero"><img src="/assets/img/fabrica-social-hero.jpg" alt="Fábrica Social: main image." width="1360" height="907" decoding="async" fetchpriority="high"></figure>
+      <figure class="pd-hero" data-reveal="image"><img src="/assets/img/fabrica-social-hero.jpg" alt="Fábrica Social: main image." width="1360" height="907" decoding="async" fetchpriority="high"></figure>
       <div class="pd-overview">
         <ul class="pd-credits" aria-label="Credits"><li><span class="pd-credits__label">Photography:</span> Kon Kau Chuey</li><li><span class="pd-credits__label">Production:</span> Fábrica Social</li></ul>
         <p class="pd-desc">Since 2024 I have been working with Fábrica Social on its campaigns. This one, for spring/summer 2025 in the studio of ceramicist Adriana Diaz de Cossio, is one of my favourites.</p>
       </div>
       <div class="pd-gallery">
         <div class="pd-shot pd-shot--row" style="--sh: 1124">
-          <img class="pd-shot__img" style="--x: 40; --y: 40; --w: 322; --h: 429" src="/assets/img/fabrica-social-g1.jpg" alt="Fábrica Social: photo 1 of 5." width="322" height="429" loading="lazy" decoding="async">
-          <img class="pd-shot__img" style="--x: 617; --y: 40; --w: 783; --h: 1044" src="/assets/img/fabrica-social-g3.jpg" alt="Fábrica Social: photo 2 of 5." width="783" height="1044" loading="lazy" decoding="async">
+          <img class="pd-shot__img" data-reveal="image" style="--x: 40; --y: 40; --w: 322; --h: 429" src="/assets/img/fabrica-social-g1.jpg" alt="Fábrica Social: photo 1 of 5." width="322" height="429" loading="lazy" decoding="async">
+          <img class="pd-shot__img" data-reveal="image" style="--x: 617; --y: 40; --w: 783; --h: 1044" src="/assets/img/fabrica-social-g3.jpg" alt="Fábrica Social: photo 2 of 5." width="783" height="1044" loading="lazy" decoding="async">
         </div>
         <div class="pd-shot pd-shot--full" style="--sh: 987.4">
-          <img class="pd-shot__img" style="--x: 40; --y: 40; --w: 1360; --h: 907.4" src="/assets/img/fabrica-social-g5.jpg" alt="Fábrica Social: photo 3 of 5." width="1360" height="907" loading="lazy" decoding="async">
+          <img class="pd-shot__img" data-reveal="image" style="--x: 40; --y: 40; --w: 1360; --h: 907.4" src="/assets/img/fabrica-social-g5.jpg" alt="Fábrica Social: photo 3 of 5." width="1360" height="907" loading="lazy" decoding="async">
         </div>
         <div class="pd-shot pd-shot--move" style="--sh: 1124" data-move>
-          <img class="pd-shot__img" style="--x: 40; --y: 40; --w: 783; --h: 1044" src="/assets/img/fabrica-social-g2.jpg" alt="Fábrica Social: photo 4 of 5." width="783" height="1044" loading="lazy" decoding="async">
-          <img class="pd-shot__img" style="--x: 617; --y: 40; --w: 783; --h: 1044" src="/assets/img/fabrica-social-g4.jpg" alt="Fábrica Social: photo 5 of 5." width="783" height="1044" loading="lazy" decoding="async">
+          <img class="pd-shot__img" data-reveal="image" style="--x: 40; --y: 40; --w: 783; --h: 1044" src="/assets/img/fabrica-social-g2.jpg" alt="Fábrica Social: photo 4 of 5." width="783" height="1044" loading="lazy" decoding="async">
+          <img class="pd-shot__img" data-reveal="image" style="--x: 617; --y: 40; --w: 783; --h: 1044" src="/assets/img/fabrica-social-g4.jpg" alt="Fábrica Social: photo 5 of 5." width="783" height="1044" loading="lazy" decoding="async">
         </div>
       </div>
     </article>

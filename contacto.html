@@ -50,8 +50,9 @@
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/contact.css">
   <script src="/js/shop-link.js" defer></script>
-  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js'); setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('reveal-ready')) h.classList.add('reveal-off'); }, 3000);</script>
   <script src="/js/main.js" defer></script>
+  <script src="/js/reveal.js" defer></script>
   <link rel="alternate" hreflang="es" href="https://ednapedraza.com/contacto">
   <link rel="alternate" hreflang="en" href="https://ednapedraza.com/en/contacto">
   <link rel="alternate" hreflang="x-default" href="https://ednapedraza.com/contacto">
@@ -86,13 +87,13 @@
     <section class="cta cta--magic-bottom" id="contacto" aria-labelledby="contacto-heading">
       <div class="cta__inner">
         <div class="cta__art">
-          <video class="cta__media" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
-          <h2 class="cta__title" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
+          <video class="cta__media" data-reveal="image" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+          <h2 class="cta__title" data-reveal="text" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
         </div>
 
         <div class="cta__contact">
           <div class="cta__info">
-            <h1 class="cta__shout" id="contacto-heading">¡Escríbeme <br>y armamos algo!</h1>
+            <h1 class="cta__shout" data-reveal="text" id="contacto-heading">¡Escríbeme <br>y armamos algo!</h1>
             <ul class="cta__links">
               <li><a class="btn-link btn-link--big" href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a></li>
               <li><a class="btn-link btn-link--big" href="https://www.instagram.com/ednamiau/" target="_blank" rel="noopener">@ednamiau</a></li>

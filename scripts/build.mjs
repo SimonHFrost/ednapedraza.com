@@ -328,7 +328,7 @@ function projectCard(project) {
   }
   const classes = ['project-card', loop && 'project-card--loop', shade && `project-card--${shade}`].filter(Boolean).join(' ');
   return `<li><a class="${classes}" href="${projectPath(project)}">` +
-    `<span class="project-card__media" aria-hidden="true">${media}</span>` +
+    `<span class="project-card__media" aria-hidden="true" data-reveal="image">${media}</span>` +
     `<span class="project-card__info"><span class="project-card__title">${esc(project.title)}</span>` +
     `<span class="project-card__role">${esc(project.cardRole || project.discipline)}</span></span></a></li>`;
 }
@@ -395,7 +395,7 @@ function projectHero(project) {
       }
     }
     return [
-      `<div class="pd-hero pd-hero--loop" role="img" aria-label="${esc(project.title)}: fotos del desfile.">`,
+      `<div class="pd-hero pd-hero--loop" data-reveal="image" role="img" aria-label="${esc(project.title)}: fotos del desfile.">`,
       `  <span class="project-card__lines"></span><span class="image-loop" style="--loop-count: ${loop.count}"><span class="image-loop__track">${imgs.join('')}</span></span>`,
       '</div>'
     ];
@@ -403,10 +403,10 @@ function projectHero(project) {
   // A hero video plays silently on a loop while in view (js/main.js), like
   // a moving photo; with reduced motion the poster frame stays.
   if (project.video) {
-    return [`<figure class="pd-hero pd-hero--video"><video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1360" height="850" muted loop playsinline preload="metadata" data-autoplay aria-label="${esc(project.title)}: video principal."></video></figure>`];
+    return [`<figure class="pd-hero pd-hero--video" data-reveal="image"><video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" width="1360" height="850" muted loop playsinline preload="metadata" data-autoplay aria-label="${esc(project.title)}: video principal."></video></figure>`];
   }
   if (project.hero) {
-    return [`<figure class="pd-hero"><img src="${esc(project.hero)}" alt="${esc(project.title)}: imagen principal." width="1360" height="907" decoding="async" fetchpriority="high"></figure>`];
+    return [`<figure class="pd-hero" data-reveal="image"><img src="${esc(project.hero)}" alt="${esc(project.title)}: imagen principal." width="1360" height="907" decoding="async" fetchpriority="high"></figure>`];
   }
   return [];
 }
@@ -428,7 +428,7 @@ function projectGallery(project) {
       const [x, y, w, h] = layout.boxes[i];
       const tint = part.tints && part.tints[i] ? `; --tint: ${part.tints[i]}` : '';
       n += 1;
-      lines.push(`    <img class="pd-shot__img" style="--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}${tint}" src="${esc(src)}" alt="${esc(project.title)}: foto ${n} de ${total}." width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async">`);
+      lines.push(`    <img class="pd-shot__img" data-reveal="image" style="--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}${tint}" src="${esc(src)}" alt="${esc(project.title)}: foto ${n} de ${total}." width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async">`);
     });
     lines.push('  </div>');
   }
@@ -466,7 +466,7 @@ function projectArticle(project) {
     '  <header class="pd-head">',
     `    <a class="btn-link pd-back" href="/proyectos">${BACK_ICON}Regresar</a>`,
     `    <p class="pd-head__client"><span class="visually-hidden">Cliente: </span>${client}</p>`,
-    `    <h1 class="pd-head__title" id="pd-title">${esc(project.title)}</h1>`,
+    `    <h1 class="pd-head__title" id="pd-title" data-reveal="text">${esc(project.title)}</h1>`,
     `    <p class="pd-head__service">${esc(project.discipline)}</p>`,
     '  </header>',
     ...projectHero(project).map((line) => `  ${line}`),
@@ -611,7 +611,7 @@ function serviceRow(service, { open = false, headingTag = 'h2' } = {}) {
   const thumbs = service.thumbs.map(([slug, src]) => {
     const project = bySlug.get(slug);
     if (!project) throw new Error(`SERVICES ${service.slug}: no project "${slug}" in js/data.js`);
-    return `      <li><a class="svc__project" href="${projectPath(project)}"><span class="svc__thumb"><img src="${esc(src)}" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">${esc(project.title)}</span></a></li>`;
+    return `      <li><a class="svc__project" href="${projectPath(project)}"><span class="svc__thumb" data-reveal="image"><img src="${esc(src)}" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">${esc(project.title)}</span></a></li>`;
   });
   return [
     `<section class="svc svc--${service.slug}${open ? ' is-open' : ''}" aria-labelledby="${id}-title">`,
