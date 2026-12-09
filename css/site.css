@@ -949,14 +949,14 @@ main:focus { outline: none; }
    of view, so it would never start. The animation itself wipes. */
 .js:not(.reveal-off) [data-reveal="image"]:not(.is-revealed) { opacity: 0; }
 .js:not(.reveal-off) [data-reveal="text"]:not(.is-split) { opacity: 0; }
-.js:not(.reveal-off) [data-reveal="text"].is-split:not(.is-revealed) .reveal-mask__in { transform: translateY(110%); }
+.js:not(.reveal-off) [data-reveal="text"].is-split:not(.is-revealed) .reveal-mask__in { transform: translateY(-105%); opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .js:not(.reveal-off) [data-reveal="text"]:not(.is-revealed) { opacity: 0; }
 }
-/* One mask per word: the word rises from behind its own bottom edge. The
-   mask reaches a little past the word (padding, cancelled by the negative
-   margin) so accents and swashes aren't cut while it moves; barely below
-   it, so a rising word never shows over the line underneath. */
+/* One mask per word: the word drops in from behind the top edge of its
+   line while it fades in. The mask reaches a little past the word
+   (padding, cancelled by the negative margin) so accents and swashes
+   aren't cut while it moves. */
 .reveal-mask {
   display: inline-block;
   overflow: hidden;
