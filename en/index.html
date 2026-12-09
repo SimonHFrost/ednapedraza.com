@@ -172,6 +172,7 @@
   <script src="/js/main.js" defer></script>
   <script src="/js/reveal.js" defer></script>
   <script src="/js/home.js" defer></script>
+  <script src="/js/hero-shoe.js" defer></script>
   <link rel="alternate" hreflang="es" href="https://ednapedraza.com/">
   <link rel="alternate" hreflang="en" href="https://ednapedraza.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://ednapedraza.com/">
@@ -207,12 +208,16 @@
   <main id="main" tabindex="-1">
     <!-- Figma "Hero" (1440 × 900; phones 390 × 812): the photo, the name,
          the same photo cut out (heroImage 1:16) so the shoes and the bag
-         stand in front of the name, and the "infinite scroll text" ribbon. -->
-    <section class="home-hero">
+         stand in front of the name, and the "infinite scroll text" ribbon.
+         On top, the floating shoe turns (js/hero-shoe.js). -->
+    <section class="home-hero" data-hero-shoe>
       <picture class="home-hero__photo">
         <source media="(max-width: 767.98px)" srcset="/assets/img/home/hero-mobile.jpg" width="1080" height="1440">
         <img src="/assets/img/home/hero.jpg" alt="" width="1800" height="1201" fetchpriority="high" decoding="async">
       </picture>
+      <!-- The turning shoe (js/hero-shoe.js): frames of the area around the
+           floating shoe, behind the name. Empty until all frames have loaded. -->
+      <div class="hero-shoe hero-shoe--back" aria-hidden="true"></div>
       <h1 class="home-hero__name" data-reveal="text">
         <picture>
           <source media="(max-width: 767.98px)" srcset="/assets/img/home/hero-logo-mobile.svg" width="357" height="58">
@@ -224,6 +229,9 @@
         <source media="(max-width: 767.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         <img src="/assets/img/home/hero-recorte.webp" alt="" width="1800" height="1201" decoding="async">
       </picture>
+      <!-- The turning shoe where it crosses the name, in front of it (takes
+           over from the cut-out above once it runs). -->
+      <div class="hero-shoe hero-shoe--front" aria-hidden="true"></div>
       <!-- data-marquee-start: where the first text sits, as in Figma
            (desktop, phone; js/home.js). -->
       <div class="bar marquee home-hero__bar" data-reveal="image" data-reveal-scale="0" data-marquee data-marquee-start="318 12.2">

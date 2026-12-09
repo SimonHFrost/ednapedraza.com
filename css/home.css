@@ -46,6 +46,29 @@
 .home-hero__name img { width: 100%; height: auto; }
 .home-hero__bar { position: absolute; right: 0; bottom: 0; left: 0; }
 
+/* The turning shoe (js/hero-shoe.js). Each box matches the photo as drawn
+   (object-fit: cover, centred), so the frames line up with it at every
+   width; the frames sit where they were cut from the 1800 x 1201 photo
+   (phones: the 1080 x 1440 one). Hidden until all frames are decoded, then
+   fades in over the static photo, which shows the same frame. */
+.hero-shoe {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1800 / 1201;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.hero-shoe.is-on { opacity: 1; }
+.hero-shoe img { position: absolute; max-width: none; height: auto; opacity: 0; }
+.hero-shoe--back img { top: 10.2415%; left: 38.3333%; width: 37.2222%; }
+.hero-shoe--front img { top: 12.6561%; left: 50.6667%; width: 15.1667%; }
+.home-hero__cutout img { transition: opacity .5s ease; }
+.home-hero.has-shoe .home-hero__cutout img { opacity: 0; }
+
 /* ------------------------------------------------------------ clients */
 
 /* Figma "ClientLogos-infinite scroll": 170 tall (60 above and below the
@@ -251,6 +274,15 @@ img.stage__layer { max-width: none; }
   .home-hero { aspect-ratio: auto; height: 812px; }
   .home-hero__photo img { height: 800px; }
   .home-hero__cutout { display: none; }
+  .hero-shoe {
+    top: 400px;
+    left: 50%;
+    width: max(100%, 600px);
+    aspect-ratio: 1080 / 1440;
+    transform: translate(-50%, -50%);
+  }
+  .hero-shoe--back img { top: 10.4861%; left: 31.2037%; width: 68.7963%; }
+  .hero-shoe--front { display: none; }
   .home-hero__name { top: 82px; left: 16.5px; width: calc(100% - 33px); }
 
   .home-clients__strip { padding: 40px 0; }
