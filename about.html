@@ -91,8 +91,9 @@
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/about.css">
   <script src="/js/shop-link.js" defer></script>
-  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js'); setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('reveal-ready')) h.classList.add('reveal-off'); }, 3000);</script>
   <script src="/js/main.js" defer></script>
+  <script src="/js/reveal.js" defer></script>
   <link rel="alternate" hreflang="es" href="https://ednapedraza.com/about">
   <link rel="alternate" hreflang="en" href="https://ednapedraza.com/en/about">
   <link rel="alternate" hreflang="x-default" href="https://ednapedraza.com/about">
@@ -131,17 +132,17 @@
     <section class="about-hero" aria-labelledby="about-title">
       <div class="about-hero__content">
         <div class="about-hero__titles">
-          <h1 class="about-hero__title" id="about-title">Los colores, textiles y arte de México son la mayor inspiración</h1>
-          <p class="about-hero__by">de Edna Pedraza</p>
+          <h1 class="about-hero__title" data-reveal="text" id="about-title">Los colores, textiles y arte de México son la mayor inspiración</h1>
+          <p class="about-hero__by" data-reveal="text">de Edna Pedraza</p>
         </div>
         <div class="about-hero__intro">
-          <img class="about-hero__thumb" src="/assets/img/about/portfolio-1.jpg" alt="Modelo con pañoleta y suéter verde, sentada frente a un fondo rosa" width="414" height="552" decoding="async">
-          <img class="about-hero__thumb" src="/assets/img/about/portfolio-2.jpg" alt="Manos sosteniendo mazorcas de maíz sobre un vestido de flores" width="414" height="552" decoding="async">
+          <img class="about-hero__thumb" data-reveal="image" src="/assets/img/about/portfolio-1.jpg" alt="Modelo con pañoleta y suéter verde, sentada frente a un fondo rosa" width="414" height="552" decoding="async">
+          <img class="about-hero__thumb" data-reveal="image" src="/assets/img/about/portfolio-2.jpg" alt="Manos sosteniendo mazorcas de maíz sobre un vestido de flores" width="414" height="552" decoding="async">
           <p class="about-hero__role">trabaja en producciones visuales como Directora Creativa, Estilista de Moda y Directora de Arte</p>
         </div>
       </div>
       <div class="about-hero__media">
-        <img class="about-hero__portrait" src="/assets/img/about/edna-hero-1004.jpg"
+        <img class="about-hero__portrait" data-reveal="image" src="/assets/img/about/edna-hero-1004.jpg"
              srcset="/assets/img/about/edna-hero-560.jpg 560w, /assets/img/about/edna-hero-1004.jpg 1004w"
              sizes="(max-width: 767.98px) 71vw, 35vw" width="1004" height="1338" decoding="async" fetchpriority="high"
              alt="Retrato de Edna Pedraza con rebozo morado y rosa y bufanda tejida, frente a un fondo rosa">
@@ -150,9 +151,9 @@
 
     <!-- Figma "Biography" (45:37874). -->
     <section class="about-bio" aria-labelledby="about-bio-title">
-      <h2 class="about-bio__title" id="about-bio-title">Resaltando la riqueza mexicana en el ámbito global de la moda para descolonizar la estética.</h2>
+      <h2 class="about-bio__title" data-reveal="text" id="about-bio-title">Resaltando la riqueza mexicana en el ámbito global de la moda para descolonizar la estética.</h2>
       <div class="about-bio__row">
-        <img class="about-bio__portrait" src="/assets/img/edna-portrait-672.jpg"
+        <img class="about-bio__portrait" data-reveal="image" src="/assets/img/edna-portrait-672.jpg"
              srcset="/assets/img/edna-portrait-600.jpg 600w, /assets/img/edna-portrait-672.jpg 672w"
              sizes="(max-width: 767.98px) 92vw, 552px" width="672" height="896" loading="lazy" decoding="async"
              alt="Retrato de Edna Pedraza con blusa blanca bordada en rojo y azul, frente a un fondo rosa">
@@ -170,16 +171,16 @@
     <section class="cta" id="contacto" aria-labelledby="contacto-title">
       <div class="cta__inner">
         <div class="cta__art">
-          <video class="cta__media" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
-          <h2 class="cta__title" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
+          <video class="cta__media" data-reveal="image" src="/assets/video/cta-idea.mp4" poster="/assets/img/site/cta-idea.jpg" width="1200" height="800" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+          <h2 class="cta__title" data-reveal="text" id="contacto-title"><span>De la idea</span> <span class="cta__title-end">al<br> styling</span></h2>
         </div>
 
         <div class="cta__contact">
           <div class="cta__info">
-            <p class="cta__shout">¡Escríbeme <br>y armamos algo!</p>
+            <p class="cta__shout" data-reveal="text">¡Escríbeme <br>y armamos algo!</p>
             <ul class="cta__links">
               <li><a class="btn-link btn-link--big" href="mailto:edna.sapi@gmail.com">edna.sapi@gmail.com</a></li>
-              <li><a class="btn-link btn-link--big" href="https://www.instagram.com/ednamiau/" rel="noopener">@ednamiau</a></li>
+              <li><a class="btn-link btn-link--big" href="https://www.instagram.com/ednamiau/" target="_blank" rel="noopener">@ednamiau</a></li>
             </ul>
           </div>
 
