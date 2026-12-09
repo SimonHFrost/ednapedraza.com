@@ -33,7 +33,7 @@
   gap: calc(var(--u) * 12);
   /* Top: 120 in Figma, never less than 100px so the fixed 60px badge
      (20, 20) stays clear of the heading on small desktops. */
-  padding: max(100px, var(--u) * 120) calc(var(--u) * 24) calc(var(--u) * 40) calc(var(--u) * 40);
+  padding: max(100px, var(--u) * 120) calc(var(--u) * 24) calc(var(--u) * 40) 40px;
   background: var(--pink);
   color: var(--purple);
 }

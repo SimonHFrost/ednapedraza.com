@@ -19,7 +19,9 @@ const NAMES = [
   'Fruti-Fantasti Meow', 'Meowndalista', 'Dark Romance', 'TQM', 'TQM x MEOW', 'Mabel Cadena', 'Mabel Cadena x',
   'Mabel Cadena x MEOW', 'Básicos de México', 'Básicos de México 2026', 'Fernanda Pacheco', 'Gio Lozano', 'Kon Kau Chuey',
   'Noel Higareda', 'Fashion Styling', 'Prop Styling', 'About', 'Menu', 'Shop', 'MX', 'edna.sapi@gmail.com', '@ednamiau',
-  'View in English', 'EN', 'styling'
+  'View in English', 'EN', 'styling',
+  // Halves of the two-line prev/next labels (scripts/build.mjs navLabel).
+  'Bazaar MX', 'Ben &', 'Frank', 'Básicos de', 'México 2026', 'Dark', 'Romance', 'Fruti-Fantasti', 'Meow', 'Fábrica', 'Social', 'Harper’s', 'TQM x'
 ];
 
 export const EN = {
@@ -32,6 +34,7 @@ export const EN = {
   'Proyectos': 'Projects',
   'Contacto': 'Contact',
   'Cerrar': 'Close',
+  'Desliza →': 'Swipe →',
   // Language switch label (scripts/i18n.mjs replaces the whole link on English pages).
   'ES': 'EN',
   'Aviso de Privacidad': 'Privacy Notice',

@@ -481,9 +481,18 @@ function projectArticle(project) {
   ];
 }
 
-// Prev/next label: optional navTitle with '\n' forces the Figma line break (e.g. 'Coca Cola x \nAlina Montero').
+// Prev/next label, always on two lines (designer's comment 2026-12-08):
+// navTitle with '\n' sets the break (e.g. 'Coca Cola x \nAlina Montero');
+// otherwise the title breaks at the space nearest its middle. A one-word
+// title stays on one line.
 function navLabel(project) {
-  return (project.navTitle || project.title).split('\n').map(esc).join(' <br>');
+  if (project.navTitle) return project.navTitle.split('\n').map(esc).join(' <br>');
+  const words = project.title.split(' ');
+  if (words.length < 2) return esc(project.title);
+  let best = 1;
+  const width = (i) => Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length);
+  for (let i = 2; i < words.length; i++) if (width(i) < width(best)) best = i;
+  return `${esc(words.slice(0, best).join(' '))} <br>${esc(words.slice(best).join(' '))}`;
 }
 
 function projectPage(template, project) {
@@ -615,7 +624,10 @@ function serviceRow(service, { open = false, headingTag = 'h2' } = {}) {
     '    <div class="svc__copy">',
     ...columns.map((col) => `      <div>${col.map((html) => `<p>${html}</p>`).join('')}</div>`),
     '    </div>',
-    ...(thumbs.length ? [`    <ul class="svc__projects" aria-label="Proyectos de ${esc(service.heading.toLowerCase())}">`, ...thumbs, '    </ul>'] : []),
+    // Phones: "desliza →" above the row when more than 2 projects (Figma
+    // 77:41428, designer's comment 2026-12-08); a tap scrolls the row.
+    ...(thumbs.length > 2 ? [`    <button class="svc__swipe" type="button" aria-controls="${id}-projects">Desliza →</button>`] : []),
+    ...(thumbs.length ? [`    <ul class="svc__projects" id="${id}-projects" aria-label="Proyectos de ${esc(service.heading.toLowerCase())}">`, ...thumbs, '    </ul>'] : []),
     '  </div>',
     '</section>'
   ];

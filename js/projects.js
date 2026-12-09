@@ -50,6 +50,19 @@
     }
   }
 
+  // "Desliza →" (phones): scroll the project row one photo to the right,
+  // back to the start at the end.
+  document.querySelectorAll('.svc__swipe').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var row = document.getElementById(button.getAttribute('aria-controls'));
+      if (!row) return;
+      var li = row.querySelector('li');
+      var step = li ? li.getBoundingClientRect().width + 16 : 187;
+      var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+      row.scrollTo({ left: end ? 0 : row.scrollLeft + step, behavior: reduceMotion && reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  });
+
   items.forEach(function (item) {
     var p = parts(item);
     var closeButton = item.querySelector('.svc__close');

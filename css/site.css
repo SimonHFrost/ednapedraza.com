@@ -525,6 +525,10 @@ main:focus { outline: none; }
 .project-card:focus-visible .project-card__media > img,
 .project-card:focus-visible .project-card__media > video { transform: scale(1.03); }
 .project-card:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+/* Hover: title and role turn secondary pink (designer's comment 2026-12-08). */
+.project-card__info { transition: color .15s ease; }
+.project-card:hover .project-card__info,
+.project-card:focus-visible .project-card__info { color: var(--pink); }
 /* Figma gradient fills over the photo. */
 .project-card--vignette .project-card__media::after,
 .project-card--shade .project-card__media::after,
