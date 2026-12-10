@@ -92,12 +92,12 @@ const SERVICES = [
     description: `Fashion styling de ${NAME} en CDMX: editoriales y campañas para Harper’s Bazaar México, MEOW Magazine, Coca-Cola y KFC.`,
     heading: 'Estilismo de Moda',
     thumbs: [
-      ['coca-cola-alina', '/assets/img/proyectos/coca-cola-alina-a24a90.webp'],
+      ['coca-cola-alina', '/assets/img/proyectos/coca-cola-alina-c9f550.webp'],
       ['harpers-mx', '/assets/img/proyectos/harpers-mx-fe2cdf.webp'],
       ['mabel-meow', '/assets/img/proyectos/mabel-meow-f460ee.webp'],
       ['crocs-meow', '/assets/img/proyectos/crocs-meow-a01089.webp'],
       ['basicos-de-mexico-2026', '/assets/img/proyectos/basicos-de-mexico-2026-0f5743.webp'],
-      ['kfc-alina', '/assets/img/proyectos/kfc-alina-aaf5e2.webp']
+      ['kfc-alina', '/assets/img/proyectos/kfc-alina-f8b30e.webp']
     ],
     intro: [
       'Como <strong>Estilista de Moda</strong>, Edna elige cada prenda, textura y accesorio para que la ropa diga lo que la imagen necesita contar.',

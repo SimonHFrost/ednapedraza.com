@@ -18,11 +18,17 @@
 /* Figma "Hero": 1440 × 900. The photo fills it (FILL, centred); the name
    (vector 99:4227) is 804 × 129 at 318, 20; the cut-out copy of the photo
    (heroImage 1:16) covers x 732 to the right edge and comes in front of
-   the name; the ribbon is the bottom 46px. */
+   the name; the ribbon is the bottom 46px.
+   Never taller than the screen, so the ribbon is always on the first
+   screen (Figma comment): on a shorter screen the photo loses a strip at
+   the top and bottom (still centred) and everything else stays put. */
 .home-hero {
   container-type: inline-size;
   position: relative;
+  width: 100%; /* so max-height crops the height, not the width */
   aspect-ratio: 1440 / 900;
+  max-height: max(100vh, 320px);
+  max-height: max(100svh, 320px);
   overflow: hidden;
   background: var(--white);
 }
@@ -292,11 +298,13 @@ img.stage__layer { max-width: none; }
    16.5, 82, ribbon 42 at the bottom), logos 130 tall, stage 390 × 700,
    no services ribbon, projects header 154 tall. */
 @media (max-width: 767.98px) {
-  .home-hero { aspect-ratio: auto; height: 812px; }
-  .home-hero__photo img { height: 800px; }
+  /* Shorter screens: the 800px photo stays the same size and loses a
+     strip at the top and bottom; the name stays 82px from the top. */
+  .home-hero { aspect-ratio: auto; height: 812px; max-height: max(100vh, 480px); max-height: max(100svh, 480px); }
+  .home-hero__photo img { top: calc(50% - 406px); bottom: auto; height: 800px; }
   .home-hero__cutout { display: none; }
   .hero-shoe {
-    top: 400px;
+    top: calc(50% - 6px);
     left: 50%;
     width: max(100%, 600px);
     aspect-ratio: 1080 / 1440;
