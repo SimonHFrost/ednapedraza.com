@@ -209,6 +209,7 @@ export const EN = {
   'Galería de imágenes de Edna Pedraza: editoriales, campañas y bodegones de varios proyectos de dirección creativa, estilismo de moda y dirección de arte para MEOW Magazine, Vogue, GQ y más.':
     'Image gallery by Edna Pedraza: editorials, campaigns and still lifes from creative direction, fashion styling and art direction projects for MEOW Magazine, Vogue, GQ and more.',
   'Galería de Imágenes': 'Image Gallery',
+  'Galería': 'Gallery',
   'Galería de imágenes': 'Image gallery',
   'Varios Proyectos': 'Various Projects',
   'Fotografías': 'Photographs',

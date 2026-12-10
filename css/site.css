@@ -314,6 +314,11 @@ main:focus { outline: none; }
 .site-nav__link:focus-visible .site-nav__label { outline: 1px solid var(--blue); border-color: var(--blue); }
 .site-nav__logo { display: none; }
 .site-head__toggle { display: none; }
+/* Galería is only in the phone menu (designer's comment 2026-12-10); the
+   desktop Nav keeps its three folders. */
+@media (min-width: 768px) {
+  .site-nav__item--phone { display: none; }
+}
 
 /* 7. Mobile nav (Figma "Mobile Nav" 92:2753) ------------------------------- */
 
