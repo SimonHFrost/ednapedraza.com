@@ -166,7 +166,6 @@
   object-fit: cover;
   transition: transform .6s cubic-bezier(.2, .7, .2, 1);
 }
-.svc__project:hover .svc__thumb img,
 .svc__project:focus-visible .svc__thumb img { transform: scale(1.03); }
 .svc__project:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; }
 .svc__label {
@@ -177,7 +176,13 @@
   text-transform: uppercase;
   transition: color .15s ease;
 }
-.svc__project:hover .svc__label { color: var(--pink-300); }
+/* The label turns pink only while the pointer is on it, not on the photo
+   (designer's comment 2026-12-10); the photo still zooms on hover
+   anywhere on the link. */
+@media (hover: hover) {
+  .svc__project:hover .svc__thumb img { transform: scale(1.03); }
+  .svc__label:hover { color: var(--pink-300); }
+}
 
 /* Without JavaScript every panel shows, open, and the rows are dropped. */
 .no-js .svc__panel[hidden] { display: block; }

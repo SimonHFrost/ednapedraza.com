@@ -522,15 +522,21 @@ main:focus { outline: none; }
   object-fit: cover;
   transition: transform .8s cubic-bezier(.2, .7, .2, 1);
 }
-.project-card:hover .project-card__media > img,
-.project-card:hover .project-card__media > video,
 .project-card:focus-visible .project-card__media > img,
 .project-card:focus-visible .project-card__media > video { transform: scale(1.03); }
 .project-card:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
-/* Hover: title and role turn secondary pink (designer's comment 2026-12-08). */
+/* Title and role turn secondary pink only while the pointer is on them,
+   not on the photo (designer's comments 2026-12-08 and 2026-12-10). The
+   whole card stays one link, and the photo still zooms on hover anywhere
+   on the card. Hover only on devices that hover, so nothing sticks after
+   a tap. */
 .project-card__info { transition: color .15s ease; }
-.project-card:hover .project-card__info,
 .project-card:focus-visible .project-card__info { color: var(--pink); }
+@media (hover: hover) {
+  .project-card:hover .project-card__media > img,
+  .project-card:hover .project-card__media > video { transform: scale(1.03); }
+  .project-card__info:has(> :hover) { color: var(--pink); }
+}
 /* Figma gradient fills over the photo. */
 .project-card--vignette .project-card__media::after,
 .project-card--shade .project-card__media::after,
