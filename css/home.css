@@ -104,6 +104,10 @@
   position: relative;
   height: calc(900 * var(--u));
   overflow: hidden;
+  /* clip, not just hide: some layers reach past the edges (and the
+     footballs roam up to them), and a hidden box can still be scrolled
+     sideways, e.g. by focusing an arrow on a phone (it slid 70px). */
+  overflow: clip;
 }
 .stage__states,
 .stage__state { position: absolute; inset: 0; }
@@ -183,6 +187,23 @@ img.stage__layer { max-width: none; }
   75% { translate: calc(var(--fx) * .5 * var(--u)) calc(var(--fy) * var(--u)); rotate: calc(var(--fr) * -.5); }
 }
 .stage__decor.is-floating { animation: stage-float var(--fd, 7s) ease-in-out infinite; }
+
+/* Footballs as a game (js/home.js ballGame, designer's comment
+   2026-12-10): above the photo and the names, under "Ver proyectos" and
+   the arrows so those always take the click. Only the round ball takes
+   the pointer, and only while the game is on (not with reduced motion). */
+.js .stage__state.is-current .stage__layer.stage__ball { z-index: 5; }
+.stage__ball.is-playable {
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage__ball.is-dragging { cursor: grabbing; }
 
 /* Flowers: very slow "breathing" once they have bloomed. */
 @keyframes stage-breathe {

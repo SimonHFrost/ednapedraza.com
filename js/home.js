@@ -20,8 +20,16 @@
  *   until the next screen's pictures are decoded. Reduced motion starts
  *   paused. Only the two arrows show under the photo (designer's comment
  *   2026-12-10); the pause and bubble-sound buttons are off in CONFIG.
- * - Footballs float, flowers breathe (CSS animations), both with a light
- *   mouse parallax; bubbles drift, sway, dodge the cursor and pop.
+ * - Flowers breathe (CSS animation) with a light mouse parallax; bubbles
+ *   drift, sway, dodge the cursor and pop.
+ * - Footballs (designer's comment 2026-12-10): idle they float (CSS
+ *   animation, no parallax any more); near the cursor they run away, can
+ *   be kicked (click / tap) and thrown (drag and release), bounce off the
+ *   stage edges and each other, and glide home after 8s (5s on touch).
+ *   See ballGame() and CONFIG.balls. Feel: "more playful" = higher
+ *   fleeStrength, maxSpeed, kickStrength and bounce, lower friction;
+ *   "calmer" = the opposite, a smaller chaseRadius and a shorter
+ *   returnDelay. roam: 'limited' with roamInset keeps them off the edges.
  * Everything that is tuned lives in CONFIG. Screens, lines, photos and
  * decorations are found from the markup (data-anim, .stage__media,
  * data-bubbles), so another screen needs only markup.
@@ -79,6 +87,41 @@
     loop: true,
     respectReducedMotion: true,
     reducedFadeDuration: 300,
+    // Footballs (screen 2): the game. Distances and speeds in desktop Figma
+    // px (phones scale them to their 390 frame). See the notes at the end
+    // of this file's header for "more playful" / "calmer".
+    balls: {
+      enabled: true,
+      roam: 'stage',              // 'stage' = the whole screen; 'limited' = keep roamInset clear at the edges
+      roamInset: 0,
+      chaseRadius: 170,           // from the ball's edge, where the cursor scares it
+      fleeStrength: 5200,         // px/s² with the cursor right on it
+      fleeCurve: 1.5,             // > 1: gentle at the edge of the radius, strong up close
+      maxSpeed: 1600,             // px/s
+      friction: 1.15,             // per second: higher stops sooner
+      bounce: .7,                 // speed kept off the edges (0-1)
+      edgeGrip: .96,              // sideways speed kept when touching an edge
+      ballBounce: true,           // the two balls bounce off each other
+      ballRestitution: .8,
+      rolling: 1,                 // spin per distance rolled (1 = a real roll)
+      squash: .14,                // most squash on a hard bounce
+      squashSpring: 260,
+      squashDamping: 16,
+      kickStrength: 1100,         // px/s a click or tap adds
+      throwStrength: 1,           // × the pointer's speed when let go
+      maxThrow: 2600,
+      dragThreshold: 6,           // screen px before a press becomes a drag
+      returnDelay: 8000,          // ms without interaction, then home
+      returnDelayTouch: 5000,     // after a tap or throw on touch screens
+      returnSpeed: 1.4,           // per second (glide home)
+      escapeTime: 600,            // ms a cornered ball keeps breaking out
+      restSpeed: 60,              // below this a ball counts as resting
+      controlPush: 900,           // px/s² nudging a resting ball off a button
+      thudSpeed: 250,             // softest hit that makes a sound
+      maxFrame: .05,              // longest step in s (no jumps after a tab switch)
+      sound: false,               // soft "thud" (Web Audio); no visible toggle
+      touch: 'kick-throw'         // 'kick-throw' or 'off' (no interaction on touch)
+    },
     // Bubbles (screen 1).
     bubbles: {
       speed: 26,                  // Figma px a second (big ones go slower)
@@ -304,6 +347,7 @@
         stop(state.back);
         play(state.back, [fromBack, { opacity: '1' }], { duration: 200 });
       }
+      if (state.balls) state.balls.stop();
       state.pops.forEach(function (d) {
         var from = snap(d.el, DECOR_PROPS);
         stop(d.el);
@@ -341,6 +385,7 @@
       if (state.back) stop(state.back);
       state.pops.concat(state.blooms).forEach(function (d) { stop(d.el); d.el.classList.remove('is-floating', 'is-idle'); });
       if (state.bubbles) stop(state.bubbles.box);
+      if (state.balls) state.balls.reset();
     }
 
     function arrive(state, dir, gen) {
@@ -370,6 +415,7 @@
         anims.push(play(state.mediaImg, [fromImg, { translate: '0 0' }], { duration: CONFIG.mediaDuration }));
       }
       var landed = wasVisible ? 200 : CONFIG.mediaDuration;
+      if (state.balls) state.balls.reset();
       state.pops.forEach(function (d, i) {
         var from = snap(d.el, DECOR_PROPS);
         var start = wasVisible ? from : { scale: String(CONFIG.popFrom), opacity: '0', rotate: '0deg', translate: '0px 0px' };
@@ -384,6 +430,7 @@
           if (!a || state.leaveGen !== -1 || !state.el.classList.contains('is-current')) return;
           stop(d.el);
           if (!reduced()) d.el.classList.add('is-floating');
+          if (state.balls) state.balls.ready(d.el);
         });
       });
       state.blooms.forEach(function (d, i) {
@@ -495,6 +542,8 @@
     var gesture = null;
     stage.addEventListener('wheel', function (event) {
       if (!CONFIG.wheel || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      var balls = states[current].balls;
+      if (balls && balls.dragging()) return;
       var now = performance.now();
       var dir = event.deltaY > 0 ? 1 : -1;
       if (!gesture || now - gesture.t > 220 || gesture.dir !== dir) {
@@ -512,6 +561,8 @@
     // Touch: a sideways swipe (the page keeps scrolling up and down).
     var touch = null;
     stage.addEventListener('touchstart', function (event) {
+      // A drag or tap on a football is the game's, not a swipe.
+      if (event.target.closest && event.target.closest('.stage__ball.is-playable')) { touch = null; return; }
       touch = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
     }, { passive: true });
     stage.addEventListener('touchend', function (event) {
@@ -531,7 +582,8 @@
     var inView = false;
 
     function canPlay() {
-      return !userPaused && !settling && !hovering && !keyboardInside && inView && !document.hidden;
+      var balls = states[current].balls;
+      return !userPaused && !settling && !hovering && !keyboardInside && inView && !document.hidden && !(balls && balls.busy());
     }
     function schedule() {
       clearTimeout(timer);
@@ -584,6 +636,7 @@
       pointer.py = event.clientY - r.top;
       pointer.inside = true;
       wakeParallax();
+      if (states[current].balls) states[current].balls.poke();
       if (!CONFIG.pauseOnHover) return;
       var over = within(states[current].media, event.clientX, event.clientY) || within(controls, event.clientX, event.clientY);
       if (over !== hovering) { hovering = over; schedule(); }
@@ -591,6 +644,7 @@
     stage.addEventListener('pointerleave', function () {
       pointer.inside = false;
       wakeParallax();
+      if (states[current].balls) states[current].balls.poke();
       if (hovering) { hovering = false; schedule(); }
     });
     // Keyboard focus inside (not a mouse click on an arrow).
@@ -604,7 +658,10 @@
     function setRunning() {
       var on = inView && !document.hidden;
       stage.classList.toggle('is-paused', !on);
-      states.forEach(function (state) { if (state.bubbles) state.bubbles.pause(!on); });
+      states.forEach(function (state) {
+        if (state.bubbles) state.bubbles.pause(!on);
+        if (state.balls) state.balls.pause(!on);
+      });
       schedule();
     }
     document.addEventListener('visibilitychange', setRunning);
@@ -630,7 +687,7 @@
       par.x += (tx - par.x) * .12;
       par.y += (ty - par.y) * .12;
       var state = states[current];
-      state.pops.forEach(function (d) { move(d, CONFIG.parallaxStrength); });
+      if (!state.balls) state.pops.forEach(function (d) { move(d, CONFIG.parallaxStrength); });
       state.blooms.forEach(function (d) { move(d, CONFIG.flowerParallaxStrength); });
       function move(d, strength) {
         d.el.style.transform = 'translate3d(' + (par.x * strength * d.depth).toFixed(2) + 'px,' + (par.y * strength * d.depth).toFixed(2) + 'px,0)';
@@ -651,6 +708,10 @@
     states.forEach(function (state) {
       if (!state.bubbleImg) return;
       state.bubbles = bubbleField(stage, state, u, pointer, function () { return soundOn; });
+    });
+    states.forEach(function (state) {
+      if (!state.pops.length || !CONFIG.balls.enabled || !animated) return;
+      state.balls = ballGame(stage, state, u, pointer, { onBusy: schedule });
     });
     if (CONFIG.soundButton && states.some(function (state) { return state.bubbles; })) {
       soundButton = document.createElement('button');
@@ -678,6 +739,7 @@
 
     reduceMotion.addEventListener && reduceMotion.addEventListener('change', function () {
       if (reduced()) { userPaused = true; updatePause(); }
+      states.forEach(function (state) { if (state.balls) state.balls.refresh(); });
       states.forEach(function (state) {
         state.pops.forEach(function (d) { d.el.classList.toggle('is-floating', !reduced() && state === states[current]); });
         state.blooms.forEach(function (d) { d.el.classList.toggle('is-idle', !reduced() && state === states[current]); });
@@ -939,6 +1001,456 @@
       start: function () { active = true; run(); },
       stop: function () { active = false; cancelAnimationFrame(raf); raf = 0; },
       pause: function (off) { paused = off; if (off) { cancelAnimationFrame(raf); raf = 0; } else run(); }
+    };
+  }
+
+  /* ---------------------------------------------------------- footballs */
+
+  /**
+   * The footballs of screen 2 as a small game (designer's comment
+   * 2026-12-10). Idle, each ball keeps the CSS float. Near the cursor it
+   * runs away, rolls with momentum and friction, bounces softly off the
+   * stage edges and the other ball (with a little squash), and slides out
+   * of corners. Click to kick, drag and release to throw (mouse, touch and
+   * pen share the same pointer code; no chase on touch). After a quiet
+   * spell it glides home and floats again. Positions are in Figma px of
+   * the current layout (1440 × 900, phones 390 × 700), so a resize only
+   * changes the scale. One requestAnimationFrame loop, only while screen 2
+   * is showing, on screen, the tab visible and a ball is moving.
+   */
+  function ballGame(stage, state, u, pointer, hooks) {
+    var C = CONFIG.balls;
+    var balls = [];
+    var raf = 0;
+    var last = 0;
+    var enabled = false;       // screen 2 is showing and the balls are in
+    var paused = false;        // tab hidden or stage off screen
+    var k = 1;                 // screen px per Figma px (cached)
+    var layoutPhone = null;
+    var controls = [];         // "Ver proyectos" and the arrows, Figma px
+    var busy = false;
+    var audio = null;
+
+    function W() { return phone.matches ? 390 : 1440; }
+    function H() { return phone.matches ? 700 : 900; }
+    function sc() { return W() / 1440; }   // tuning values are desktop Figma px
+    function touchy(event) { return event.pointerType !== 'mouse'; }
+
+    state.pops.forEach(function (d) {
+      var el = d.el;
+      el.classList.add('stage__ball');
+      el.setAttribute('draggable', 'false');
+      var b = { el: el, mode: 'idle', ready: false, x: 0, y: 0, vx: 0, vy: 0, angle: 0, spin: 0, sq: 0, sqv: 0, axis: 0, touched: 0, drag: null };
+      balls.push(b);
+      el.addEventListener('pointerdown', function (event) { press(b, event); });
+      el.addEventListener('pointermove', function (event) { dragMove(b, event); });
+      el.addEventListener('pointerup', function (event) { release(b, event, false); });
+      el.addEventListener('pointercancel', function (event) { release(b, event, true); });
+      el.addEventListener('dragstart', function (event) { event.preventDefault(); });
+    });
+
+    /* ---- measures, read outside the loop */
+    function home(b) {
+      var s = b.el.style;
+      var p = phone.matches ? 'm' : '';
+      function v(name) { return parseFloat(s.getPropertyValue('--' + p + name)); }
+      var w = v('w'), h = v('h');
+      b.hx = v('x') + w / 2;
+      b.hy = v('y') + h / 2;
+      b.r = Math.min(w, h) / 2;
+      b.m = b.r * b.r;
+    }
+    function measure() {
+      k = u();
+      if (layoutPhone !== phone.matches) {
+        layoutPhone = phone.matches;
+        balls.forEach(function (b) { home(b); goHome(b); });
+      }
+      var box = stage.getBoundingClientRect();
+      controls = [state.el.querySelector('.stage__link'), stage.querySelector('.stage__controls')]
+        .filter(Boolean).map(function (el) {
+          var r = el.getBoundingClientRect();
+          return { l: (r.left - box.left) / k, t: (r.top - box.top) / k, r: (r.right - box.left) / k, b: (r.bottom - box.top) / k };
+        });
+      balls.forEach(function (b) { if (b.mode !== 'idle') { clampIn(b); render(b); } });
+    }
+    function bounds(b) {
+      var inset = C.roam === 'limited' ? C.roamInset * sc() : 0;
+      return { l: inset + b.r, t: inset + b.r, r: W() - inset - b.r, b: H() - inset - b.r };
+    }
+    function clampIn(b) {
+      var B = bounds(b);
+      b.x = Math.min(B.r, Math.max(B.l, b.x));
+      b.y = Math.min(B.b, Math.max(B.t, b.y));
+    }
+
+    /* ---- states of one ball: idle (CSS float) -> free (physics) -> home */
+    function playable() { return enabled && !reduced(); }
+    function setPlayable() {
+      balls.forEach(function (b) { b.el.classList.toggle('is-playable', playable() && b.ready); });
+    }
+    function activate(b) {
+      if (b.mode !== 'idle') return;
+      // Take over from the float exactly where it is, so nothing jumps.
+      var cs = getComputedStyle(b.el);
+      var t = cs.translate && cs.translate !== 'none' ? cs.translate.split(' ').map(parseFloat) : [0, 0];
+      var rot = cs.rotate && cs.rotate !== 'none' ? parseFloat(cs.rotate) || 0 : 0;
+      b.x = b.hx + (t[0] || 0) / k;
+      b.y = b.hy + (t[1] || 0) / k;
+      b.angle = rot;
+      b.vx = b.vy = b.sq = b.sqv = 0;
+      b.el.classList.remove('is-floating');
+      b.el.style.willChange = 'transform';
+      b.mode = 'free';
+      b.touched = performance.now();
+      render(b);
+      wake();
+    }
+    function goHome(b) {
+      b.mode = 'idle';
+      b.x = b.hx; b.y = b.hy;
+      b.vx = b.vy = b.sq = b.sqv = 0;
+      b.angle = 0;
+      b.drag = null;
+      b.el.classList.remove('is-dragging');
+      b.el.style.transform = '';
+      b.el.style.willChange = '';
+    }
+    function settle(b) {
+      goHome(b);
+      if (enabled && !reduced()) b.el.classList.add('is-floating');
+    }
+
+    /* ---- pointer: kick (click / tap) and throw (drag and release) */
+    function press(b, event) {
+      if (!playable() || !b.ready || event.button > 0) return;
+      if (touchy(event) && C.touch === 'off') return;
+      event.preventDefault();
+      event.stopPropagation();
+      activate(b);
+      b.touch = touchy(event);
+      try { b.el.setPointerCapture(event.pointerId); } catch (e) {}
+      var p = toStage(event);
+      b.drag = { id: event.pointerId, sx: event.clientX, sy: event.clientY, px: p.x, py: p.y, ox: b.x - p.x, oy: b.y - p.y, moved: false, samples: [{ x: p.x, y: p.y, t: event.timeStamp }] };
+      b.touched = performance.now();
+      setBusy();
+    }
+    function dragMove(b, event) {
+      var d = b.drag;
+      if (!d || d.id !== event.pointerId) return;
+      event.stopPropagation();
+      var p = toStage(event);
+      if (!d.moved && Math.hypot(event.clientX - d.sx, event.clientY - d.sy) >= C.dragThreshold) {
+        d.moved = true;
+        b.el.classList.add('is-dragging');
+      }
+      d.px = p.x; d.py = p.y;
+      d.samples.push({ x: p.x, y: p.y, t: event.timeStamp });
+      while (d.samples.length > 2 && event.timeStamp - d.samples[0].t > 100) d.samples.shift();
+      b.touched = performance.now();
+      wake();
+    }
+    function release(b, event, cancelled) {
+      var d = b.drag;
+      if (!d || d.id !== event.pointerId) return;
+      event.stopPropagation();
+      b.drag = null;
+      b.el.classList.remove('is-dragging');
+      var S = sc();
+      if (!cancelled && !d.moved) {
+        // Kick: away from where it was pressed (up if dead centre).
+        var dx = b.x - d.px, dy = b.y - d.py;
+        var len = Math.hypot(dx, dy);
+        if (len < b.r * .15) { dx = rand(-.4, .4); dy = -1; len = Math.hypot(dx, dy); }
+        b.vx += dx / len * C.kickStrength * S;
+        b.vy += dy / len * C.kickStrength * S;
+        squash(b, Math.atan2(dy, dx), C.squash * .8);
+        thud(.7);
+      } else if (!cancelled) {
+        // Throw with the pointer's speed over the last ~100ms.
+        var s = d.samples;
+        var a = s[0], z = s[s.length - 1];
+        var dt = Math.max(16, z.t - a.t) / 1000;
+        var vx = (z.x - a.x) / dt * C.throwStrength, vy = (z.y - a.y) / dt * C.throwStrength;
+        var v = Math.hypot(vx, vy), max = C.maxThrow * S;
+        if (v > max) { vx *= max / v; vy *= max / v; }
+        if (event.timeStamp - z.t > 80) vx = vy = 0;     // held still before letting go
+        b.vx = vx; b.vy = vy;
+      }
+      b.touched = performance.now();
+      setBusy();
+      wake();
+    }
+    function toStage(event) {
+      var box = stage.getBoundingClientRect();
+      return { x: (event.clientX - box.left) / k, y: (event.clientY - box.top) / k };
+    }
+
+    /* ---- physics */
+    function squash(b, normalAngle, amount) {
+      b.axis = normalAngle;
+      b.sqv += amount * C.squashSpring * .12;
+    }
+
+    function chasing(b) {
+      // The cursor near this ball (mouse only; no chase on touch).
+      if (!pointer.inside || pointer.px == null || !finePointer.matches || b.drag) return null;
+      var px = pointer.px / k, py = pointer.py / k;
+      var dx = b.x - px, dy = b.y - py;
+      var dist = Math.hypot(dx, dy);
+      var reach = C.chaseRadius * sc() + b.r;
+      if (dist >= reach) return null;
+      if (dist < .5) { dx = rand(-1, 1); dy = rand(-1, 1); dist = Math.hypot(dx, dy); }
+      var f = C.fleeStrength * sc() * Math.pow(1 - dist / reach, C.fleeCurve);
+      return { x: dx / dist * f, y: dy / dist * f };
+    }
+
+    function step(b, h, now, S) {
+      if (b.mode === 'home') {
+        // Glide back to the design position and an upright spin.
+        var e = 1 - Math.exp(-C.returnSpeed * h);
+        var turn = Math.round(b.angle / 360) * 360;
+        b.x += (b.hx - b.x) * e;
+        b.y += (b.hy - b.y) * e;
+        b.angle += (turn - b.angle) * e;
+        b.vx = b.vy = 0;
+      } else if (b.drag) {
+        var B0 = bounds(b);
+        var tx = Math.min(B0.r, Math.max(B0.l, b.drag.px + b.drag.ox));
+        var ty = Math.min(B0.b, Math.max(B0.t, b.drag.py + b.drag.oy));
+        var nvx = (tx - b.x) / h, nvy = (ty - b.y) / h;
+        b.x = tx; b.y = ty;
+        b.vx = nvx; b.vy = nvy;
+      } else {
+        var ax = 0, ay = 0;
+        var B = bounds(b);
+        var f = chasing(b);
+        if (f) {
+          b.touched = now;
+          b.touch = false;
+          // Against an edge, turn the push into a slide along it; in a
+          // corner, break out along the edge that passes the cursor at
+          // the greater distance, and keep going that way for a moment,
+          // so a cornered ball always gets out.
+          var edges = [];
+          if (b.x <= B.l + 1) edges.push([1, 0]);
+          if (b.x >= B.r - 1) edges.push([-1, 0]);
+          if (b.y <= B.t + 1) edges.push([0, 1]);
+          if (b.y >= B.b - 1) edges.push([0, -1]);
+          var pushing = edges.filter(function (n) { return f.x * n[0] + f.y * n[1] < 0; });
+          var mag = Math.hypot(f.x, f.y);
+          if (pushing.length >= 2 && !(b.escape && now < b.escape.until)) {
+            var px = pointer.px / k - b.x, py = pointer.py / k - b.y;
+            var n1 = pushing[0], n2 = pushing[1];
+            var off1 = px * n1[0] + py * n1[1], off2 = px * n2[0] + py * n2[1];
+            var out = Math.abs(off1 - off2) < 1 ? (Math.random() < .5 ? n1 : n2) : (off1 > off2 ? n2 : n1);
+            b.escape = { x: out[0], y: out[1], until: now + C.escapeTime };
+          }
+          if (b.escape && now < b.escape.until) {
+            var e = Math.max(mag, C.fleeStrength * S * .6);
+            f = { x: b.escape.x * e, y: b.escape.y * e };
+          } else {
+            pushing.forEach(function (n) {
+              var into = f.x * n[0] + f.y * n[1];
+              var tdir = [-n[1], n[0]];
+              var along = f.x * tdir[0] + f.y * tdir[1];
+              var room = tdir[0] ? (tdir[0] > 0 ? B.r - b.x : b.x - B.l) : (tdir[1] > 0 ? B.b - b.y : b.y - B.t);
+              var sign = Math.abs(along) > Math.abs(into) * .2 ? Math.sign(along) : (room > 2 * b.r ? 1 : -1);
+              f.x += -into * n[0] + Math.abs(into) * sign * tdir[0];
+              f.y += -into * n[1] + Math.abs(into) * sign * tdir[1];
+            });
+          }
+          ax += f.x; ay += f.y;
+        }
+        var speed = Math.hypot(b.vx, b.vy);
+        if (speed < C.restSpeed * S) {
+          // Resting on "Ver proyectos" or the arrows: nudge it off.
+          controls.forEach(function (c) {
+            var nx = Math.max(c.l, Math.min(b.x, c.r)), ny = Math.max(c.t, Math.min(b.y, c.b));
+            var dx = b.x - nx, dy = b.y - ny, d = Math.hypot(dx, dy);
+            if (d >= b.r) return;
+            if (d < .5) { dx = b.x - (c.l + c.r) / 2; dy = b.y - (c.t + c.b) / 2; d = Math.hypot(dx, dy) || 1; }
+            ax += dx / d * C.controlPush * S;
+            ay += dy / d * C.controlPush * S;
+          });
+        }
+        b.vx += ax * h; b.vy += ay * h;
+        var drag = Math.exp(-C.friction * h);
+        b.vx *= drag; b.vy *= drag;
+        speed = Math.hypot(b.vx, b.vy);
+        var max = C.maxSpeed * S;
+        if (speed > max) { b.vx *= max / speed; b.vy *= max / speed; }
+        b.x += b.vx * h; b.y += b.vy * h;
+        wall(b, B, S);
+      }
+      // Roll: spin follows the distance travelled.
+      var v = Math.hypot(b.vx, b.vy);
+      if (b.mode !== 'home') {
+        var dir = Math.abs(b.vx) >= Math.abs(b.vy) * .3 ? Math.sign(b.vx) : Math.sign(b.vy);
+        b.angle += dir * v * h / b.r * C.rolling * 180 / Math.PI;
+      }
+      // Squash: a damped spring back to round.
+      b.sqv += (-C.squashSpring * b.sq - C.squashDamping * b.sqv) * h;
+      b.sq += b.sqv * h;
+    }
+
+    function wall(b, B, S) {
+      var hit = 0;
+      if (b.x < B.l) { b.x = B.l; if (b.vx < 0) { hit = -b.vx; b.vx = -b.vx * C.bounce; b.vy *= C.edgeGrip; squash(b, 0, Math.min(C.squash, hit / (C.maxSpeed * S) * C.squash * 1.6)); } }
+      else if (b.x > B.r) { b.x = B.r; if (b.vx > 0) { hit = b.vx; b.vx = -b.vx * C.bounce; b.vy *= C.edgeGrip; squash(b, Math.PI, Math.min(C.squash, hit / (C.maxSpeed * S) * C.squash * 1.6)); } }
+      if (b.y < B.t) { b.y = B.t; if (b.vy < 0) { hit = Math.max(hit, -b.vy); b.vy = -b.vy * C.bounce; b.vx *= C.edgeGrip; squash(b, Math.PI / 2, Math.min(C.squash, -b.vy / C.bounce / (C.maxSpeed * S) * C.squash * 1.6)); } }
+      else if (b.y > B.b) { b.y = B.b; if (b.vy > 0) { hit = Math.max(hit, b.vy); b.vy = -b.vy * C.bounce; b.vx *= C.edgeGrip; squash(b, -Math.PI / 2, Math.min(C.squash, -b.vy / C.bounce / (C.maxSpeed * S) * C.squash * 1.6)); } }
+      if (hit > C.thudSpeed * S) thud(Math.min(1, hit / (C.maxSpeed * S)));
+    }
+
+    function collide(a, b, S) {
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var d = Math.hypot(dx, dy);
+      var min = a.r + b.r;
+      if (d >= min) return;
+      if (a.mode === 'idle') activate(a);
+      if (b.mode === 'idle') activate(b);
+      if (d < .01) { dx = 1; dy = 0; d = 1; }
+      var nx = dx / d, ny = dy / d;
+      // A held ball doesn't give way.
+      var ia = a.drag ? 0 : 1 / a.m, ib = b.drag ? 0 : 1 / b.m;
+      if (!ia && !ib) return;
+      var over = min - d;
+      a.x -= nx * over * ia / (ia + ib); a.y -= ny * over * ia / (ia + ib);
+      b.x += nx * over * ib / (ia + ib); b.y += ny * over * ib / (ia + ib);
+      var rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (rel >= 0) return;
+      var j = -(1 + C.ballRestitution) * rel / (ia + ib);
+      a.vx -= j * ia * nx; a.vy -= j * ia * ny;
+      b.vx += j * ib * nx; b.vy += j * ib * ny;
+      var amount = Math.min(C.squash, -rel / (C.maxSpeed * S) * C.squash * 1.6);
+      squash(a, Math.atan2(ny, nx), amount);
+      squash(b, Math.atan2(-ny, -nx), amount);
+      a.touched = b.touched = Math.max(a.touched, b.touched);
+      if (-rel > C.thudSpeed * S) thud(Math.min(1, -rel / (C.maxSpeed * S)));
+    }
+
+    function render(b) {
+      var s = Math.max(-.4, Math.min(.4, b.sq));
+      var ax = (b.axis * 180 / Math.PI).toFixed(1);
+      b.el.style.transform =
+        'translate3d(' + ((b.x - b.hx) * k).toFixed(2) + 'px,' + ((b.y - b.hy) * k).toFixed(2) + 'px,0)' +
+        ' rotate(' + ax + 'deg) scale(' + (1 - s).toFixed(4) + ',' + (1 + s * .6).toFixed(4) + ') rotate(' + (-ax) + 'deg)' +
+        ' rotate(' + (b.angle % 360).toFixed(2) + 'deg)';
+    }
+
+    function tick(t) {
+      raf = 0;
+      if (!enabled || paused) return;
+      var dt = Math.min(C.maxFrame, last ? (t - last) / 1000 : 1 / 60);
+      if (dt <= 0) { raf = requestAnimationFrame(tick); return; }
+      last = t;
+      var now = performance.now();
+      var S = sc();
+      // Idle balls only wake when the cursor comes close.
+      balls.forEach(function (b) { if (b.mode === 'idle' && b.ready && chasing(b)) activate(b); });
+      var n = Math.max(1, Math.ceil(dt / (1 / 120)));
+      var h = dt / n;
+      for (var i = 0; i < n; i++) {
+        balls.forEach(function (b) { if (b.mode !== 'idle') step(b, h, now, S); });
+        if (C.ballBounce) {
+          for (var a = 0; a < balls.length; a++) {
+            for (var c = a + 1; c < balls.length; c++) {
+              if (balls[a].mode !== 'idle' || balls[c].mode !== 'idle') collide(balls[a], balls[c], S);
+            }
+          }
+        }
+      }
+      var moving = false;
+      balls.forEach(function (b) {
+        if (b.mode === 'idle') return;
+        var delay = b.touch ? C.returnDelayTouch : C.returnDelay;
+        if (b.mode === 'free' && !b.drag && now - b.touched > delay) b.mode = 'home';
+        if (b.mode === 'home' && (b.drag || chasing(b))) b.mode = 'free';
+        if (b.mode === 'home' && Math.abs(b.x - b.hx) < .3 && Math.abs(b.y - b.hy) < .3 &&
+            Math.abs(b.angle - Math.round(b.angle / 360) * 360) < .3 && Math.abs(b.sq) < .002) {
+          settle(b);
+          return;
+        }
+        render(b);
+        moving = true;
+      });
+      setBusy();
+      if (moving && !raf) raf = requestAnimationFrame(tick);
+    }
+
+    function wake() {
+      if (!raf && enabled && !paused) { last = 0; raf = requestAnimationFrame(tick); }
+    }
+
+    function setBusy() {
+      var now = balls.some(function (b) { return b.drag || (b.mode !== 'idle' && chasing(b)); });
+      if (now !== busy) { busy = now; hooks.onBusy(); }
+    }
+
+    // A short soft "thud" made on the fly (off unless CONFIG.balls.sound).
+    function thud(level) {
+      if (!C.sound) return;
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audio = audio || new Ctx();
+      if (audio.state === 'suspended') audio.resume();
+      var t = audio.currentTime;
+      var vol = .05 + .15 * level;
+      var osc = audio.createOscillator();
+      var gain = audio.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150 * rand(.9, 1.1), t);
+      osc.frequency.exponentialRampToValueAtTime(55, t + .12);
+      gain.gain.setValueAtTime(.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + .006);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + .16);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + .17);
+    }
+
+    window.addEventListener('resize', function () { if (enabled) measure(); });
+    balls.forEach(function (b) { home(b); });
+    layoutPhone = phone.matches;
+
+    return {
+      /** A ball has popped in: it can be played with. */
+      ready: function (el) {
+        balls.forEach(function (b) { if (b.el === el) b.ready = true; });
+        if (!enabled) { enabled = true; measure(); }
+        setPlayable();
+      },
+      /** Leaving screen 2: everything stops where it is (the exit fades it). */
+      stop: function () {
+        enabled = false;
+        cancelAnimationFrame(raf); raf = 0;
+        balls.forEach(function (b) { b.ready = false; if (b.drag) { try { b.el.releasePointerCapture(b.drag.id); } catch (e) {} b.drag = null; } b.el.classList.remove('is-dragging'); });
+        setPlayable();
+        if (busy) { busy = false; hooks.onBusy(); }
+      },
+      /** Back to the design positions (the next visit pops in from there). */
+      reset: function () {
+        this.stop();
+        balls.forEach(goHome);
+      },
+      pause: function (off) {
+        paused = off;
+        if (off) { cancelAnimationFrame(raf); raf = 0; } else if (balls.some(function (b) { return b.mode !== 'idle'; })) wake();
+      },
+      /** The cursor moved over the stage: wake up if it is near a ball. */
+      poke: function () {
+        if (!playable() || paused) return;
+        if (raf) return;
+        if (balls.some(function (b) { return b.mode !== 'idle' || (b.ready && chasing(b)); })) wake();
+        else setBusy();
+      },
+      busy: function () { return busy; },
+      dragging: function () { return balls.some(function (b) { return !!b.drag; }); },
+      refresh: function () {
+        if (reduced()) balls.forEach(function (b) { if (b.mode !== 'idle') goHome(b); });
+        setPlayable();
+      }
     };
   }
 
