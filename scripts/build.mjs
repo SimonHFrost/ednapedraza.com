@@ -639,7 +639,7 @@ const servicesOf = (openSlug) => ROW_ORDER.map((slug) => [...SERVICES, PRODUCCIO
   serviceRow(service, service.slug === openSlug ? { open: true, headingTag: 'h1' } : {}));
 
 const projectsTemplate = read('proyectos.html');
-const heroH1 = ['<h1 class="pl-hero__title" id="pl-title">', 'Seleccionados</span></h1>'];
+const heroH1 = ['<h1 class="pl-hero__title" id="pl-title" data-reveal="text">', 'Seleccionados</span></h1>'];
 
 function projectsPage({ head, rows, projects, file, service }) {
   let html = fill(projectsTemplate, 'seo', head, file);
@@ -650,7 +650,7 @@ function projectsPage({ head, rows, projects, file, service }) {
   html = html.replace(countTag, (_, open, close) => `${open}(${projects.length})${close}`);
   if (service) {
     // The opened service's heading is the page's <h1>; the hero becomes a <p>.
-    html = replaceOnce(html, heroH1[0], '<p class="pl-hero__title" id="pl-title">', file);
+    html = replaceOnce(html, heroH1[0], '<p class="pl-hero__title" id="pl-title" data-reveal="text">', file);
     html = replaceOnce(html, heroH1[1], 'Seleccionados</span></p>', file);
     html = replaceOnce(html, '<body class="page-projects" data-page="projects">', '<body class="page-projects page-service" data-page="service">', file);
     html = replaceOnce(html, 'href="/proyectos" aria-current="page"', 'href="/proyectos" aria-current="true"', file);

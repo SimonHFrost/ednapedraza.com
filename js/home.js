@@ -17,8 +17,9 @@
  * - Autoplay: 6s on each screen after it has fully arrived; paused while
  *   the pointer is over the photo or the controls, while the keyboard is
  *   inside, when the tab is hidden, when the stage is off screen and
- *   until the next screen's pictures are decoded. A pause / play button
- *   sits under the arrows; reduced motion starts paused.
+ *   until the next screen's pictures are decoded. Reduced motion starts
+ *   paused. Only the two arrows show under the photo (designer's comment
+ *   2026-12-10); the pause and bubble-sound buttons are off in CONFIG.
  * - Footballs float, flowers breathe (CSS animations), both with a light
  *   mouse parallax; bubbles drift, sway, dodge the cursor and pop.
  * Everything that is tuned lives in CONFIG. Screens, lines, photos and
@@ -73,6 +74,8 @@
     autoplayDelay: 6000,
     pauseOnHover: true,
     pauseOnFocus: true,
+    pauseButton: false,           // pause / play button under the arrows
+    soundButton: false,           // bubble-pop sound toggle (sound stays off without it)
     loop: true,
     respectReducedMotion: true,
     reducedFadeDuration: 300,
@@ -545,21 +548,25 @@
       });
     }
 
-    var pauseButton = document.createElement('button');
-    pauseButton.type = 'button';
-    pauseButton.className = 'btn btn--icon stage__pause';
-    pauseButton.setAttribute('aria-label', T.pause);
+    var pauseButton = null;
     function updatePause() {
+      if (!pauseButton) return;
       pauseButton.setAttribute('aria-pressed', String(userPaused));
       pauseButton.innerHTML = userPaused ? ICONS.play : ICONS.pause;
     }
-    pauseButton.addEventListener('click', function () {
-      userPaused = !userPaused;
+    if (CONFIG.pauseButton) {
+      pauseButton = document.createElement('button');
+      pauseButton.type = 'button';
+      pauseButton.className = 'btn btn--icon stage__pause';
+      pauseButton.setAttribute('aria-label', T.pause);
+      pauseButton.addEventListener('click', function () {
+        userPaused = !userPaused;
+        updatePause();
+        schedule();
+      });
       updatePause();
-      schedule();
-    });
-    updatePause();
-    controls.appendChild(pauseButton);
+      controls.appendChild(pauseButton);
+    }
 
     // Pause while the pointer is over the photo or the controls (mouse only).
     var pointer = { x: 0, y: 0, inside: false };
@@ -645,7 +652,7 @@
       if (!state.bubbleImg) return;
       state.bubbles = bubbleField(stage, state, u, pointer, function () { return soundOn; });
     });
-    if (states.some(function (state) { return state.bubbles; })) {
+    if (CONFIG.soundButton && states.some(function (state) { return state.bubbles; })) {
       soundButton = document.createElement('button');
       soundButton.type = 'button';
       soundButton.className = 'btn btn--icon stage__sound';
