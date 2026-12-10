@@ -5,8 +5,10 @@
  *    that photo in the big photo on the left and marks the thumbnail
  *    (aria-pressed, greyscale + purple stroke). On phones and tablets there
  *    is no big photo: a tap opens the photo full size in a pop-up (Figma
- *    "image-click-pop-up" 121:8431, designer's comment 2026-12-08) with
- *    Cerrar, previous / next arrows, swipe and the arrow keys.
+ *    "image-click-pop-up" 161:2778 / 121:8431, designer's comments
+ *    2026-12-08 and 2026-12-10) with Cerrar, previous / next arrows, swipe
+ *    and the arrow keys. The controls stay put whatever the photo's shape
+ *    (css/gallery.css).
  * 2. The "scrollable part" gets the Figma "scroll" bar: a 6 × 24 hot-pink
  *    thumb that follows the column's scroll position and can be dragged or
  *    clicked along its track. The native scrollbar is hidden by CSS only
@@ -87,8 +89,8 @@
     pop.setAttribute('aria-modal', 'true');
     pop.setAttribute('aria-label', T.label);
     pop.innerHTML =
-      '<button class="btn btn--big gallery-pop__close" type="button" data-pop-close>' + T.close +
-        ' <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></button>' +
+      '<button class="gallery-pop__close" type="button" data-pop-close>' + T.close +
+        '<svg viewBox="0 0 20 20" width="32" height="32" aria-hidden="true"><path transform="translate(5.833 5.854)" d="M1.167 8.313 0 7.146l3-3L0 1.167 1.167 0l3 3 2.979-3 1.167 1.167-3 2.979 3 3-1.167 1.167-2.979-3Z" fill="currentColor"/></svg></button>' +
       '<figure class="gallery-pop__frame"><img class="gallery-pop__img" alt="" decoding="async"></figure>' +
       '<div class="gallery-pop__arrows">' +
         '<button class="btn btn--icon" type="button" data-pop-step="-1" aria-label="' + T.prev + '"><img src="/assets/img/home/arrow-left.svg" alt="" width="20" height="20"></button>' +

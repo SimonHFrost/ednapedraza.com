@@ -16,6 +16,10 @@
  *                        as one piece.
  *
  * Optional: data-reveal-scale="0" turns the zoom off for that element.
+ *           data-reveal-now on an image starts it as soon as it is on
+ *           screen and loaded, ahead of the headings, without moving the
+ *           headings' timing (About portrait, designer's comment
+ *           2026-12-10).
  *
  * Everything starts when it scrolls into view (one shared
  * IntersectionObserver), once only. Things already on screen at load run
@@ -275,6 +279,7 @@
         return;
       }
       var slot = Math.min(imageSteps++, CONFIG.maxSteps - 1) * CONFIG.stagger + imagesAfter;
+      if (item.el.hasAttribute('data-reveal-now')) slot = 0;
       ready(item.el).then(function () {
         revealImage(item.el, Math.max(0, slot - (performance.now() - at)));
       });
