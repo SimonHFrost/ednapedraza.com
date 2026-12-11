@@ -92,12 +92,12 @@ const SERVICES = [
     description: `Fashion styling de ${NAME} en CDMX: editoriales y campañas para Harper’s Bazaar México, MEOW Magazine, Coca-Cola y KFC.`,
     heading: 'Estilismo de Moda',
     thumbs: [
-      ['coca-cola-alina', '/assets/img/proyectos/coca-cola-alina-a24a90.webp'],
+      ['coca-cola-alina', '/assets/img/proyectos/coca-cola-alina-c9f550.webp'],
       ['harpers-mx', '/assets/img/proyectos/harpers-mx-fe2cdf.webp'],
       ['mabel-meow', '/assets/img/proyectos/mabel-meow-f460ee.webp'],
       ['crocs-meow', '/assets/img/proyectos/crocs-meow-a01089.webp'],
       ['basicos-de-mexico-2026', '/assets/img/proyectos/basicos-de-mexico-2026-0f5743.webp'],
-      ['kfc-alina', '/assets/img/proyectos/kfc-alina-aaf5e2.webp']
+      ['kfc-alina', '/assets/img/proyectos/kfc-alina-f8b30e.webp']
     ],
     intro: [
       'Como <strong>Estilista de Moda</strong>, Edna elige cada prenda, textura y accesorio para que la ropa diga lo que la imagen necesita contar.',
@@ -639,7 +639,7 @@ const servicesOf = (openSlug) => ROW_ORDER.map((slug) => [...SERVICES, PRODUCCIO
   serviceRow(service, service.slug === openSlug ? { open: true, headingTag: 'h1' } : {}));
 
 const projectsTemplate = read('proyectos.html');
-const heroH1 = ['<h1 class="pl-hero__title" id="pl-title">', 'Seleccionados</span></h1>'];
+const heroH1 = ['<h1 class="pl-hero__title" id="pl-title" data-reveal="text">', 'Seleccionados</span></h1>'];
 
 function projectsPage({ head, rows, projects, file, service }) {
   let html = fill(projectsTemplate, 'seo', head, file);
@@ -650,7 +650,7 @@ function projectsPage({ head, rows, projects, file, service }) {
   html = html.replace(countTag, (_, open, close) => `${open}(${projects.length})${close}`);
   if (service) {
     // The opened service's heading is the page's <h1>; the hero becomes a <p>.
-    html = replaceOnce(html, heroH1[0], '<p class="pl-hero__title" id="pl-title">', file);
+    html = replaceOnce(html, heroH1[0], '<p class="pl-hero__title" id="pl-title" data-reveal="text">', file);
     html = replaceOnce(html, heroH1[1], 'Seleccionados</span></p>', file);
     html = replaceOnce(html, '<body class="page-projects" data-page="projects">', '<body class="page-projects page-service" data-page="service">', file);
     html = replaceOnce(html, 'href="/proyectos" aria-current="page"', 'href="/proyectos" aria-current="true"', file);

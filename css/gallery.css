@@ -118,44 +118,75 @@
 }
 
 /* Phones and tablets: a tap on a photo opens it full size (Figma
-   "image-click-pop-up" 121:8431, designer's comment 2026-12-08): pink
-   screen, 16px padding, Cerrar top right, the photo, then the previous /
-   next arrows (52px, 16px apart), 24px apart and centred. Swipe or use
-   the arrows to move through the photos (js/gallery.js). */
+   "image-click-pop-up" 161:2778 / 121:8431, designer's comments
+   2026-12-08 and 2026-12-10): black 93% overlay over everything, then
+   Cerrar (Luxurious Script 40, secondary pink, 32px close icon, 20 apart)
+   on the right, the photo box (358 x 533 at 390 x 812), and the previous /
+   next arrows (46px, 24 apart) centred, all 24 apart and centred as one
+   block. The controls sit in their own rows of a fixed-size grid, so they
+   never move with the photo: a wide or tall photo only changes how much
+   of its box it fills (object-fit: contain). Swipe or use the arrows to
+   move through the photos (js/gallery.js). */
 .gallery-pop {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 16px;
-  background: var(--pink);
+  z-index: 200;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 533px) auto;
+  align-content: center;
+  row-gap: 24px;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / .93);
   overscroll-behavior: contain;
   touch-action: pan-y pinch-zoom;
 }
 .gallery-pop[hidden] { display: none; }
-.gallery-pop__close { align-self: flex-end; }
+.gallery-pop__close {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pink);
+  font: 400 40px/32px var(--script);
+  letter-spacing: .8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gallery-pop__close svg { display: block; width: 32px; height: 32px; flex: none; }
+/* 44px tall tap target without changing the 32px row. */
+.gallery-pop__close::before { content: ""; position: absolute; inset: -6px -8px; }
+.gallery-pop__close:focus-visible { outline: 2px solid var(--pink); outline-offset: 6px; }
 .gallery-pop__frame {
   display: flex;
+  align-items: center;
   justify-content: center;
-  min-height: 0;
   width: 100%;
-  max-width: 560px;
+  height: 100%;
+  min-height: 0;
   margin: 0;
 }
 .gallery-pop__img {
   display: block;
-  max-width: 100%;
-  max-height: calc(100dvh - 32px - 44px - 52px - 48px);
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
-.gallery-pop__arrows { display: flex; gap: 16px; }
-.gallery-pop__arrows .btn { width: 52px; height: 52px; }
+.gallery-pop__arrows { display: flex; justify-content: center; gap: 24px; }
+/* Tablets: the photo box takes the rest of the height. */
+@media (min-width: 768px) {
+  .gallery-pop { grid-template-rows: auto minmax(0, 1fr) auto; }
+}
 html.has-pop, html.has-pop body { overflow: hidden; }
 
 /* The fixed desktop Nav (106 x 250) sits over the scroll bar and the

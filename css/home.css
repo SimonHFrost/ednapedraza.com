@@ -18,11 +18,17 @@
 /* Figma "Hero": 1440 × 900. The photo fills it (FILL, centred); the name
    (vector 99:4227) is 804 × 129 at 318, 20; the cut-out copy of the photo
    (heroImage 1:16) covers x 732 to the right edge and comes in front of
-   the name; the ribbon is the bottom 46px. */
+   the name; the ribbon is the bottom 46px.
+   Never taller than the screen, so the ribbon is always on the first
+   screen (Figma comment): on a shorter screen the photo loses a strip at
+   the top and bottom (still centred) and everything else stays put. */
 .home-hero {
   container-type: inline-size;
   position: relative;
+  width: 100%; /* so max-height crops the height, not the width */
   aspect-ratio: 1440 / 900;
+  max-height: max(100vh, 320px);
+  max-height: max(100svh, 320px);
   overflow: hidden;
   background: var(--white);
 }
@@ -104,6 +110,10 @@
   position: relative;
   height: calc(900 * var(--u));
   overflow: hidden;
+  /* clip, not just hide: some layers reach past the edges (and the
+     footballs roam up to them), and a hidden box can still be scrolled
+     sideways, e.g. by focusing an arrow on a phone (it slid 70px). */
+  overflow: clip;
 }
 .stage__states,
 .stage__state { position: absolute; inset: 0; }
@@ -183,6 +193,23 @@ img.stage__layer { max-width: none; }
   75% { translate: calc(var(--fx) * .5 * var(--u)) calc(var(--fy) * var(--u)); rotate: calc(var(--fr) * -.5); }
 }
 .stage__decor.is-floating { animation: stage-float var(--fd, 7s) ease-in-out infinite; }
+
+/* Footballs as a game (js/home.js ballGame, designer's comment
+   2026-12-10): above the photo and the names, under "Ver proyectos" and
+   the arrows so those always take the click. Only the round ball takes
+   the pointer, and only while the game is on (not with reduced motion). */
+.js .stage__state.is-current .stage__layer.stage__ball { z-index: 5; }
+.stage__ball.is-playable {
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage__ball.is-dragging { cursor: grabbing; }
 
 /* Flowers: very slow "breathing" once they have bloomed. */
 @keyframes stage-breathe {
@@ -271,11 +298,13 @@ img.stage__layer { max-width: none; }
    16.5, 82, ribbon 42 at the bottom), logos 130 tall, stage 390 × 700,
    no services ribbon, projects header 154 tall. */
 @media (max-width: 767.98px) {
-  .home-hero { aspect-ratio: auto; height: 812px; }
-  .home-hero__photo img { height: 800px; }
+  /* Shorter screens: the 800px photo stays the same size and loses a
+     strip at the top and bottom; the name stays 82px from the top. */
+  .home-hero { aspect-ratio: auto; height: 812px; max-height: max(100vh, 480px); max-height: max(100svh, 480px); }
+  .home-hero__photo img { top: calc(50% - 406px); bottom: auto; height: 800px; }
   .home-hero__cutout { display: none; }
   .hero-shoe {
-    top: 400px;
+    top: calc(50% - 6px);
     left: 50%;
     width: max(100%, 600px);
     aspect-ratio: 1080 / 1440;

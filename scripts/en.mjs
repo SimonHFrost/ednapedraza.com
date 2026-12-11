@@ -105,7 +105,7 @@ export const EN = {
   'trabaja en producciones visuales como Directora Creativa, Estilista de Moda y Directora de Arte': 'works on visual productions as a Creative Director, Fashion Stylist and Art Director',
   'Modelo con pañoleta y suéter verde, sentada frente a un fondo rosa': 'Model in a headscarf and green sweater, sitting in front of a pink background',
   'Manos sosteniendo mazorcas de maíz sobre un vestido de flores': 'Hands holding ears of corn over a floral dress',
-  'Retrato de Edna Pedraza con rebozo morado y rosa y bufanda tejida, frente a un fondo rosa': 'Portrait of Edna Pedraza in a purple and pink rebozo and a knitted scarf, in front of a pink background',
+  'Retrato de Edna Pedraza con rebozo azul y rosa, bufanda tejida verde y aretes azules, frente a un fondo coral': 'Portrait of Edna Pedraza in a blue and pink rebozo, a green knitted scarf and blue earrings, in front of a coral background',
   'Resaltando la riqueza mexicana en el ámbito global de la moda para descolonizar la estética.': 'Bringing Mexico’s richness to the global fashion stage to decolonise aesthetics.',
   'Retrato de Edna Pedraza con blusa blanca bordada en rojo y azul, frente a un fondo rosa': 'Portrait of Edna Pedraza in a white blouse embroidered in red and blue, in front of a pink background',
   'Originaria de Zamora, Michoacán': 'Born in Zamora, Michoacán',
@@ -209,6 +209,7 @@ export const EN = {
   'Galería de imágenes de Edna Pedraza: editoriales, campañas y bodegones de varios proyectos de dirección creativa, estilismo de moda y dirección de arte para MEOW Magazine, Vogue, GQ y más.':
     'Image gallery by Edna Pedraza: editorials, campaigns and still lifes from creative direction, fashion styling and art direction projects for MEOW Magazine, Vogue, GQ and more.',
   'Galería de Imágenes': 'Image Gallery',
+  'Galería': 'Gallery',
   'Galería de imágenes': 'Image gallery',
   'Varios Proyectos': 'Various Projects',
   'Fotografías': 'Photographs',

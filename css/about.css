@@ -20,7 +20,7 @@
 /* --------------------------------------------------------------- hero */
 
 /* Figma "Hero" 99:4373: 1440 × 900, HeroContent 732 (pink, padding
-   120/24/40/40, gap 12) beside HeroMedia 708 (purple). */
+   100/24/40/40, gap 12) beside HeroMedia 708 (purple). */
 .about-hero {
   --u: calc(100cqw / 1440);
   display: grid;
@@ -31,9 +31,10 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 12);
-  /* Top: 120 in Figma, never less than 100px so the fixed 60px badge
-     (20, 20) stays clear of the heading on small desktops. */
-  padding: max(100px, var(--u) * 120) calc(var(--u) * 24) calc(var(--u) * 40) 40px;
+  /* Top: 100 (Figma comment; was 120), never less than 100px so the
+     fixed 60px badge (20, 20) stays clear of the heading on small
+     desktops. */
+  padding: max(100px, var(--u) * 100) calc(var(--u) * 24) calc(var(--u) * 40) 40px;
   background: var(--pink);
   color: var(--purple);
 }
@@ -96,15 +97,16 @@
 .about-hero__portrait {
   position: absolute;
   top: 50%;
-  /* 101 from the panel's left at 1440. Below that the fixed-size nav
-     column would cover more of the photo, so the portrait keeps its
-     right edge 105px from the window edge (21px under the nav, as at
-     1440) and moves left instead of growing into the nav. */
-  left: min(calc(100% * 101 / 708), calc(100% * 206 / 708 - 105px));
-  width: calc(100% * 502 / 708);
+  /* Figma "image 241" (161:2819, new photo 2026-12-10): 512 x 684, 98
+     from the panel's left at 1440, centred. Below that the fixed-size
+     nav column would cover more of the photo, so the portrait keeps its
+     right edge 98px from the window edge (as at 1440) and moves left
+     instead of growing into the nav. */
+  left: min(calc(100% * 98 / 708), calc(100% * 196 / 708 - 98px));
+  width: calc(100% * 512 / 708);
   max-width: none;
   height: auto;
-  aspect-ratio: 502 / 634;
+  aspect-ratio: 512 / 684;
   object-fit: cover;
   transform: translateY(-50%);
 }
@@ -196,10 +198,14 @@
        (W - tile) / 2 + x = W / 2 - 301.9m. */
     background-position: calc(50% - var(--m) * 276.765) calc(var(--m) * -13.9);
   }
+  /* Figma 161:2822: 279 x 372, 53.5 from the left at 390 (kept
+     relative to the centre), 68 from the top of the 500 tall panel. */
   .about-hero__portrait {
-    left: calc(50% - var(--m) * 139.4);
-    width: calc(var(--m) * 276.5);
-    aspect-ratio: 276.5 / 352.2;
+    top: calc(var(--m) * 68);
+    left: calc(50% - var(--m) * 141.5);
+    width: calc(var(--m) * 279);
+    aspect-ratio: 279 / 372;
+    transform: none;
   }
 
   /* Biography: padding 40/16/80/16, heading 40 above the row; portrait

@@ -86,6 +86,8 @@
         <li><a class="site-nav__link" href="/en/about" lang="en"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">About</span></a></li>
         <li><a class="site-nav__link" href="/en/proyectos" aria-current="true"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Projects</span></a></li>
         <li><a class="site-nav__link" href="/en/contacto"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Contact</span></a></li>
+        <!-- Phones only (designer's comment 2026-12-10): Galería in the open menu. -->
+        <li class="site-nav__item--phone"><a class="site-nav__link" href="/en/galeria"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Gallery</span></a></li>
         <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (on every page
              and in templates/project.html), drop the shop lines in _redirects,
              then run node scripts/build.mjs. -->
@@ -99,7 +101,7 @@
     <!-- Figma "Hero" (TitleGroup): two rows of Anton with the years and
          the project count tucked into the corners. -->
     <section class="pl-hero" aria-labelledby="pl-title">
-      <p class="pl-hero__title" id="pl-title"><span class="pl-hero__word">Selected</span> <span class="pl-hero__word pl-hero__word--two">Projects</span></p>
+      <p class="pl-hero__title" id="pl-title" data-reveal="text"><span class="pl-hero__word">Selected</span> <span class="pl-hero__word pl-hero__word--two">Projects</span></p>
       <p class="pl-hero__meta pl-hero__years"><span class="visually-hidden">Years: </span>2021–2026</p>
       <p class="pl-hero__meta pl-hero__count"><span class="visually-hidden">Projects: </span>(3)</p>
     </section>
@@ -160,12 +162,12 @@
           </div>
           <button class="svc__swipe" type="button" aria-controls="svc-fashion-styling-projects">Swipe →</button>
           <ul class="svc__projects" id="svc-fashion-styling-projects" aria-label="Fashion styling projects">
-            <li><a class="svc__project" href="/en/proyectos/coca-cola-alina"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/coca-cola-alina-a24a90.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">Coca Cola x Alina Montero</span></a></li>
+            <li><a class="svc__project" href="/en/proyectos/coca-cola-alina"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/coca-cola-alina-c9f550.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">Coca Cola x Alina Montero</span></a></li>
             <li><a class="svc__project" href="/en/proyectos/harpers-mx"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/harpers-mx-fe2cdf.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">Harper’s Bazaar MX</span></a></li>
             <li><a class="svc__project" href="/en/proyectos/mabel-meow"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/mabel-meow-f460ee.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">Mabel Cadena x MEOW</span></a></li>
             <li><a class="svc__project" href="/en/proyectos/crocs-meow"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/crocs-meow-a01089.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">Dark Romance</span></a></li>
             <li><a class="svc__project" href="/en/proyectos/basicos-de-mexico-2026"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/basicos-de-mexico-2026-0f5743.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">Básicos de México 2026</span></a></li>
-            <li><a class="svc__project" href="/en/proyectos/kfc-alina"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/kfc-alina-aaf5e2.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">KFC x Alina Montero</span></a></li>
+            <li><a class="svc__project" href="/en/proyectos/kfc-alina"><span class="svc__thumb" data-reveal="image"><img src="/assets/img/proyectos/kfc-alina-f8b30e.webp" alt="" width="414" height="497" loading="lazy" decoding="async"></span><span class="svc__label">KFC x Alina Montero</span></a></li>
           </ul>
         </div>
       </section>

@@ -117,6 +117,8 @@
         <li><a class="site-nav__link" href="/en/about" aria-current="page" lang="en"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">About</span></a></li>
         <li><a class="site-nav__link" href="/en/proyectos"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Projects</span></a></li>
         <li><a class="site-nav__link" href="/en/contacto"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Contact</span></a></li>
+        <!-- Phones only (designer's comment 2026-12-10): Galería in the open menu. -->
+        <li class="site-nav__item--phone"><a class="site-nav__link" href="/en/galeria"><span class="site-nav__folder" aria-hidden="true"><img src="/assets/img/site/folder.svg" alt="" width="52" height="40"><img src="/assets/img/site/folder-hover.svg" alt="" width="52" height="40"></span><span class="site-nav__label">Gallery</span></a></li>
         <!-- SHOP HIDDEN for now: remove `hidden` from this <li> (on every page
              and in templates/project.html), drop the shop lines in _redirects,
              then run node scripts/build.mjs. -->
@@ -142,10 +144,10 @@
         </div>
       </div>
       <div class="about-hero__media">
-        <img class="about-hero__portrait" data-reveal="image" src="/assets/img/about/edna-hero-1004.jpg"
-             srcset="/assets/img/about/edna-hero-560.jpg 560w, /assets/img/about/edna-hero-1004.jpg 1004w"
-             sizes="(max-width: 767.98px) 71vw, 35vw" width="1004" height="1338" decoding="async" fetchpriority="high"
-             alt="Portrait of Edna Pedraza in a purple and pink rebozo and a knitted scarf, in front of a pink background">
+        <img class="about-hero__portrait" data-reveal="image" data-reveal-now src="/assets/img/about/edna-hero-960.jpg"
+             srcset="/assets/img/about/edna-hero-560.jpg 560w, /assets/img/about/edna-hero-960.jpg 960w"
+             sizes="(max-width: 767.98px) 71vw, 35vw" width="960" height="1280" decoding="async" fetchpriority="high"
+             alt="Portrait of Edna Pedraza in a blue and pink rebozo, a green knitted scarf and blue earrings, in front of a coral background">
       </div>
     </section>
 
