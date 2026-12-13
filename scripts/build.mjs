@@ -411,6 +411,27 @@ function projectHero(project) {
   return [];
 }
 
+const PLAY_ICON = '<svg class="pd-film__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
+const PAUSE_ICON = '<svg class="pd-film__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z" fill="currentColor"/></svg>';
+
+/** The "Video section" (wide slot) as a film with sound: the photo of the
+    slot is its poster; a play button starts it, and while it is active it
+    shows only a play/pause button and a timeline (designer's comments on
+    the Coca Cola and KFC pages: no Vimeo branding). js/project.js runs it. */
+function projectFilm(project, [x, y, w, h], poster) {
+  const film = project.film;
+  return [
+    `    <figure class="pd-shot__img pd-film" data-reveal="image" data-film style="--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}">`,
+    `      <video class="pd-film__video" src="${esc(film.src)}" poster="${esc(film.poster || poster)}" width="${w}" height="${h}" preload="none" playsinline aria-label="${esc(project.title)}: video."></video>`,
+    `      <button class="pd-film__play" type="button" aria-label="Reproducir video">${PLAY_ICON}</button>`,
+    '      <div class="pd-film__bar">',
+    `        <button class="pd-film__toggle" type="button" aria-label="Reproducir video">${PLAY_ICON}${PAUSE_ICON}</button>`,
+    '        <input class="pd-film__time" type="range" min="0" max="1000" step="1" value="0" aria-label="Línea de tiempo del video">',
+    '      </div>',
+    '    </figure>'
+  ];
+}
+
 function projectGallery(project) {
   const total = project.gallery.length;
   let n = 0;
@@ -424,6 +445,12 @@ function projectGallery(project) {
     const attrs = part.layout === 'move' ? ' data-move' : '';
     lines.push(`  <div class="pd-shot pd-shot--${part.layout}" style="--sh: ${layout.height}"${attrs}>`);
     if (part.layout === 'finale') lines.push('    <span class="project-card__lines" aria-hidden="true"></span>');
+    // Until its file is in assets/video/, the slot keeps its photo.
+    if (part.layout === 'wide' && project.film && fs.existsSync(path.join(ROOT, project.film.src))) {
+      lines.push(...projectFilm(project, layout.boxes[0], part.images[0]));
+      lines.push('  </div>');
+      continue;
+    }
     part.images.forEach((src, i) => {
       const [x, y, w, h] = layout.boxes[i];
       const tint = part.tints && part.tints[i] ? `; --tint: ${part.tints[i]}` : '';
