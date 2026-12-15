@@ -10,6 +10,9 @@ Writes assets/img/home/shoe/:
                   soft-edged area shared by all frames (behind the name)
   front-NN.webp   the shoe alone where it crosses the name (in front of it)
   back-m-NN.webp  the same as back-NN for the phone photo (hero-mobile.jpg)
+  front-m-NN.webp the shoe alone for phones, over the name there too
+and assets/img/home/hero-recorte-mobile.webp (front-m-05 cut from
+hero-mobile.jpg itself: the static phone photo's shoe in front of the name),
 and prints where each sits, for the .hero-shoe rules in css/home.css.
 
 How it works: the photos are one background with the shoe in a different
@@ -39,6 +42,9 @@ OUT = os.path.join(SITE, 'shoe')
 REF = 4                      # the hero photo is frame 5
 PHONE_CROP = (1506, 3312)    # hero-mobile.jpg = columns 1506..4818 of a photo, full height
 BAND = (0, 1000, 2600, 5100) # full-res rows/cols that hold the shoe's top (for the cut-out)
+PBAND = (0, 1000, 2600, 5100) # the same for phones. Their name stays 82px from the top while the
+                              # photo moves up at most 30px on short screens (css/home.css), so
+                              # it never reaches below full-res row 940: the cut-out ends at 969
 
 def feats(g):
     X = []
@@ -131,23 +137,73 @@ def front(graded, G, D, Band):
     print('front rect', (x0, y0, x1 - x0, y1 - y0), 'total KB', size // 1024)
     return (int(x0), int(y0), int(x1 - x0), int(y1 - y0))
 
+def front_phone(graded, G, P, PBand):
+    """front-m-NN: the shoe alone in the phone photo (1080 x 1440), from its
+    top down to full-res row 969, with the colours of back-m-NN so the two
+    match where they overlap. The name sits between them (css/home.css)."""
+    S = 1440 / 4416
+    x_off = int(round((PBAND[2] - PHONE_CROP[0]) * S))
+    plate, support = plate_of(PBand, tol=14)
+    Mf = gapfill(fill(cutouts(PBand, plate, support, rows=(430, PBAND[1]))))
+    known = support >= 3
+    plate = cv2.inpaint(np.clip(plate, 0, 255).astype(np.uint8), (~known).astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA).astype(np.float32)
+    Hh, Ww = int(round((PBAND[1] - PBAND[0]) * S)), int(round((PBAND[3] - PBAND[2]) * S))
+    w = min(Ww, 1080 - x_off)   # the band runs past the phone crop's right edge
+    pl = P[REF].copy()
+    pl[0:Hh, x_off:x_off + w] = cv2.resize(plate, (Ww, Hh), interpolation=cv2.INTER_AREA)[:, :w].astype(np.uint8)
+    plate_g = G(pl, np.zeros(pl.shape[:2], np.uint8))
+    bottom = int(969 * S)
+    fronts = []
+    for i in range(9):
+        I = PBand[i].astype(np.float32); m = Mf[i]
+        fg = cv2.erode(m, np.ones((5, 5))) > 0
+        bgm = cv2.dilate(m, np.ones((9, 9))) == 0
+        Fe = cv2.inpaint(PBand[i], (~fg).astype(np.uint8) * 255, 6, cv2.INPAINT_TELEA).astype(np.float32)
+        d = Fe - plate; n2 = (d * d).sum(2)
+        al = np.clip(((I - plate) * d).sum(2) / np.maximum(n2, 1), 0, 1)
+        al = np.where((n2 < 400) | ~known, (m > 0).astype(np.float32), al)
+        alpha = np.where(fg, 1.0, np.where(bgm, 0.0, al)).astype(np.float32)
+        alpha = cv2.GaussianBlur(alpha, (0, 0), 0.6)
+        A = np.zeros((1440, 1080), np.float32)
+        A[0:Hh, x_off:x_off + w] = cv2.resize(alpha, (Ww, Hh), interpolation=cv2.INTER_AREA)[:, :w]
+        A[bottom:] = 0
+        A[bottom - 6:bottom] *= np.linspace(1, 0, 6)[:, None]
+        g = graded[i]
+        a3 = A[..., None]
+        clean = np.clip((g - (1 - a3) * plate_g) / np.maximum(a3, 0.15), 0, 255)
+        fronts.append((np.where(a3 > 0.97, g, clean), A))
+    ys, xs = np.where(np.stack([f[1] for f in fronts]).max(0) > 0)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    size = 0
+    for i, (rgb, A) in enumerate(fronts):
+        size += save(rgb[y0:y1, x0:x1], A[y0:y1, x0:x1], f'{OUT}/front-m-{i + 1:02d}.webp', 85)
+    print('front phone rect', (x0, y0, x1 - x0, y1 - y0), 'total KB', size // 1024)
+    # the static phone photo's own pixels with frame 5's cut-out, full size
+    hero = cv2.imread(SITE + 'hero-mobile.jpg')[:, :, ::-1]
+    A = fronts[REF][1]
+    size = save(hero, A, SITE + 'hero-recorte-mobile.webp', 85)
+    print('hero-recorte-mobile.webp KB', size // 1024)
+    return (int(x0), int(y0), int(x1 - x0), int(y1 - y0))
+
 def load(folder):
     files = sorted(glob.glob(os.path.join(folder, '*.jpg')))
     if len(files) != 9: sys.exit('expected 9 photos in %s, found %d' % (folder, len(files)))
-    D, P, B = [], [], []
+    D, P, B, PB = [], [], [], []
     for f in files:
         im = cv2.imread(f)[:, :, ::-1]
         D.append(cv2.resize(im, (1800, 1201), interpolation=cv2.INTER_AREA))
         x, w = PHONE_CROP
         P.append(cv2.resize(im[:, x:x + w], (1080, 1440), interpolation=cv2.INTER_AREA))
         B.append(im[BAND[0]:BAND[1], BAND[2]:BAND[3]].copy())
-    return np.stack(D), np.stack(P), np.stack(B)
+        PB.append(im[PBAND[0]:PBAND[1], PBAND[2]:PBAND[3]].copy())
+    return np.stack(D), np.stack(P), np.stack(B), np.stack(PB)
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    D, P, Band = load(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'assets/hero-shoe-source'))
+    D, P, Band, PBand = load(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'assets/hero-shoe-source'))
     gD, aD, rD, GD = back('desktop', D, shoe_masks(D)[0], 'hero.jpg', '', 70)
     rF = front(gD, GD, D, Band)
     gP, aP, rP, GP = back('phone', P, shoe_masks(P)[0], 'hero-mobile.jpg', '-m', 66)
-    for name, (x, y, w, h), (W, H) in [('back', rD, (1800, 1201)), ('front', rF, (1800, 1201)), ('back phone', rP, (1080, 1440))]:
+    rFP = front_phone(gP, GP, P, PBand)
+    for name, (x, y, w, h), (W, H) in [('back', rD, (1800, 1201)), ('front', rF, (1800, 1201)), ('back phone', rP, (1080, 1440)), ('front phone', rFP, (1080, 1440))]:
         print('%-10s top: %.4f%%; left: %.4f%%; width: %.4f%%;' % (name, y / H * 100, x / W * 100, w / W * 100))

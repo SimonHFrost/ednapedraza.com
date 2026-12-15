@@ -9,13 +9,14 @@
  *                  real reflections on the bag and glass), behind the name
  *   front-NN.webp  the shoe alone where it crosses the name, in front of it
  *                  (does what hero-recorte.webp does for the static photo)
- *   back-m-NN.webp the same for the phone photo (the name sits in front of
- *                  the shoe there, so phones have no front stack)
+ *   back-m-NN.webp the same for the phone photo
+ *   front-m-NN.webp and the shoe's strap in front of the name there
  * scripts/hero-shoe/build.py makes them from the photos.
  *
- * The 9 photos cover about 240 degrees, not a full turn, so by default the
- * shoe turns one way and back (ping-pong). Between two photos it crossfades
- * (opacity only) to smooth the steps.
+ * It plays like the designer's reference GIF (Figma comment 2026-12-10,
+ * "loop and smooth"): the 9 photos in one direction, 9 → 1 and round
+ * again, about 5 a second, cutting from photo to photo. CONFIG.crossfade
+ * can blend between photos instead; 'pingpong' turns it one way and back.
  *
  * Loading: the hero paints with its usual photo. The frames load when the
  * browser is idle after the page has loaded, and the animation starts once
@@ -35,10 +36,10 @@
   'use strict';
 
   var CONFIG = {
-    fps: 8,               // photos per second
-    crossfade: 0.4,       // share of each step spent fading to the next photo (0 = hard cut, 1 = always blending)
-    loop: 'pingpong',     // 'pingpong' (forward then back) or 'loop' (1→9 then jump to 1)
-    direction: 1,         // 1 = photo 1→9 first, -1 = 9→1 first
+    fps: 4.75,            // photos per second (the reference GIF: 9 photos in 1.9 s)
+    crossfade: 0,         // share of each step spent fading to the next photo (0 = hard cut, as in the GIF; 1 = always blending)
+    loop: 'loop',         // 'loop' (round and round) or 'pingpong' (forward then back)
+    direction: -1,        // -1 = 9→1 (as in the GIF), 1 = 1→9
     startFrame: 5,        // the hero photo is frame 5, so starting there is seamless
     fadeIn: 500,          // ms from the static photo to the animation
     frames: 9,
@@ -46,7 +47,8 @@
     src: {
       back: '/assets/img/home/shoe/back-NN.webp',
       backPhone: '/assets/img/home/shoe/back-m-NN.webp',
-      front: '/assets/img/home/shoe/front-NN.webp'
+      front: '/assets/img/home/shoe/front-NN.webp',
+      frontPhone: '/assets/img/home/shoe/front-m-NN.webp'
     }
   };
 
@@ -103,11 +105,11 @@
     backBox.textContent = '';
     frontBox.textContent = '';
     stacks = [stack(backBox, phone.matches ? CONFIG.src.backPhone : CONFIG.src.back)];
-    if (!phone.matches) stacks.push(stack(frontBox, CONFIG.src.front));
+    stacks.push(stack(frontBox, phone.matches ? CONFIG.src.frontPhone : CONFIG.src.front));
     var all = [].concat.apply([], stacks);
     Promise.all(all.map(function (img) { return img.decode(); })).then(function () {
       if (id !== built) return;
-      position = startPosition();
+      position = startPosition() - 0.49; // start of the start photo's turn, so it is held a full step
       draw();
       hero.classList.add('has-shoe');
       backBox.classList.add('is-on');
@@ -124,7 +126,7 @@
   function startPosition() {
     var f = CONFIG.startFrame - 1;
     if (CONFIG.loop === 'pingpong' && CONFIG.direction < 0) return steps() - f;
-    if (CONFIG.loop !== 'pingpong' && CONFIG.direction < 0) return CONFIG.frames - 1 - f;
+    if (CONFIG.loop !== 'pingpong' && CONFIG.direction < 0) return (CONFIG.frames - f) % CONFIG.frames;
     return f;
   }
 
@@ -133,7 +135,8 @@
     var n = CONFIG.frames;
     var s = ((t % steps()) + steps()) % steps();
     var f = CONFIG.loop === 'pingpong' ? (s <= n - 1 ? s : steps() - s) : s;
-    if (CONFIG.loop !== 'pingpong' && CONFIG.direction < 0) f = n - 1 - f;
+    // backwards: 1, 9, 8 … 2, 1 (between 1 and 9 it is f = 8.x, the wrap)
+    if (CONFIG.loop !== 'pingpong' && CONFIG.direction < 0) f = (n - s) % n;
     return f;
   }
 
