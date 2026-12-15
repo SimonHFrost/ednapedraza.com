@@ -104,7 +104,9 @@
     backBox.textContent = '';
     frontBox.textContent = '';
     stacks = [stack(backBox, phone.matches ? CONFIG.src.backPhone : CONFIG.src.back)];
-    stacks.push(stack(frontBox, phone.matches ? CONFIG.src.frontPhone : CONFIG.src.front));
+    var front = stack(frontBox, phone.matches ? CONFIG.src.frontPhone : CONFIG.src.front);
+    front.cutout = true;
+    stacks.push(front);
     var all = [].concat.apply([], stacks);
     Promise.all(all.map(function (img) { return img.decode(); })).then(function () {
       if (id !== built) return;
@@ -152,10 +154,20 @@
     var w = Math.min(1, Math.max(0, (u - 0.5) / cf + 0.5));
     stacks.forEach(function (images) {
       for (var i = 0; i < n; i++) {
-        var o = i === a ? 1 : i === b ? w : 0;
-        // frame 9 → 1 in 'loop' mode: the earlier image is on top, so fade the
-        // later one out instead
-        if (b < a) o = i === a ? 1 - w : i === b ? 1 : 0;
+        var o;
+        if (images.cutout) {
+          // The front images are the shoe alone, so one can't hide another:
+          // only the photo shown (or the two being blended) may be visible,
+          // or two shoes show at once.
+          o = i === a ? 1 - w : i === b ? w : 0;
+        } else {
+          // The back images are whole areas: the next one fades in on top of
+          // a fully opaque one, so the background never dims mid-blend.
+          o = i === a ? 1 : i === b ? w : 0;
+          // frame 9 → 1 in 'loop' mode: the earlier image is on top, so fade
+          // the later one out instead
+          if (b < a) o = i === a ? 1 - w : i === b ? 1 : 0;
+        }
         if (images[i]._o !== o) { images[i].style.opacity = o; images[i]._o = o; }
       }
     });
