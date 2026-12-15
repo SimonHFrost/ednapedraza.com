@@ -453,7 +453,7 @@ main:focus { outline: none; }
      22px box (two lines, trimmed), so the footer is 183.4 tall. Home and
      Projects override it to 14/16.8 as their Figma instances do. */
   .site-foot__copy { font-size: 12px; line-height: 13.2px; margin: -2.2px 0 !important; }
-  .site-foot__privacy { font-size: 12px; }
+  .site-foot__privacy, .site-foot__credit { font-size: 12px; }
 }
 
 /* 9. Section bars and marquees (ServicesHeading, "infinite scroll text") -- */

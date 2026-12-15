@@ -38,6 +38,7 @@ export const EN = {
   // Language switch label (scripts/i18n.mjs replaces the whole link on English pages).
   'ES': 'EN',
   'Aviso de Privacidad': 'Privacy Notice',
+  'Design by krkrdesign.com': 'Design by krkrdesign.com',
   '© 2026 Edna Pedraza. Todos los derechos reservados.': '© 2026 Edna Pedraza. All rights reserved.',
 
   /* ------------------------------------------------- roles and services */
