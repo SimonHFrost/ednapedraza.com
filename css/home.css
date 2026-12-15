@@ -71,7 +71,7 @@
 .hero-shoe.is-on { opacity: 1; }
 .hero-shoe img { position: absolute; max-width: none; height: auto; opacity: 0; }
 .hero-shoe--back img { top: 10.2415%; left: 38.3333%; width: 37.2222%; }
-.hero-shoe--front img { top: 12.6561%; left: 50.6667%; width: 15.1667%; }
+.hero-shoe--front img { top: 12.6561%; left: 45.2778%; width: 23.6667%; }
 .home-hero__cutout img { transition: opacity .5s ease; }
 .home-hero.has-shoe .home-hero__cutout img { opacity: 0; }
 
@@ -298,23 +298,28 @@ img.stage__layer { max-width: none; }
    16.5, 82, ribbon 42 at the bottom), logos 130 tall, stage 390 × 700,
    no services ribbon, projects header 154 tall. */
 @media (max-width: 767.98px) {
-  /* Shorter screens: the 800px photo stays the same size and loses a
-     strip at the top and bottom, but moves up 30px at most (then only the
-     bottom goes), so the name, 82px from the top, never covers more of the
-     shoe than its strap: the strap comes in front of the name (cut-out
-     below; the turning frames have the same, front-m-NN). */
+  /* The photo is pinned to the name, not centred: at least 600px wide
+     (800 tall), with its row 160 of 1440 level with the name's top edge,
+     82px down. So at every width, small tablets included, the name
+     crosses the floating shoe at its strap (rows 160 to 328 at most).
+     The whole shoe is on top of the name: the cut-out below, and
+     front-m-NN while it turns. Shorter screens lose the bottom of the photo. */
   .home-hero { aspect-ratio: auto; height: 812px; max-height: max(100vh, 480px); max-height: max(100svh, 480px); }
   .home-hero__photo img,
-  .home-hero__cutout img { top: max(calc(50% - 406px), -30px); bottom: auto; height: 800px; clip-path: none; }
+  .home-hero__cutout img,
   .hero-shoe {
-    top: max(calc(50% - 6px), 370px);
+    top: calc(82px - max(600px, 100cqw) * 160 / 1080);
+    right: auto;
+    bottom: auto;
     left: 50%;
     width: max(100%, 600px);
+    height: auto;
     aspect-ratio: 1080 / 1440;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
   }
+  .home-hero__cutout img { clip-path: none; }
   .hero-shoe--back img { top: 10.4861%; left: 31.2037%; width: 68.7963%; }
-  .hero-shoe--front img { top: 12.6389%; left: 54.8148%; width: 33.7963%; }
+  .hero-shoe--front img { top: 12.7083%; left: 45%; width: 47.2222%; }
   .home-hero__name { top: 82px; left: 16.5px; width: calc(100% - 33px); }
 
   .home-clients__strip { padding: 40px 0; }

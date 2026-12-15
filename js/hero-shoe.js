@@ -7,11 +7,10 @@
  * of images play over it, all from assets/img/home/shoe/:
  *   back-NN.webp   the area around the shoe in frame NN (with the shoe's
  *                  real reflections on the bag and glass), behind the name
- *   front-NN.webp  the shoe alone where it crosses the name, in front of it
- *                  (does what hero-recorte.webp does for the static photo)
- *   back-m-NN.webp the same for the phone photo
- *   front-m-NN.webp and the shoe's strap in front of the name there
- * scripts/hero-shoe/build.py makes them from the photos.
+ *   front-NN.webp  the whole shoe alone, on top of the name (does what
+ *                  hero-recorte.webp does for the static photo)
+ *   back-m-NN.webp, front-m-NN.webp the same for the phone photo
+ * scripts/hero-shoe/segment.py and build.py make them from the photos.
  *
  * It plays like the designer's reference GIF (Figma comment 2026-12-10,
  * "loop and smooth"): the 9 photos in one direction, 9 → 1 and round
