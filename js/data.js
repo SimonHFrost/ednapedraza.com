@@ -19,8 +19,9 @@
  *               place of hero on the project page and the home project card
  *               (while in view). hero is still used for share images
  *   film        Optional film with sound for the 'wide' gallery slot:
- *               { src, poster? }. Shown with only a play button and a
- *               timeline (js/project.js); the slot's photo is the poster
+ *               { src, width, height, poster? }. Shown with only a play
+ *               button and a timeline (js/project.js); the slot takes the
+ *               film's shape and its photo is the poster
  *   sections    The project page's ProjectGallery, top to bottom: each is
  *               { layout, images, tints? }. layout names a Figma section
  *               (GALLERY_LAYOUTS in scripts/build.mjs: 'move' = "move on
@@ -79,7 +80,7 @@
       color: '#d1bbf9',
       hero: null, // video only
       video: { src: '/assets/video/coca-cola-alina-hero.mp4', poster: IMG + 'coca-cola-alina-poster.jpg' },
-      film: { src: '/assets/video/coca-cola-alina-film.mp4' }, // was on Vimeo
+      film: { src: '/assets/video/coca-cola-alina-film.mp4', width: 1574, height: 1080 }, // vimeo.com/1137500919
       sections: [
         section('wide', 'g1')
       ],
@@ -243,7 +244,7 @@
       color: '#e8f2bc',
       hero: IMG + 'kfc-alina-hero.jpg',
       video: { src: '/assets/video/kfc-alina-hero.mp4', poster: IMG + 'kfc-alina-poster.jpg' },
-      film: { src: '/assets/video/kfc-alina-film.mp4' }, // was on Vimeo
+      film: { src: '/assets/video/kfc-alina-film.mp4', width: 1920, height: 1080 }, // vimeo.com/718514116
       sections: [
         section('wide', 'g1')
       ],

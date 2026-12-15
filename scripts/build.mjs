@@ -443,14 +443,18 @@ function projectGallery(project) {
       throw new Error(`js/data.js: ${project.slug}: layout "${part.layout}" takes ${layout.boxes.length} photo(s)`);
     }
     const attrs = part.layout === 'move' ? ' data-move' : '';
-    lines.push(`  <div class="pd-shot pd-shot--${part.layout}" style="--sh: ${layout.height}"${attrs}>`);
-    if (part.layout === 'finale') lines.push('    <span class="project-card__lines" aria-hidden="true"></span>');
     // Until its file is in assets/video/, the slot keeps its photo.
     if (part.layout === 'wide' && project.film && fs.existsSync(path.join(ROOT, project.film.src))) {
-      lines.push(...projectFilm(project, layout.boxes[0], part.images[0]));
+      // The slot takes the film's shape (1360 wide), so it shows whole with no black bars.
+      const [x, y, w, h] = layout.boxes[0];
+      const fh = Math.round(w * project.film.height / project.film.width);
+      lines.push(`  <div class="pd-shot pd-shot--${part.layout}" style="--sh: ${layout.height - h + fh}">`);
+      lines.push(...projectFilm(project, [x, y, w, fh], part.images[0]));
       lines.push('  </div>');
       continue;
     }
+    lines.push(`  <div class="pd-shot pd-shot--${part.layout}" style="--sh: ${layout.height}"${attrs}>`);
+    if (part.layout === 'finale') lines.push('    <span class="project-card__lines" aria-hidden="true"></span>');
     part.images.forEach((src, i) => {
       const [x, y, w, h] = layout.boxes[i];
       const tint = part.tints && part.tints[i] ? `; --tint: ${part.tints[i]}` : '';
