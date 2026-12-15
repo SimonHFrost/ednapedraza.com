@@ -99,7 +99,14 @@
       </div>
       <div class="pd-gallery">
         <div class="pd-shot pd-shot--wide" style="--sh: 845">
-          <img class="pd-shot__img" data-reveal="image" style="--x: 40; --y: 40; --w: 1360; --h: 765" src="/assets/img/kfc-alina-g1.jpg" alt="KFC x Alina Montero: photo 1 of 1." width="1360" height="765" loading="lazy" decoding="async">
+          <figure class="pd-shot__img pd-film" data-reveal="image" data-film style="--x: 40; --y: 40; --w: 1360; --h: 765">
+            <video class="pd-film__video" src="/assets/video/kfc-alina-film.mp4" poster="/assets/img/kfc-alina-g1.jpg" width="1360" height="765" preload="none" playsinline aria-label="KFC x Alina Montero: video."></video>
+            <button class="pd-film__play" type="button" aria-label="Play video"><svg class="pd-film__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+            <div class="pd-film__bar">
+              <button class="pd-film__toggle" type="button" aria-label="Play video"><svg class="pd-film__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><svg class="pd-film__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z" fill="currentColor"/></svg></button>
+              <input class="pd-film__time" type="range" min="0" max="1000" step="1" value="0" aria-label="Video timeline">
+            </div>
+          </figure>
         </div>
       </div>
     </article>

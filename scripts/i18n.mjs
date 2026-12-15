@@ -45,6 +45,7 @@ const PATTERNS = [
   [/^(.+): foto (\d+) de (\d+)\.$/, (m) => `${m[1]}: photo ${m[2]} of ${m[3]}.`],
   [/^(.+): imagen principal\.$/, (m) => `${m[1]}: main image.`],
   [/^(.+): video principal\.$/, (m) => `${m[1]}: main video.`],
+  [/^(.+): video\.$/, (m) => `${m[1]}: video.`],
   [/^(.+): fotos del desfile\.$/, (m) => `${m[1]}: photos from the runway show.`],
   [/^(.+) \((.+)\) — Edna Pedraza$/, (m, tr) => tr(m[2]) && `${m[1]} (${tr(m[2])}) — Edna Pedraza`],
   [/^(.+): (.+), por Edna Pedraza\.$/, (m, tr) => tr(m[2]) && `${m[1]}: ${tr(m[2])}, by Edna Pedraza.`],

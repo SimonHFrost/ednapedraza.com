@@ -50,6 +50,8 @@ export const EN = {
   'Servicios': 'Services',
   'Servicio anterior': 'Previous service',
   'Servicio siguiente': 'Next service',
+  'Reproducir video': 'Play video',
+  'Línea de tiempo del video': 'Video timeline',
   'Clientes': 'Clients',
   'Dirección Creativa': 'Creative Direction',
   'Dirección creativa': 'Creative direction',
